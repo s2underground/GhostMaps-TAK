@@ -14,9 +14,9 @@ all tests green at every step; each step is device-tested before the next.
 |---|---|---|
 | 0 | Inventory | Done (Nov 2026). The 1.0 design already keeps `core/`, `net/`, `engine/` and `ui/RowBuilder` free of Android and ATAK. |
 | 1 | Golden tests that lock today's behaviour (tests only) | Done |
-| 2 | Wall off the core: guard test, core JSON, no clock reads | Next |
+| 2 | Wall off the core: guard test, core JSON, no clock reads | Done |
 | 3 | Overlay model | Not needed: GhostMaps draws nothing itself |
-| 4 | Screen model and core controller | |
+| 4 | Screen model and core controller | Next |
 | 5 | Ports with the suite's shared names | |
 | 6 | Second host (desktop harness, then TAK-X) | |
 
@@ -46,12 +46,33 @@ Notes:
   `GhostMapsPane`'s text and decision rules line by line and reads the real
   `strings.xml` and `colors.xml`. Step 4 moves those rules into the core,
   which then has to produce the same golden text.
-- JSON in the tests uses a copy of Android's own `org.json` (`app/src/testjson`,
-  see its README), so the goldens show exactly the bytes the device writes.
-  Step 2 replaces it with the core's own JSON code.
+- The goldens were made with a test copy of Android's own `org.json`, so they
+  show exactly the bytes the device writes; since step 2 the core uses that
+  same code (`core/json`), and the goldens didn't change.
 - Masked because the device or Java decides them, not GhostMaps: "N hours ago"
   past two hours (Android's DateUtils), the clock time in the rate-limit
   message, the date line `java.util.Properties` writes, Java's wording for a
   refused connection, and where a cancelled download stopped.
 - Test ZIPs are written uncompressed with a fixed date so their bytes and git
   SHAs are the same on every machine.
+
+## Step 2: the core is walled off
+
+- `core/CoreBoundaryTest` (copied from Blast) fails if anything in `core/`
+  uses Android, ATAK, TAK-X, Swing/AWT, `org.json` or the plugin's other
+  packages, formats numbers, dates or case without an explicit locale or
+  zone, reads the clock, or uses Java library parts newer than Android 5.
+- The `coreJava8` Gradle task compiles `core/` alone with `javac --release 8`
+  and no classpath before every unit test run, so the core needs nothing but
+  plain Java 8.
+- `core/json` is Android's own `org.json` (Apache 2.0, see
+  `THIRD-PARTY-NOTICES.md`), used by the core and the GitHub client instead
+  of the copy built into Android. TAK-X and desktop hosts don't have one.
+  installed.json, tree.json and every golden file are byte-for-byte unchanged.
+- The core no longer reads the clock: `Clock.SYSTEM` moved to the ATAK host
+  as `atak/DeviceClock`.
+- Left for later steps on purpose: `net/RepoClient` formats the rate-limit
+  reset time in the device's language and zone (that is wanted on screen;
+  step 4/5 decides where it lives), and `ui/GhostMapsPane` still reads the
+  clock for "checked N min ago" (it moves into the core in step 4 with the
+  clock passed in).

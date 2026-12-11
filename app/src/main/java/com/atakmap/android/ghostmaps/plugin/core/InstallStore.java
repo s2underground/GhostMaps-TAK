@@ -1,8 +1,8 @@
 package com.atakmap.android.ghostmaps.plugin.core;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.atakmap.android.ghostmaps.plugin.core.json.JSONArray;
+import com.atakmap.android.ghostmaps.plugin.core.json.JSONException;
+import com.atakmap.android.ghostmaps.plugin.core.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;

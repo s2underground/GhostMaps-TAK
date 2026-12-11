@@ -7,8 +7,8 @@ import com.atakmap.android.ghostmaps.plugin.core.GitBlobHasher;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 import com.atakmap.android.ghostmaps.plugin.core.TreeParser;
 
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.atakmap.android.ghostmaps.plugin.core.json.JSONException;
+import com.atakmap.android.ghostmaps.plugin.core.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;

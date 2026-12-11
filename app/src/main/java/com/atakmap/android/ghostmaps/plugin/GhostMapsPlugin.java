@@ -8,7 +8,7 @@ import android.widget.Toast;
 import com.atak.plugins.impl.PluginContextProvider;
 import com.atakmap.android.ghostmaps.plugin.atak.AtakEvents;
 import com.atakmap.android.ghostmaps.plugin.atak.AtakPlatform;
-import com.atakmap.android.ghostmaps.plugin.core.Clock;
+import com.atakmap.android.ghostmaps.plugin.atak.DeviceClock;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 import com.atakmap.android.ghostmaps.plugin.engine.EngineLog;
 import com.atakmap.android.ghostmaps.plugin.engine.GhostMapsEngine;
@@ -134,7 +134,7 @@ public class GhostMapsPlugin implements IPlugin {
         ExecutorService net = Executors.newFixedThreadPool(2, named("GhostMaps-net"));
 
         final RepoClient repo = new RepoClient(RepoClient.GITHUB_API, RepoClient.GITHUB_RAW,
-                OWNER, REPO, BRANCH, dataDir, Clock.SYSTEM, RepoClient.realSleeper());
+                OWNER, REPO, BRANCH, dataDir, DeviceClock.INSTANCE, RepoClient.realSleeper());
         net.execute(new Runnable() {
             @Override
             public void run() {
@@ -144,7 +144,7 @@ public class GhostMapsPlugin implements IPlugin {
 
         engine = new GhostMapsEngine(new AtakPlatform(atakContext), repo,
                 new File(dataDir, "installed.json"), installDir, repo.downloadDir(),
-                state, net, ui, Clock.SYSTEM, new EngineLog() {
+                state, net, ui, DeviceClock.INSTANCE, new EngineLog() {
                     @Override
                     public void i(String msg) {
                         Log.i(TAG, msg);

@@ -304,27 +304,21 @@ def getCommandFlavor() {
 dependencies {
     implementation fileTree(dir: 'libs', include: '*.jar')
     // plain-JVM unit tests for the listing, file-name and update logic
-    // (run with: ./gradlew testCivDebugUnitTest). Android's org.json is a
-    // stub on the JVM, so the tests run on a copy of Android's own
-    // implementation (src/testjson, see its README) and write exactly the
-    // files the device writes.
+    // (run with: ./gradlew testCivDebugUnitTest). JSON comes from the core's
+    // own copy of Android's org.json, so tests and device write the same files.
     testImplementation 'junit:junit:4.13.2'
-    testImplementation files("$buildDir/testjson/android-json.jar") { builtBy 'testJsonJar' }
 }
 
-// Android's org.json for the JVM unit tests only (never part of the plugin)
-tasks.register('compileTestJson', JavaCompile) {
-    source = fileTree('src/testjson/java')
+// Core refactor: the core is plain Java 8 with no dependencies, so any Java host
+// (ATAK, TAK-X, desktop) can build it. Checked with every unit test run.
+tasks.register('coreJava8', JavaCompile) {
+    source = fileTree('src/main/java/com/atakmap/android/ghostmaps/plugin/core')
     classpath = files()
-    destinationDirectory = file("$buildDir/testjson/classes")
+    destinationDirectory = file("$buildDir/coreJava8")
     options.release = 8
     options.compilerArgs += ['-Xlint:-options']
 }
-tasks.register('testJsonJar', Jar) {
-    from tasks.named('compileTestJson')
-    destinationDirectory = file("$buildDir/testjson")
-    archiveFileName = 'android-json.jar'
-}
+tasks.withType(Test).configureEach { dependsOn 'coreJava8' }
 
 configurations.all {
     resolutionStrategy.eachDependency { details ->
@@ -360,3 +354,4 @@ configurations.implementation {
        exclude group: 'org.jetbrains.kotlinx', module: 'kotlinx-serialization-core'
 
 }       
+

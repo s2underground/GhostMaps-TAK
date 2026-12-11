@@ -1,7 +1,7 @@
 package com.atakmap.android.ghostmaps.plugin.net;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
+import com.atakmap.android.ghostmaps.plugin.core.json.JSONArray;
+import com.atakmap.android.ghostmaps.plugin.core.json.JSONObject;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;

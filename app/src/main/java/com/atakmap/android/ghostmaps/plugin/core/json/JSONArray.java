@@ -12,9 +12,11 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for GhostMaps (2026): package renamed.
  */
 
-package org.json;
+package com.atakmap.android.ghostmaps.plugin.core.json;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;

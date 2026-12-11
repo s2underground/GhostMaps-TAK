@@ -8,7 +8,6 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import com.atakmap.android.ghostmaps.plugin.core.Clock;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 
 import org.junit.After;
@@ -46,7 +45,7 @@ public class RepoClientTest {
     }
 
     private RepoClient client() {
-        return new RepoClient(gh.apiBase(), gh.rawBase(), "o", "r", "main", data, Clock.SYSTEM,
+        return new RepoClient(gh.apiBase(), gh.rawBase(), "o", "r", "main", data, System::currentTimeMillis,
                 new RepoClient.Sleeper() {
                     @Override
                     public void sleep(long ms) {

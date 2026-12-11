@@ -12,9 +12,11 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for GhostMaps (2026): package renamed; keys kept in insertion order (LinkedHashMap), as current Android does.
  */
 
-package org.json;
+package com.atakmap.android.ghostmaps.plugin.core.json;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -110,7 +112,7 @@ public class JSONObject {
      * Creates a {@code JSONObject} with no name/value mappings.
      */
     public JSONObject() {
-        nameValuePairs = new LinkedHashMap<String, Object>(); // GhostMaps test copy: insertion order, as on Android
+        nameValuePairs = new LinkedHashMap<String, Object>(); // GhostMaps: insertion order, as on Android
     }
 
     /**
