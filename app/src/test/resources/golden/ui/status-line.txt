@@ -1,0 +1,722 @@
+# Header and status line in every listing state
+
+## first start, loading
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | Getting the file list from GitHub…
+
+## first start, offline
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | No connection to GitHub. Connect to the internet and tap refresh.
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | No connection to GitHub. Connect to the internet and tap refresh.
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | No connection to GitHub. Connect to the internet and tap refresh.
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | No connection to GitHub. Connect to the internet and tap refresh.
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | No connection to GitHub. Connect to the internet and tap refresh.
+
+## first start, offline, retrying
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | Getting the file list from GitHub…
+
+## no listing yet, something installed
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" heading_yellow(#dfb228) bold selected desc="Installed (1), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+  | 
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | Getting the file list from GitHub…
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | Getting the file list from GitHub…
+
+## one file, checked just now
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked just now
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked just now
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked just now
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked just now
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked just now
+
+## checked time unknown
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked ?
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked ?
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked ?
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked ?
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 1 file on GitHub · checked ?
+
+## checked 59999 ms ago
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked just now
+
+## checked 60000 ms ago
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 1 min ago
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 1 min ago
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 1 min ago
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 1 min ago
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked 1 min ago
+
+## checked 7199999 ms ago
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 119 min ago
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 119 min ago
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 119 min ago
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 119 min ago
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked 119 min ago
+
+## checked 7200000 ms ago
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-29T10:00Z>
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-29T10:00Z>
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-29T10:00Z>
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-29T10:00Z>
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-29T10:00Z>
+
+## checked 93600000 ms ago
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-28T10:00Z>
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-28T10:00Z>
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-28T10:00Z>
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-28T10:00Z>
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-28T10:00Z>
+
+## checked 777600000 ms ago
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-20T12:00Z>
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-20T12:00Z>
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-20T12:00Z>
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-20T12:00Z>
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked <device's relative time for 2026-10-20T12:00Z>
+
+## checked in the future (clock moved)
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked just now
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked just now
+
+## saved copy, offline
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. Offline.
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. Offline.
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. Offline.
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. Offline.
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | Showing the list saved 30 min ago. Offline.
+
+## saved copy, rate-limited, truncated, refreshing
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. GitHub's hourly limit reached (resets at 2:15 PM).
+  | GitHub sent only part of the list; some files may be missing.
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. GitHub's hourly limit reached (resets at 2:15 PM).
+  | GitHub sent only part of the list; some files may be missing.
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed" heading_yellow(#dfb228) bold selected desc="Installed, selected"
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. GitHub's hourly limit reached (resets at 2:15 PM).
+  | GitHub sent only part of the list; some files may be missing.
+  | Nothing installed yet. Install files from Latest or Browse.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | Showing the list saved 30 min ago. GitHub's hourly limit reached (resets at 2:15 PM).
+  | GitHub sent only part of the list; some files may be missing.
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed" tab_inactive(#C8C8C8)
+refresh: spinner ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | Showing the list saved 30 min ago. GitHub's hourly limit reached (resets at 2:15 PM).
+  | GitHub sent only part of the list; some files may be missing.
+
+## everything up to date
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" heading_yellow(#dfb228) bold selected desc="Installed (1), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | Everything installed is up to date.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (1)" tab_inactive(#C8C8C8)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked 5 min ago
+
+## one update
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 1 update available.
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (1)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" tone_attention(#F0A030) bold selected desc="Installed (1), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 1 update available.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (1)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 1 update available.
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (1)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked 5 min ago
+
+## two updates (two old Iran versions share one download)
+-- LATEST
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (3)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 2 updates available.
+-- BROWSE
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (3)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+-- INSTALLED
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (3)" tone_attention(#F0A030) bold selected desc="Installed (3), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 2 updates available.
+-- LATEST filter "nothing matches"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (3)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "nothing matches" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 2 updates available.
+  | No files match "nothing matches".
+-- BROWSE in "Iran/Archive"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (3)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked 5 min ago
+update all: dialog "Install 2 updates?"
+      | Total download: 52 MB. Each older version is removed once its replacement is on the map.
+      [Download] [Cancel]
+      Download -> engine.updateAll()
+update all (metered): dialog "Install 2 updates?"
+      | Total download: 52 MB. Each older version is removed once its replacement is on the map.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateAll()

@@ -1,0 +1,312 @@
+# Engine: icon sets
+
+## icon set goes through ATAK's icon manager, then removed
+
+### installed (t=+1000 ms)
+atak calls: [addIcons S2U Map Icons.zip]
+notified: [S2U Map Icons.zip]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Reference/S2U Map Icons.zip ACTIVE presence=ACTIVE status=UP_TO_DATE uid=sha-84db7524127d3f5f7e57b70c60fc2936b072c27e file=<root>/atak/GhostMaps/S2U Map Icons.zip
+atak: loaded=[] iconSets=[sha-84db7524127d3f5f7e57b70c60fc2936b072c27e]
+files: [atak/GhostMaps/S2U Map Icons.zip (464), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "84db7524127d3f5f7e57b70c60fc2936b072c27e",
+   "size": 464,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "sha-84db7524127d3f5f7e57b70c60fc2936b072c27e",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### removed (t=+3000 ms)
+atak calls: [removeIcons sha-84db7524127d3f5f7e57b70c60fc2936b072c27e]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+atak: loaded=[] iconSets=[]
+files: [atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": []
+}
+
+## the same icon set from another source is left alone
+
+### install tapped (t=+1000 ms)
+notified: [S2U Map Icons.zip ERROR ATAK already has this icon set from another source; GhostMaps left it alone]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  job Reference/S2U Map Icons.zip FAILED 0% error=ATAK already has this icon set from another source; GhostMaps left it alone
+atak: loaded=[] iconSets=[sha-109f60534625ceca383586371aab501777f8f878]
+files: []
+installed.json:
+(none)
+
+## a ZIP that isn't an icon set is refused
+
+### install tapped (t=+1000 ms)
+notified: [Mission.zip ERROR Not an icon set: it contains "manifest.xml", so it isn't an icon set (data packages and other ZIPs aren't supported)]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  job Packages/Mission.zip FAILED 0% error=Not an icon set: it contains "manifest.xml", so it isn't an icon set (data packages and other ZIPs aren't supported)
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)
+
+## icon set deleted in ATAK is forgotten after the grace period
+
+### deleted in ATAK: first look (t=+2000 ms)
+atak calls: [addIcons S2U Map Icons.zip]
+notified: [S2U Map Icons.zip]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Reference/S2U Map Icons.zip ACTIVE presence=NOT_LOADED status=UP_TO_DATE uid=sha-109f60534625ceca383586371aab501777f8f878 file=<root>/atak/GhostMaps/S2U Map Icons.zip
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/S2U Map Icons.zip (113), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "109f60534625ceca383586371aab501777f8f878",
+   "size": 113,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "sha-109f60534625ceca383586371aab501777f8f878",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### after the grace period (t=+12001 ms)
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+atak: loaded=[] iconSets=[]
+files: [atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": []
+}
+
+## ATAK ignoring the declared UID is learned
+
+### install tapped; ATAK hasn't reported the set yet (t=+0 ms)
+atak calls: [addIcons S2U Map Icons.zip]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Reference/S2U Map Icons.zip IMPORT_REQUESTED presence=LOADING status=UP_TO_DATE uid=declared file=<root>/atak/GhostMaps/S2U Map Icons.zip
+  job Reference/S2U Map Icons.zip WAITING 0%
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/S2U Map Icons.zip (234), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "1929332d17b079c7894c1b6bbf293d9e1d93ed10",
+   "size": 234,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "declared",
+   "origin": "GHOSTMAPS",
+   "state": "IMPORT_REQUESTED",
+   "stateSince": 1700000000000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### ATAK reports the set under its own UID (t=+2000 ms)
+notified: [S2U Map Icons.zip]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Reference/S2U Map Icons.zip ACTIVE presence=ACTIVE status=UP_TO_DATE uid=sha-1929332d17b079c7894c1b6bbf293d9e1d93ed10 file=<root>/atak/GhostMaps/S2U Map Icons.zip
+atak: loaded=[] iconSets=[sha-1929332d17b079c7894c1b6bbf293d9e1d93ed10]
+files: [atak/GhostMaps/S2U Map Icons.zip (234), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "1929332d17b079c7894c1b6bbf293d9e1d93ed10",
+   "size": 234,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "sha-1929332d17b079c7894c1b6bbf293d9e1d93ed10",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000000000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+## a new version with the same UID replaces the old one only once it is in
+
+### changed on GitHub (t=+1000 ms)
+atak calls: [addIcons S2U Map Icons.zip]
+notified: [S2U Map Icons.zip]
+repo: downloads=1 refreshes=1
+panel: listing=1 files updates=1
+  record r1 Reference/S2U Map Icons.zip ACTIVE presence=ACTIVE status=CHANGED target=Reference/S2U Map Icons.zip uid=s2u file=<root>/atak/GhostMaps/S2U Map Icons.zip
+atak: loaded=[] iconSets=[s2u]
+files: [atak/GhostMaps/S2U Map Icons.zip (229), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "38f873c3e75d3d11ccea022ec334ed8b48e6368d",
+   "size": 229,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "s2u",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### updated (t=+4000 ms)
+atak calls: [addIcons S2U Map Icons (2).zip]
+notified: [S2U Map Icons.zip]
+repo: downloads=2 refreshes=1
+panel: listing=1 files updates=0
+  record r2 Reference/S2U Map Icons.zip ACTIVE presence=ACTIVE status=UP_TO_DATE uid=s2u file=<root>/atak/GhostMaps/S2U Map Icons (2).zip
+atak: loaded=[] iconSets=[s2u]
+files: [atak/GhostMaps/S2U Map Icons (2).zip (318), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r2",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "01deb4946dd2e2a54922f2fac79cc0d5cde6c10e",
+   "size": 318,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons (2).zip",
+   "iconSetUid": "s2u",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000002000,
+   "installedAt": 1700000001000,
+   "replaces": []
+  }
+ ]
+}
+
+## a different product with the same UID is refused
+
+### second set with the same UID (t=+2000 ms)
+atak calls: [addIcons S2U Map Icons.zip]
+notified: [S2U Map Icons.zip, Other Icons.zip ERROR This icon set has the same ID as the installed "S2U Map Icons.zip"; remove that one first]
+repo: downloads=2 refreshes=0
+panel: listing=2 files updates=0
+  record r1 Reference/S2U Map Icons.zip ACTIVE presence=ACTIVE status=UP_TO_DATE uid=s2u file=<root>/atak/GhostMaps/S2U Map Icons.zip
+  job Other/Other Icons.zip FAILED 0% error=This icon set has the same ID as the installed "S2U Map Icons.zip"; remove that one first
+atak: loaded=[] iconSets=[s2u]
+files: [atak/GhostMaps/S2U Map Icons.zip (229), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "38f873c3e75d3d11ccea022ec334ed8b48e6368d",
+   "size": 229,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "s2u",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+## someone else's icon set appearing mid-install is not claimed
+
+### the user imported a set meanwhile (t=+2000 ms)
+atak calls: [addIcons S2U Map Icons.zip]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Reference/S2U Map Icons.zip IMPORT_REQUESTED presence=LOADING status=UP_TO_DATE uid=sha-109f60534625ceca383586371aab501777f8f878 file=<root>/atak/GhostMaps/S2U Map Icons.zip
+  job Reference/S2U Map Icons.zip WAITING 0%
+atak: loaded=[] iconSets=[users-own-set]
+files: [atak/GhostMaps/S2U Map Icons.zip (113), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "109f60534625ceca383586371aab501777f8f878",
+   "size": 113,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "sha-109f60534625ceca383586371aab501777f8f878",
+   "origin": "GHOSTMAPS",
+   "state": "IMPORT_REQUESTED",
+   "stateSince": 1700000000000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### GhostMaps' set removed (t=+32000 ms)
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Reference/S2U Map Icons.zip IMPORT_REQUESTED presence=LOADING status=UP_TO_DATE uid=sha-109f60534625ceca383586371aab501777f8f878 file=<root>/atak/GhostMaps/S2U Map Icons.zip
+  job Reference/S2U Map Icons.zip WAITING 0%
+atak: loaded=[] iconSets=[users-own-set]
+files: [atak/GhostMaps/S2U Map Icons.zip (113), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+
+## no icon set is installed while ATAK can't be read
+
+### install tapped (t=+0 ms)
+notified: [S2U Map Icons.zip ERROR Couldn't read ATAK's icon sets; try again]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  job Reference/S2U Map Icons.zip FAILED 0% error=Couldn't read ATAK's icon sets; try again
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)

@@ -1,0 +1,127 @@
+# GitHub client: downloads
+
+## downloads
+
+### refresh: first time
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650000000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (40 bytes)
+  GET /api/repos/o/r/git/trees/1111111111111111111111111111111111111111?recursive=1 [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (394 bytes)
+
+### download: awkward path, verified
+saved 300000 bytes, identical=true
+progress: reported, last 300000/300000
+retry waits: []
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+
+### download: icon set
+saved 1000 bytes, identical=true
+progress: reported, last 1000/1000
+retry waits: []
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Ref/S2U%20Map%20Icons.zip [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (1000 bytes)
+
+### download: connection dropped after 100000 bytes: resumes with a range
+saved 300000 bytes, identical=true
+progress: reported, last 300000/300000
+retry waits: [1000]
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (cut after 100000 of 300000 bytes)
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Range: bytes=100000-] [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 206 Content-Range: bytes 100000-299999/300000 (200000 bytes)
+
+### download: two server errors: retried
+saved 300000 bytes, identical=true
+progress: reported, last 300000/300000
+retry waits: [1000, 4000]
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 500 (4 bytes)
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 500 (4 bytes)
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+
+### download: server errors that don't stop: gives up with advice
+threw IOException: GitHub answered HTTP 500; tap Retry to continue
+progress: none
+retry waits: [1000, 4000]
+out.kmz exists=false
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 500 (4 bytes)
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 500 (4 bytes)
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 500 (4 bytes)
+
+### download: half-downloaded file, server ignores the range: starts over
+saved 300000 bytes, identical=true
+progress: reported, last 300000/300000
+retry waits: []
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Range: bytes=50000-] [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+
+### download: server answers a different range: never spliced
+saved 300000 bytes, identical=true
+progress: reported, last 300000/300000
+retry waits: [1000]
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Range: bytes=50000-] [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 206 Content-Range: bytes 50001-299999/300000 (250000 bytes)
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+
+### download: one flipped bit: rejected and discarded
+threw IOException: The download didn't match GitHub's copy; try again
+progress: reported, last 300000/300000
+retry waits: []
+out.kmz exists=false
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+part file left: false
+
+### download: clean retry
+saved 300000 bytes, identical=true
+progress: reported, last 300000/300000
+retry waits: []
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+
+### download: cancelled during the download
+threw CancelledException: Cancelled
+progress: reported, last <kept>/300000
+retry waits: []
+out.kmz exists=false
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+part file kept for resuming: true
+
+### download: after cancelling: resumes
+saved 300000 bytes, identical=true
+progress: reported, last 300000/300000
+retry waits: []
+out.kmz exists=true
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Range: bytes=<kept>-] [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 206 Content-Range: bytes <kept>-299999/300000 (<rest> bytes)
+
+### download: redirected away from the configured host: refused
+threw IOException: Refusing to connect outside GitHub (localhost)
+progress: none
+retry waits: []
+out.kmz exists=false
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 302 Location: http://localhost:<port>/raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (300000 bytes)
+
+### download: file no longer at that commit
+threw IOException: GitHub no longer has this file at the listed version; refresh the list
+progress: none
+retry waits: []
+out.kmz exists=false
+  GET /raw/o/r/1111111111111111111111111111111111111111/Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz [Accept-Encoding: identity] [User-Agent: GhostMaps-ATAK-plugin] -> 404 (7 bytes)
+
+### a commit that isn't a SHA
+threw: The file list is incomplete; refresh and try again
+
+### cleanDownloads
+
+### saved files
+[data/downloads/1111111111111111111111111111111111111111.part (1), data/listing.properties, data/tree.json (394)]
+listing.properties:
+  #GhostMaps listing
+  #<date written by java.util.Properties>
+  branch=main
+  checkedAt=1761650000000
+  commit=1111111111111111111111111111111111111111
+  etag="1111111111111111111111111111111111111111"
+tree.json:
+  {"tree":[{"path":"Incident Response (KMZs)\/Coeur d'Alene, Idaho - June 29, 2025\/Map v1.kmz","type":"blob","sha":"8d889ac490fa40791dbd04c3b2f316bf1539925d","size":300000},{"path":"Ref\/S2U Map Icons.zip","type":"blob","sha":"972144e7954d05c717afd1ac2288873c90702f4c","size":1000},{"path":"README.md","type":"blob","sha":"7b6e922fc1cfd6c5d3fe4ee9197afc26b8ef46d9","size":10}],"truncated":false}

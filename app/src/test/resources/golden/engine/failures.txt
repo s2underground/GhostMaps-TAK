@@ -1,0 +1,206 @@
+# Engine: failed downloads, cancelling, offline
+
+## failed download shows the error and can be retried
+
+### download failed (t=+0 ms)
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz ERROR Network down]
+repo: downloads=0 refreshes=0
+panel: listing=1 files updates=0
+  job Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz FAILED 0% error=Network down
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)
+
+### retried (t=+1000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=ACTIVE status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+## a retried update still replaces the old version
+
+### update download failed (t=+1000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz, Iran_Kinetic_Events_October_12_2026_v1.kmz ERROR Network down]
+repo: downloads=1 refreshes=1
+panel: listing=2 files updates=1
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=ACTIVE status=NEWER_VERSION target=Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+  job Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz FAILED 0% update error=Network down
+atak: loaded=[<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### retried (t=+4000 ms)
+atak calls: [import Iran_Kinetic_Events_October_12_2026_v1.kmz, remove Iran_Kinetic_Events_October_10_2026_v1.kmz]
+notified: [Iran_Kinetic_Events_October_12_2026_v1.kmz]
+repo: downloads=2 refreshes=1
+panel: listing=2 files updates=0
+  record r2 Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz ACTIVE presence=ACTIVE status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_12_2026_v1.kmz
+atak: loaded=[<root>/atak/GhostMaps/Iran_Kinetic_Events_October_12_2026_v1.kmz] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_12_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r2",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_12_2026_v1.kmz",
+   "sha": "4fc9d66159f84014675f4944e58d58d62396533b",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_12_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000002000,
+   "installedAt": 1700000001000,
+   "replaces": []
+  }
+ ]
+}
+
+## cancel during a download leaves nothing behind
+
+### downloading (t=+0 ms)
+repo: downloads=0 refreshes=0
+panel: listing=1 files updates=0
+  job Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz DOWNLOADING 0%
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)
+
+### cancelled (t=+0 ms)
+repo: downloads=0 refreshes=0
+panel: listing=1 files updates=0
+atak: loaded=[] iconSets=[]
+files: []
+
+## closing ATAK during a download writes nothing afterwards
+
+### disposed while the download finished (t=+0 ms)
+repo: downloads=0 refreshes=0
+panel: listing=1 files updates=0
+  job Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz DOWNLOADING 0%
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)
+
+## first run offline explains itself
+
+### panel opened with no connection and nothing saved (t=+0 ms)
+repo: downloads=0 refreshes=1
+panel: listing=none error=offline updates=0
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)
+troubleshooting report:
+listing: none error=offline
+device: 0 loaded files, storage ok
+records:
+jobs:
+
+## retry after the file changed on GitHub gets the current version
+
+### failed on Monday's file (t=+0 ms)
+notified: [Kinetic_Activities_Last_30_Days.kmz ERROR Network down]
+repo: downloads=0 refreshes=0
+panel: listing=1 files updates=0
+  job Ops/Kinetic_Activities_Last_30_Days.kmz FAILED 0% error=Network down
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)
+
+### retried after Tuesday's file was published (t=+1000 ms)
+atak calls: [import Kinetic_Activities_Last_30_Days.kmz]
+notified: [Kinetic_Activities_Last_30_Days.kmz]
+repo: downloads=1 refreshes=1
+panel: listing=1 files updates=0
+  record r1 Ops/Kinetic_Activities_Last_30_Days.kmz ACTIVE presence=ACTIVE status=UP_TO_DATE file=<root>/atak/GhostMaps/Kinetic_Activities_Last_30_Days.kmz
+atak: loaded=[<root>/atak/GhostMaps/Kinetic_Activities_Last_30_Days.kmz] iconSets=[]
+files: [atak/GhostMaps/Kinetic_Activities_Last_30_Days.kmz (139), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Ops\/Kinetic_Activities_Last_30_Days.kmz",
+   "sha": "8debc0b69699a34bae914f4239a310422902d54e",
+   "size": 139,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Kinetic_Activities_Last_30_Days.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+## install from a stale list of a deleted file explains itself
+
+### install tapped on a file that is gone (t=+0 ms)
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz ERROR No longer on GitHub; refresh the list]
+repo: downloads=0 refreshes=1
+panel: listing=1 files updates=0
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)
+
+## something that isn't a KMZ is never handed to ATAK
+
+### install tapped on a Git LFS pointer (t=+0 ms)
+notified: [Census.kmz ERROR Not a map layer: GitHub returned a Git LFS pointer instead of the file]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  job Big/Census.kmz FAILED 0% error=Not a map layer: GitHub returned a Git LFS pointer instead of the file
+atak: loaded=[] iconSets=[]
+files: []
+installed.json:
+(none)

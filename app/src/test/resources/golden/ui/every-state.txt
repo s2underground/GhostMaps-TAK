@@ -1,0 +1,1146 @@
+# Hand-made snapshot reaching every row state, job phase and dialog
+
+## LATEST folder="" filter=""
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 3 updates available.
+rows: 20
+[ic_layer] Wildfires
+    detail: Oct 29, 2026 · 15 MB · Wildfires
+    status: Installing… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button: "Installing" button_text_disabled(#9A9A9A) disabled desc="Installing: Wildfires"
+    desc: "Wildfires. Oct 29, 2026 · 15 MB · Wildfires. Installing…"
+[ic_layer] Ukraine FLOT
+    detail: Oct 28, 2026 · 7.0 MB · Ukraine
+    status: Downloading 42% tone_normal(#A0A0A0)
+    progress: 42%
+    button: "Stop" text_primary(#FFFFFF) desc="Stop: Ukraine FLOT"
+    menu: [Stop]
+    desc: "Ukraine FLOT. Oct 28, 2026 · 7.0 MB · Ukraine. Downloading 42%"
+[ic_layer] Gaza Aid Routes
+    detail: Oct 27, 2026 · 3.0 MB · Gaza
+    status: Waiting to download tone_normal(#A0A0A0)
+    button: "Stop" text_primary(#FFFFFF) desc="Stop: Gaza Aid Routes"
+    menu: [Stop]
+    desc: "Gaza Aid Routes. Oct 27, 2026 · 3.0 MB · Gaza. Waiting to download"
+[ic_layer] Syria Control
+    detail: Oct 26, 2026 · 64 KB · Syria
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Syria Control"
+    menu: [Remove]
+    desc: "Syria Control. Oct 26, 2026 · 64 KB · Syria. ATAK is loading it…"
+[ic_layer_update] Sudan Frontline
+    detail: Oct 25, 2026 · 20 KB · Sudan
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: Sudan Frontline"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Sudan Frontline"
+    menu: [Reload, Remove]
+    desc: "Sudan Frontline. Oct 25, 2026 · 20 KB · Sudan. Not on the map; tap Reload"
+[ic_layer] Armenia Border
+    detail: Oct 22, 2026 · 2.4 MB · Caucasus
+    status: Removing… tone_normal(#A0A0A0)
+    progress: indeterminate
+    desc: "Armenia Border. Oct 22, 2026 · 2.4 MB · Caucasus. Removing…"
+[ic_layer_installed] Border Crossings
+    detail: Oct 20, 2026 · 1.0 MB · 3 versions · Border
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Border Crossings"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Border Crossings"
+    menu: [Show on map, Remove]
+    desc: "Border Crossings. Oct 20, 2026 · 1.0 MB · 3 versions · Border. On the map"
+[ic_layer] Lebanon FLOT
+    detail: Oct 20, 2026 · 5.0 MB · Lebanon
+    status: Failed: GitHub said 500 (server error) tone_problem(#FF7070)
+    button: "Retry" text_primary(#FFFFFF) desc="Retry: Lebanon FLOT"
+    menu: [Retry, Dismiss]
+    desc: "Lebanon FLOT. Oct 20, 2026 · 5.0 MB · Lebanon. Failed: GitHub said 500 (server error)"
+[ic_layer] Yemen FLOT
+    detail: Oct 15, 2026 · 11 MB · Yemen
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button: "Installing" button_text_disabled(#9A9A9A) disabled desc="Installing: Yemen FLOT"
+    desc: "Yemen FLOT. Oct 15, 2026 · 11 MB · Yemen. ATAK is loading it…"
+[ic_layer_update] Iran Kinetic Events
+    detail: Oct 12, 2026 · 12 MB · 3 versions · Iran
+    status: Newer version available (installed: Oct 10, 2026) tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: Iran Kinetic Events"
+    menu: [Update]
+    desc: "Iran Kinetic Events. Oct 12, 2026 · 12 MB · 3 versions · Iran. Newer version available (installed: Oct 10, 2026)"
+[ic_layer] Somalia Al Shabaab
+    detail: Oct 5, 2026 · 25 MB · Somalia
+    status: Already loaded from another source (e.g. DataSync) tone_attention(#F0A030)
+    button: "Install" text_primary(#FFFFFF) desc="Install: Somalia Al Shabaab"
+    menu: [Install]
+    desc: "Somalia Al Shabaab. Oct 5, 2026 · 25 MB · Somalia. Already loaded from another source (e.g. DataSync)"
+[ic_layer_installed] Litani River
+    detail: Aug 1, 2026 · 900 KB · Lebanon
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Litani River"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Litani River"
+    menu: [Show on map, Remove]
+    desc: "Litani River. Aug 1, 2026 · 900 KB · Lebanon. On the map"
+[ic_layer] Haiti Gangs
+    detail: undated · 2.0 MB · Haiti
+    status: Downloading 7% tone_normal(#A0A0A0)
+    progress: 7%
+    button: "Stop" text_primary(#FFFFFF) desc="Stop: Haiti Gangs"
+    menu: [Stop]
+    desc: "Haiti Gangs. undated · 2.0 MB · Haiti. Downloading 7%"
+[ic_layer_update] Kinetic Activities Last 30 Days
+    detail: undated · 40 MB · CIP
+    status: Updated on GitHub tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: Kinetic Activities Last 30 Days"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Kinetic Activities Last 30 Days"
+    menu: [Update, Remove]
+    desc: "Kinetic Activities Last 30 Days. undated · 40 MB · CIP. Updated on GitHub"
+[ic_layer] Kurdistan Map
+    detail: undated · 22 MB · Iraq
+    button: "Install" text_primary(#FFFFFF) desc="Install: Kurdistan Map"
+    menu: [Install]
+    desc: "Kurdistan Map. undated · 22 MB · Iraq"
+[ic_iconset] Aircraft Icons
+    detail: Icon set · undated · 100 KB · Reference
+    status: Adding to ATAK's icon sets… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Aircraft Icons"
+    menu: [Remove]
+    desc: "Aircraft Icons. Icon set · undated · 100 KB · Reference. Adding to ATAK's icon sets…"
+[ic_iconset] S2U Map Icons
+    detail: Icon set · undated · 2.0 MB · Reference
+    status: Installed in ATAK's icon sets tone_good(#5CC85C)
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2U Map Icons"
+    menu: [Remove]
+    desc: "S2U Map Icons. Icon set · undated · 2.0 MB · Reference. Installed in ATAK's icon sets"
+[ic_iconset] Ships
+    detail: Icon set · undated · 300 KB · Reference
+    status: Not in ATAK's icon sets; tap Add to ATAK tone_attention(#F0A030)
+    button: "Add to ATAK" text_primary(#FFFFFF) desc="Add to ATAK: Ships"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Ships"
+    menu: [Add to ATAK, Remove]
+    desc: "Ships. Icon set · undated · 300 KB · Reference. Not in ATAK's icon sets; tap Add to ATAK"
+[ic_iconset] Vehicles
+    detail: Icon set · undated · 4.0 MB · Reference
+    status: Failed: the download didn't match GitHub's checksum tone_problem(#FF7070)
+    button: "Retry" text_primary(#FFFFFF) desc="Retry: Vehicles"
+    menu: [Retry, Dismiss]
+    desc: "Vehicles. Icon set · undated · 4.0 MB · Reference. Failed: the download didn't match GitHub's checksum"
+[ic_layer_update] Some Layer
+    detail: undated · 0 B · Undated Stuff
+    status: Installed by an earlier test build outside GhostMaps' folder; GhostMaps won't change it tone_attention(#F0A030)
+    button: "Forget" text_primary(#FFFFFF) desc="Forget: Some Layer"
+    menu: [Forget]
+    desc: "Some Layer. undated · 0 B · Undated Stuff. Installed by an earlier test build outside GhostMaps' folder; GhostMaps won't change it"
+
+## BROWSE folder="" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+rows: 16
+[ic_folder] Border / 3 files  desc="Border, 3 files"
+[ic_folder] Caribbean / 1 file  desc="Caribbean, 1 file"
+[ic_folder] Caucasus / 1 file  desc="Caucasus, 1 file"
+[ic_folder] CIP / 1 file  desc="CIP, 1 file"
+[ic_folder] Gaza / 1 file  desc="Gaza, 1 file"
+[ic_folder] Iran / 3 files  desc="Iran, 3 files"
+[ic_folder] Iraq / 1 file  desc="Iraq, 1 file"
+[ic_folder] Lebanon / 2 files  desc="Lebanon, 2 files"
+[ic_folder] Reference / 4 files  desc="Reference, 4 files"
+[ic_folder] Somalia / 1 file  desc="Somalia, 1 file"
+[ic_folder] Sudan / 1 file  desc="Sudan, 1 file"
+[ic_folder] Syria / 1 file  desc="Syria, 1 file"
+[ic_folder] Ukraine / 1 file  desc="Ukraine, 1 file"
+[ic_folder] Undated Stuff / 1 file  desc="Undated Stuff, 1 file"
+[ic_folder] US / 1 file  desc="US, 1 file"
+[ic_folder] Yemen / 1 file  desc="Yemen, 1 file"
+
+## BROWSE folder="Iran" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran" desc="Up one folder: Iran"
+status:
+  | 24 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] All folders / Up one folder  desc="Up one folder"
+[ic_folder] Archive / 1 file  desc="Archive, 1 file"
+[ic_layer_update] Iran Kinetic Events October 12 2026 v1.kmz
+    detail: Oct 12, 2026 · 12 MB
+    status: Newer version available (installed: Oct 10, 2026) tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: Iran Kinetic Events October 12 2026 v1.kmz"
+    menu: [Update]
+    desc: "Iran Kinetic Events October 12 2026 v1.kmz. Oct 12, 2026 · 12 MB. Newer version available (installed: Oct 10, 2026)"
+[ic_layer_installed] Iran Kinetic Events October 10 2026 v1.kmz
+    detail: Oct 10, 2026 · 3.0 MB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Iran Kinetic Events October 10 2026 v1.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Iran Kinetic Events October 10 2026 v1.kmz"
+    menu: [Show on map, Remove]
+    desc: "Iran Kinetic Events October 10 2026 v1.kmz. Oct 10, 2026 · 3.0 MB. On the map"
+
+## BROWSE folder="Iran/Archive" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Iran › Archive" desc="Up one folder: Iran › Archive"
+status:
+  | 24 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Iran / Up one folder  desc="Up one folder"
+[ic_layer_installed] Iran Kinetic Events October 1 2026 v1.kmz
+    detail: Oct 1, 2026 · 1.0 MB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Iran Kinetic Events October 1 2026 v1.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Iran Kinetic Events October 1 2026 v1.kmz"
+    menu: [Show on map, Remove]
+    desc: "Iran Kinetic Events October 1 2026 v1.kmz. Oct 1, 2026 · 1.0 MB. On the map"
+
+## BROWSE folder="Reference" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Reference" desc="Up one folder: Reference"
+status:
+  | 24 files on GitHub · checked 5 min ago
+rows: 5
+[ic_up] All folders / Up one folder  desc="Up one folder"
+[ic_iconset] Aircraft Icons.zip
+    detail: Icon set · undated · 100 KB
+    status: Adding to ATAK's icon sets… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Aircraft Icons.zip"
+    menu: [Remove]
+    desc: "Aircraft Icons.zip. Icon set · undated · 100 KB. Adding to ATAK's icon sets…"
+[ic_iconset] S2U Map Icons.zip
+    detail: Icon set · undated · 2.0 MB
+    status: Installed in ATAK's icon sets tone_good(#5CC85C)
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2U Map Icons.zip"
+    menu: [Remove]
+    desc: "S2U Map Icons.zip. Icon set · undated · 2.0 MB. Installed in ATAK's icon sets"
+[ic_iconset] Ships.zip
+    detail: Icon set · undated · 300 KB
+    status: Not in ATAK's icon sets; tap Add to ATAK tone_attention(#F0A030)
+    button: "Add to ATAK" text_primary(#FFFFFF) desc="Add to ATAK: Ships.zip"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Ships.zip"
+    menu: [Add to ATAK, Remove]
+    desc: "Ships.zip. Icon set · undated · 300 KB. Not in ATAK's icon sets; tap Add to ATAK"
+[ic_iconset] Vehicles.zip
+    detail: Icon set · undated · 4.0 MB
+    status: Failed: the download didn't match GitHub's checksum tone_problem(#FF7070)
+    button: "Retry" text_primary(#FFFFFF) desc="Retry: Vehicles.zip"
+    menu: [Retry, Dismiss]
+    desc: "Vehicles.zip. Icon set · undated · 4.0 MB. Failed: the download didn't match GitHub's checksum"
+
+## BROWSE folder="Border" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Border" desc="Up one folder: Border"
+status:
+  | 24 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] All folders / Up one folder  desc="Up one folder"
+[ic_folder] Archive / 1 file  desc="Archive, 1 file"
+[ic_layer_installed] Border Crossings October 20 2026.kmz
+    detail: Oct 20, 2026 · 1.0 MB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Border Crossings October 20 2026.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Border Crossings October 20 2026.kmz"
+    menu: [Show on map, Remove]
+    desc: "Border Crossings October 20 2026.kmz. Oct 20, 2026 · 1.0 MB. On the map"
+[ic_layer_installed] Border Crossings October 1 2026.kmz
+    detail: Oct 1, 2026 · 1.0 MB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Border Crossings October 1 2026.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Border Crossings October 1 2026.kmz"
+    menu: [Show on map, Remove]
+    desc: "Border Crossings October 1 2026.kmz. Oct 1, 2026 · 1.0 MB. On the map"
+
+## BROWSE folder="Border/Archive" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Border › Archive" desc="Up one folder: Border › Archive"
+status:
+  | 24 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Border / Up one folder  desc="Up one folder"
+[ic_layer] Border Crossings September 1 2026.kmz
+    detail: Sep 1, 2026 · 1.0 MB
+    status: Another version is installed (Oct 1, 2026) tone_normal(#A0A0A0)
+    button: "Install" text_primary(#FFFFFF) desc="Install: Border Crossings September 1 2026.kmz"
+    menu: [Install]
+    desc: "Border Crossings September 1 2026.kmz. Sep 1, 2026 · 1.0 MB. Another version is installed (Oct 1, 2026)"
+
+## BROWSE folder="" filter="haiti"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (18)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "haiti" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+rows: 1
+[ic_layer] Haiti Gangs.kmz
+    detail: undated · 2.0 MB · Haiti
+    status: Downloading 7% tone_normal(#A0A0A0)
+    progress: 7%
+    button: "Stop" text_primary(#FFFFFF) desc="Stop: Haiti Gangs.kmz"
+    menu: [Stop]
+    desc: "Haiti Gangs.kmz. undated · 2.0 MB · Haiti. Downloading 7%"
+
+## INSTALLED folder="" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (18)" tone_attention(#F0A030) bold selected desc="Installed (18), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 3 updates available.
+rows: 20
+[section] Map layers
+[ic_layer_update] Iran Kinetic Events
+    detail: Oct 10, 2026 · 3.0 MB · Iran
+    status: Update available: Oct 12, 2026 tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: Iran Kinetic Events"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Iran Kinetic Events"
+    menu: [Update, Show on map, Remove]
+    desc: "Iran Kinetic Events. Oct 10, 2026 · 3.0 MB · Iran. Update available: Oct 12, 2026"
+[ic_layer_update] Iran Kinetic Events
+    detail: Oct 1, 2026 · 1.0 MB · Archive
+    status: Update available: Oct 12, 2026 tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: Iran Kinetic Events"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Iran Kinetic Events"
+    menu: [Update, Show on map, Remove]
+    desc: "Iran Kinetic Events. Oct 1, 2026 · 1.0 MB · Archive. Update available: Oct 12, 2026"
+[ic_layer_update] Kinetic Activities Last 30 Days
+    detail: undated · 39 MB · CIP
+    status: Updated on GitHub tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: Kinetic Activities Last 30 Days"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Kinetic Activities Last 30 Days"
+    menu: [Update, Show on map, Remove]
+    desc: "Kinetic Activities Last 30 Days. undated · 39 MB · CIP. Updated on GitHub"
+[ic_layer_update] Sudan Frontline
+    detail: Oct 25, 2026 · 20 KB · Sudan
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: Sudan Frontline"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Sudan Frontline"
+    menu: [Reload, Remove]
+    desc: "Sudan Frontline. Oct 25, 2026 · 20 KB · Sudan. Not on the map; tap Reload"
+[ic_layer_update] Border Crossings
+    detail: Oct 1, 2026 · 1.0 MB · Border
+    status: Newer version Oct 20, 2026 is also installed; this one can be removed tone_attention(#F0A030)
+    button: "Remove" button_text_remove(#FF8A80) desc="Remove: Border Crossings"
+    menu: [Remove, Show on map]
+    desc: "Border Crossings. Oct 1, 2026 · 1.0 MB · Border. Newer version Oct 20, 2026 is also installed; this one can be removed"
+[ic_layer_update] Venezuela Strikes
+    detail: Sep 3, 2026 · 1.0 MB · Venezuela
+    status: No longer on GitHub tone_attention(#F0A030)
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Venezuela Strikes"
+    menu: [Remove]
+    desc: "Venezuela Strikes. Sep 3, 2026 · 1.0 MB · Venezuela. No longer on GitHub"
+[ic_layer_installed] Haiti Gangs
+    detail: undated · 1.2 MB · Haiti
+    status: Downloading 7% tone_normal(#A0A0A0)
+    progress: 7%
+    button: "Stop" text_primary(#FFFFFF) desc="Stop: Haiti Gangs"
+    menu: [Stop]
+    desc: "Haiti Gangs. undated · 1.2 MB · Haiti. Downloading 7%"
+[ic_layer_update] Kurdistan Map
+    detail: undated · 20 MB · Kurdistan
+    status: No longer on GitHub. Similar file: Kurdistan_Map.kmz tone_attention(#F0A030)
+    button: "Replace…" text_primary(#FFFFFF) desc="Replace…: Kurdistan Map"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Kurdistan Map"
+    menu: [Replace…, Show on map, Remove]
+    desc: "Kurdistan Map. undated · 20 MB · Kurdistan. No longer on GitHub. Similar file: Kurdistan_Map.kmz"
+[ic_layer_update] Some Layer
+    detail: undated · 0 B · Undated Stuff
+    status: Installed by an earlier test build outside GhostMaps' folder; GhostMaps won't change it tone_attention(#F0A030)
+    button: "Forget" text_primary(#FFFFFF) desc="Forget: Some Layer"
+    menu: [Forget]
+    desc: "Some Layer. undated · 0 B · Undated Stuff. Installed by an earlier test build outside GhostMaps' folder; GhostMaps won't change it"
+[ic_layer] Syria Control
+    detail: Oct 26, 2026 · 64 KB · Syria
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Syria Control"
+    menu: [Remove]
+    desc: "Syria Control. Oct 26, 2026 · 64 KB · Syria. ATAK is loading it…"
+[ic_layer] Armenia Border
+    detail: Oct 22, 2026 · 2.4 MB · Caucasus
+    status: Removing… tone_normal(#A0A0A0)
+    progress: indeterminate
+    desc: "Armenia Border. Oct 22, 2026 · 2.4 MB · Caucasus. Removing…"
+[ic_layer_installed] Border Crossings
+    detail: Oct 20, 2026 · 1.0 MB · Border
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Border Crossings"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Border Crossings"
+    menu: [Show on map, Remove]
+    desc: "Border Crossings. Oct 20, 2026 · 1.0 MB · Border. On the map"
+[ic_layer_installed] Litani River
+    detail: Aug 1, 2026 · 900 KB · Lebanon
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Litani River"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Litani River"
+    menu: [Show on map, Remove]
+    desc: "Litani River. Aug 1, 2026 · 900 KB · Lebanon. On the map"
+[section] Icon sets
+[ic_iconset] Vehicles
+    detail: Icon set · undated · 4.0 MB · Reference
+    status: Failed: the download didn't match GitHub's checksum tone_problem(#FF7070)
+    button: "Retry" text_primary(#FFFFFF) desc="Retry: Vehicles"
+    menu: [Retry, Dismiss]
+    desc: "Vehicles. Icon set · undated · 4.0 MB · Reference. Failed: the download didn't match GitHub's checksum"
+[ic_iconset] Old Icons
+    detail: Icon set · undated · 50 KB · Reference
+    status: No longer on GitHub tone_attention(#F0A030)
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Old Icons"
+    menu: [Remove]
+    desc: "Old Icons. Icon set · undated · 50 KB · Reference. No longer on GitHub"
+[ic_iconset] Ships
+    detail: Icon set · undated · 300 KB · Reference
+    status: Not in ATAK's icon sets; tap Add to ATAK tone_attention(#F0A030)
+    button: "Add to ATAK" text_primary(#FFFFFF) desc="Add to ATAK: Ships"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Ships"
+    menu: [Add to ATAK, Remove]
+    desc: "Ships. Icon set · undated · 300 KB · Reference. Not in ATAK's icon sets; tap Add to ATAK"
+[ic_iconset] Aircraft Icons
+    detail: Icon set · undated · 100 KB · Reference
+    status: Adding to ATAK's icon sets… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Aircraft Icons"
+    menu: [Remove]
+    desc: "Aircraft Icons. Icon set · undated · 100 KB · Reference. Adding to ATAK's icon sets…"
+[ic_iconset] S2U Map Icons
+    detail: Icon set · undated · 2.0 MB · Reference
+    status: Installed in ATAK's icon sets tone_good(#5CC85C)
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2U Map Icons"
+    menu: [Remove]
+    desc: "S2U Map Icons. Icon set · undated · 2.0 MB · Reference. Installed in ATAK's icon sets"
+
+## INSTALLED folder="" filter="icons"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (18)" tone_attention(#F0A030) bold selected desc="Installed (18), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "icons" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 24 files on GitHub · checked 5 min ago
+  | 3 updates available.
+rows: 4
+[section] Icon sets
+[ic_iconset] Old Icons
+    detail: Icon set · undated · 50 KB · Reference
+    status: No longer on GitHub tone_attention(#F0A030)
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Old Icons"
+    menu: [Remove]
+    desc: "Old Icons. Icon set · undated · 50 KB · Reference. No longer on GitHub"
+[ic_iconset] Aircraft Icons
+    detail: Icon set · undated · 100 KB · Reference
+    status: Adding to ATAK's icon sets… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Aircraft Icons"
+    menu: [Remove]
+    desc: "Aircraft Icons. Icon set · undated · 100 KB · Reference. Adding to ATAK's icon sets…"
+[ic_iconset] S2U Map Icons
+    detail: Icon set · undated · 2.0 MB · Reference
+    status: Installed in ATAK's icon sets tone_good(#5CC85C)
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2U Map Icons"
+    menu: [Remove]
+    desc: "S2U Map Icons. Icon set · undated · 2.0 MB · Reference. Installed in ATAK's icon sets"
+
+## Update all button
+dialog "Install 3 updates?"
+  | Total download: 56 MB. Each older version is removed once its replacement is on the map.
+  [Download] [Cancel]
+  Download -> engine.updateAll()
+metered: dialog "Install 3 updates?"
+  | Total download: 56 MB. Each older version is removed once its replacement is on the map.
+  | 
+  | You're on a metered connection (cellular or hotspot).
+  [Download] [Cancel]
+  Download -> engine.updateAll()
+
+## Latest tab: what each row does
+
+[ic_layer] Wildfires
+  tap: nothing
+  long-press: nothing
+  CANCEL: engine.cancel(US/Wildfires/Wildfires_October_29_2026.kmz)
+
+[ic_layer] Ukraine FLOT
+  tap: dialog "Stop downloading Ukraine_FLOT_October_28_2026.kmz?"
+      | What's already downloaded is kept, so installing it again continues where it left off.
+      [Stop] [Keep going]
+      Stop -> engine.cancel(Ukraine/Ukraine_FLOT_October_28_2026.kmz)
+  long-press: menu [Stop]
+  CANCEL: dialog "Stop downloading Ukraine_FLOT_October_28_2026.kmz?"
+      | What's already downloaded is kept, so installing it again continues where it left off.
+      [Stop] [Keep going]
+      Stop -> engine.cancel(Ukraine/Ukraine_FLOT_October_28_2026.kmz)
+
+[ic_layer] Gaza Aid Routes
+  tap: engine.cancel(Gaza/Gaza_Aid_Routes_October_27_2026.kmz)
+  long-press: menu [Stop]
+  CANCEL: engine.cancel(Gaza/Gaza_Aid_Routes_October_27_2026.kmz)
+
+[ic_layer] Syria Control
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove Syria Control (Oct 26, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(syria)
+
+[ic_layer_update] Sudan Frontline
+  tap: engine.reload(sudan)
+  long-press: menu [Reload, Remove]
+  RELOAD: engine.reload(sudan)
+  REMOVE: dialog "Remove Sudan Frontline (Oct 25, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(sudan)
+
+[ic_layer] Armenia Border
+  tap: nothing
+  long-press: nothing
+
+[ic_layer_installed] Border Crossings
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/Border_Crossings_October_20_2026.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Border_Crossings_October_20_2026.kmz
+  REMOVE: dialog "Remove Border Crossings (Oct 20, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(border-20)
+
+[ic_layer] Lebanon FLOT
+  tap: engine.install(Lebanon/Lebanon_FLOT_October_20_2026.kmz)
+  long-press: menu [Retry, Dismiss]
+  RETRY: engine.install(Lebanon/Lebanon_FLOT_October_20_2026.kmz)
+  DISMISS: engine.cancel(Lebanon/Lebanon_FLOT_October_20_2026.kmz)
+
+[ic_layer] Yemen FLOT
+  tap: nothing
+  long-press: nothing
+  CANCEL: engine.cancel(Yemen/Yemen_FLOT_October_15_2026.kmz)
+
+[ic_layer_update] Iran Kinetic Events
+  tap: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  tap (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  long-press: menu [Update]
+  UPDATE: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  UPDATE (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+
+[ic_layer] Somalia Al Shabaab
+  tap: dialog "Already on this device"
+      | Somalia Al Shabaab is already loaded from outside GhostMaps (for example DataSync):
+      | 
+      | atak/overlays/Somalia_Al_Shabaab_September_1_2026.kmz
+      | 
+      | Installing it here as well puts a second copy on the map. GhostMaps never changes or removes files it didn't install.
+      [Install anyway] [Cancel]
+      Install anyway ->
+        dialog "Download 25 MB?"
+          | Somalia_Al_Shabaab_October_5_2026.kmz is 25 MB.
+          [Download] [Cancel]
+          Download -> engine.install(Somalia/Somalia_Al_Shabaab_October_5_2026.kmz)
+  tap (metered): dialog "Already on this device"
+      | Somalia Al Shabaab is already loaded from outside GhostMaps (for example DataSync):
+      | 
+      | atak/overlays/Somalia_Al_Shabaab_September_1_2026.kmz
+      | 
+      | Installing it here as well puts a second copy on the map. GhostMaps never changes or removes files it didn't install.
+      [Install anyway] [Cancel]
+      Install anyway ->
+        dialog "Download 25 MB?"
+          | Somalia_Al_Shabaab_October_5_2026.kmz is 25 MB.
+          | 
+          | You're on a metered connection (cellular or hotspot).
+          [Download] [Cancel]
+          Download -> engine.install(Somalia/Somalia_Al_Shabaab_October_5_2026.kmz)
+  long-press: menu [Install]
+  INSTALL: dialog "Already on this device"
+      | Somalia Al Shabaab is already loaded from outside GhostMaps (for example DataSync):
+      | 
+      | atak/overlays/Somalia_Al_Shabaab_September_1_2026.kmz
+      | 
+      | Installing it here as well puts a second copy on the map. GhostMaps never changes or removes files it didn't install.
+      [Install anyway] [Cancel]
+      Install anyway ->
+        dialog "Download 25 MB?"
+          | Somalia_Al_Shabaab_October_5_2026.kmz is 25 MB.
+          [Download] [Cancel]
+          Download -> engine.install(Somalia/Somalia_Al_Shabaab_October_5_2026.kmz)
+  INSTALL (metered): dialog "Already on this device"
+      | Somalia Al Shabaab is already loaded from outside GhostMaps (for example DataSync):
+      | 
+      | atak/overlays/Somalia_Al_Shabaab_September_1_2026.kmz
+      | 
+      | Installing it here as well puts a second copy on the map. GhostMaps never changes or removes files it didn't install.
+      [Install anyway] [Cancel]
+      Install anyway ->
+        dialog "Download 25 MB?"
+          | Somalia_Al_Shabaab_October_5_2026.kmz is 25 MB.
+          | 
+          | You're on a metered connection (cellular or hotspot).
+          [Download] [Cancel]
+          Download -> engine.install(Somalia/Somalia_Al_Shabaab_October_5_2026.kmz)
+
+[ic_layer_installed] Litani River
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/Litani_River_August_1_2026.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Litani_River_August_1_2026.kmz
+  REMOVE: dialog "Remove Litani River (Aug 1, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(litani)
+
+[ic_layer] Haiti Gangs
+  tap: dialog "Stop downloading Haiti_Gangs.kmz?"
+      | What's already downloaded is kept, so installing it again continues where it left off.
+      [Stop] [Keep going]
+      Stop -> engine.cancel(Caribbean/Haiti/Haiti_Gangs.kmz)
+  long-press: menu [Stop]
+  CANCEL: dialog "Stop downloading Haiti_Gangs.kmz?"
+      | What's already downloaded is kept, so installing it again continues where it left off.
+      [Stop] [Keep going]
+      Stop -> engine.cancel(Caribbean/Haiti/Haiti_Gangs.kmz)
+
+[ic_layer_update] Kinetic Activities Last 30 Days
+  tap: dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  tap (metered): dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  long-press: menu [Update, Remove]
+  UPDATE: dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  UPDATE (metered): dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  REMOVE: dialog "Remove Kinetic Activities Last 30 Days?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(cip)
+
+[ic_layer] Kurdistan Map
+  tap: dialog "Download 22 MB?"
+      | Kurdistan_Map.kmz is 22 MB.
+      [Download] [Cancel]
+      Download -> engine.install(Iraq/Kurdistan_Map.kmz)
+  tap (metered): dialog "Download 22 MB?"
+      | Kurdistan_Map.kmz is 22 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.install(Iraq/Kurdistan_Map.kmz)
+  long-press: menu [Install]
+  INSTALL: dialog "Download 22 MB?"
+      | Kurdistan_Map.kmz is 22 MB.
+      [Download] [Cancel]
+      Download -> engine.install(Iraq/Kurdistan_Map.kmz)
+  INSTALL (metered): dialog "Download 22 MB?"
+      | Kurdistan_Map.kmz is 22 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.install(Iraq/Kurdistan_Map.kmz)
+
+[ic_iconset] Aircraft Icons
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove Aircraft Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(air)
+
+[ic_iconset] S2U Map Icons
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove S2U Map Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(icons)
+
+[ic_iconset] Ships
+  tap: engine.reload(ships)
+  long-press: menu [Add to ATAK, Remove]
+  ADD_ICONS: engine.reload(ships)
+  REMOVE: dialog "Remove Ships?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(ships)
+
+[ic_iconset] Vehicles
+  tap: engine.install(Reference/Vehicles.zip)
+  long-press: menu [Retry, Dismiss]
+  RETRY: engine.install(Reference/Vehicles.zip)
+  DISMISS: engine.cancel(Reference/Vehicles.zip)
+
+[ic_layer_update] Some Layer
+  tap: menu [Forget]
+  long-press: menu [Forget]
+  FORGET: dialog "Forget Some Layer.kmz?"
+      | GhostMaps stops tracking this file but leaves it where it is (/storage/emulated/0/atak/overlays/Some Layer.kmz). To take it off the map, remove it in ATAK's Overlay Manager.
+      [Forget] [Cancel]
+      Forget -> engine.forget(legacy)
+
+## Browse tab: what each row does
+
+[ic_folder] Border / 3 files  desc="Border, 3 files"
+  tap: go to folder "Border"
+  long-press: nothing
+
+[ic_folder] Caribbean / 1 file  desc="Caribbean, 1 file"
+  tap: go to folder "Caribbean"
+  long-press: nothing
+
+[ic_folder] Caucasus / 1 file  desc="Caucasus, 1 file"
+  tap: go to folder "Caucasus"
+  long-press: nothing
+
+[ic_folder] CIP / 1 file  desc="CIP, 1 file"
+  tap: go to folder "CIP"
+  long-press: nothing
+
+[ic_folder] Gaza / 1 file  desc="Gaza, 1 file"
+  tap: go to folder "Gaza"
+  long-press: nothing
+
+[ic_folder] Iran / 3 files  desc="Iran, 3 files"
+  tap: go to folder "Iran"
+  long-press: nothing
+
+[ic_folder] Iraq / 1 file  desc="Iraq, 1 file"
+  tap: go to folder "Iraq"
+  long-press: nothing
+
+[ic_folder] Lebanon / 2 files  desc="Lebanon, 2 files"
+  tap: go to folder "Lebanon"
+  long-press: nothing
+
+[ic_folder] Reference / 4 files  desc="Reference, 4 files"
+  tap: go to folder "Reference"
+  long-press: nothing
+
+[ic_folder] Somalia / 1 file  desc="Somalia, 1 file"
+  tap: go to folder "Somalia"
+  long-press: nothing
+
+[ic_folder] Sudan / 1 file  desc="Sudan, 1 file"
+  tap: go to folder "Sudan"
+  long-press: nothing
+
+[ic_folder] Syria / 1 file  desc="Syria, 1 file"
+  tap: go to folder "Syria"
+  long-press: nothing
+
+[ic_folder] Ukraine / 1 file  desc="Ukraine, 1 file"
+  tap: go to folder "Ukraine"
+  long-press: nothing
+
+[ic_folder] Undated Stuff / 1 file  desc="Undated Stuff, 1 file"
+  tap: go to folder "Undated Stuff"
+  long-press: nothing
+
+[ic_folder] US / 1 file  desc="US, 1 file"
+  tap: go to folder "US"
+  long-press: nothing
+
+[ic_folder] Yemen / 1 file  desc="Yemen, 1 file"
+  tap: go to folder "Yemen"
+  long-press: nothing
+
+[ic_up] All folders / Up one folder  desc="Up one folder"
+  tap: go to folder ""
+  long-press: nothing
+
+[ic_folder] Archive / 1 file  desc="Archive, 1 file"
+  tap: go to folder "Iran/Archive"
+  long-press: nothing
+
+[ic_layer_update] Iran Kinetic Events October 12 2026 v1.kmz
+  tap: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  tap (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  long-press: menu [Update]
+  UPDATE: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  UPDATE (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+
+[ic_layer_installed] Iran Kinetic Events October 10 2026 v1.kmz
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+  REMOVE: dialog "Remove Iran Kinetic Events (Oct 10, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(old-iran)
+
+[ic_up] All folders / Up one folder  desc="Up one folder"
+  tap: go to folder ""
+  long-press: nothing
+
+[ic_iconset] Aircraft Icons.zip
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove Aircraft Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(air)
+
+[ic_iconset] S2U Map Icons.zip
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove S2U Map Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(icons)
+
+[ic_iconset] Ships.zip
+  tap: engine.reload(ships)
+  long-press: menu [Add to ATAK, Remove]
+  ADD_ICONS: engine.reload(ships)
+  REMOVE: dialog "Remove Ships?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(ships)
+
+[ic_iconset] Vehicles.zip
+  tap: engine.install(Reference/Vehicles.zip)
+  long-press: menu [Retry, Dismiss]
+  RETRY: engine.install(Reference/Vehicles.zip)
+  DISMISS: engine.cancel(Reference/Vehicles.zip)
+
+[ic_up] Border / Up one folder  desc="Up one folder"
+  tap: go to folder "Border"
+  long-press: nothing
+
+[ic_layer] Border Crossings September 1 2026.kmz
+  tap: engine.install(Border/Archive/Border_Crossings_September_1_2026.kmz)
+  long-press: menu [Install]
+  INSTALL: engine.install(Border/Archive/Border_Crossings_September_1_2026.kmz)
+
+## Installed tab: what each row does
+
+[section] Map layers
+  tap: nothing
+  long-press: nothing
+
+[ic_layer_update] Iran Kinetic Events
+  tap: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  tap (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  long-press: menu [Update, Show on map, Remove]
+  UPDATE: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  UPDATE (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  REMOVE: dialog "Remove Iran Kinetic Events (Oct 10, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(old-iran)
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+
+[ic_layer_update] Iran Kinetic Events
+  tap: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  tap (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  long-press: menu [Update, Show on map, Remove]
+  UPDATE: dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  UPDATE (metered): dialog "Download 12 MB?"
+      | Iran_Kinetic_Events_October_12_2026_v1.kmz is 12 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz)
+  REMOVE: dialog "Remove Iran Kinetic Events (Oct 1, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(iran-old)
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Iran_Kinetic_Events_October_1_2026_v1.kmz
+
+[ic_layer_update] Kinetic Activities Last 30 Days
+  tap: dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  tap (metered): dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  long-press: menu [Update, Show on map, Remove]
+  UPDATE: dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  UPDATE (metered): dialog "Download 40 MB?"
+      | Kinetic_Activities_Last_30_Days.kmz is 40 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(CIP/Kinetic_Activities_Last_30_Days.kmz)
+  REMOVE: dialog "Remove Kinetic Activities Last 30 Days?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(cip)
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Kinetic_Activities_Last_30_Days.kmz
+
+[ic_layer_update] Sudan Frontline
+  tap: engine.reload(sudan)
+  long-press: menu [Reload, Remove]
+  RELOAD: engine.reload(sudan)
+  REMOVE: dialog "Remove Sudan Frontline (Oct 25, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(sudan)
+
+[ic_layer_update] Border Crossings
+  tap: menu [Remove, Show on map]
+  long-press: menu [Remove, Show on map]
+  REMOVE: dialog "Remove Border Crossings (Oct 1, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(border-1)
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Border_Crossings_October_1_2026.kmz
+
+[ic_layer_update] Venezuela Strikes
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove Venezuela Strikes (Sep 3, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(venezuela)
+
+[ic_layer_installed] Haiti Gangs
+  tap: dialog "Stop downloading Haiti_Gangs.kmz?"
+      | What's already downloaded is kept, so installing it again continues where it left off.
+      [Stop] [Keep going]
+      Stop -> engine.cancel(Caribbean/Haiti/Haiti_Gangs.kmz)
+  long-press: menu [Stop]
+  CANCEL: dialog "Stop downloading Haiti_Gangs.kmz?"
+      | What's already downloaded is kept, so installing it again continues where it left off.
+      [Stop] [Keep going]
+      Stop -> engine.cancel(Caribbean/Haiti/Haiti_Gangs.kmz)
+
+[ic_layer_update] Kurdistan Map
+  tap: dialog "Replace with a similar file?"
+      | Installed: Kurdistan/Kurdistan_Map.kmz
+      | (no longer on GitHub)
+      | 
+      | Similar file on GitHub: Kurdistan_Map.kmz
+      | in Iraq
+      | 
+      | GhostMaps can't tell for sure that this is the same map. Install it and remove the old one?
+      [Replace] [Cancel]
+      Replace ->
+        dialog "Download 22 MB?"
+          | Kurdistan_Map.kmz is 22 MB.
+          [Download] [Cancel]
+          Download -> engine.replaceWith(kurdistan, Iraq/Kurdistan_Map.kmz)
+  tap (metered): dialog "Replace with a similar file?"
+      | Installed: Kurdistan/Kurdistan_Map.kmz
+      | (no longer on GitHub)
+      | 
+      | Similar file on GitHub: Kurdistan_Map.kmz
+      | in Iraq
+      | 
+      | GhostMaps can't tell for sure that this is the same map. Install it and remove the old one?
+      [Replace] [Cancel]
+      Replace ->
+        dialog "Download 22 MB?"
+          | Kurdistan_Map.kmz is 22 MB.
+          | 
+          | You're on a metered connection (cellular or hotspot).
+          [Download] [Cancel]
+          Download -> engine.replaceWith(kurdistan, Iraq/Kurdistan_Map.kmz)
+  long-press: menu [Replace…, Show on map, Remove]
+  REPLACE: dialog "Replace with a similar file?"
+      | Installed: Kurdistan/Kurdistan_Map.kmz
+      | (no longer on GitHub)
+      | 
+      | Similar file on GitHub: Kurdistan_Map.kmz
+      | in Iraq
+      | 
+      | GhostMaps can't tell for sure that this is the same map. Install it and remove the old one?
+      [Replace] [Cancel]
+      Replace ->
+        dialog "Download 22 MB?"
+          | Kurdistan_Map.kmz is 22 MB.
+          [Download] [Cancel]
+          Download -> engine.replaceWith(kurdistan, Iraq/Kurdistan_Map.kmz)
+  REPLACE (metered): dialog "Replace with a similar file?"
+      | Installed: Kurdistan/Kurdistan_Map.kmz
+      | (no longer on GitHub)
+      | 
+      | Similar file on GitHub: Kurdistan_Map.kmz
+      | in Iraq
+      | 
+      | GhostMaps can't tell for sure that this is the same map. Install it and remove the old one?
+      [Replace] [Cancel]
+      Replace ->
+        dialog "Download 22 MB?"
+          | Kurdistan_Map.kmz is 22 MB.
+          | 
+          | You're on a metered connection (cellular or hotspot).
+          [Download] [Cancel]
+          Download -> engine.replaceWith(kurdistan, Iraq/Kurdistan_Map.kmz)
+  REMOVE: dialog "Remove Kurdistan Map?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(kurdistan)
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Kurdistan_Map.kmz
+
+[ic_layer_update] Some Layer
+  tap: menu [Forget]
+  long-press: menu [Forget]
+  FORGET: dialog "Forget Some Layer.kmz?"
+      | GhostMaps stops tracking this file but leaves it where it is (/storage/emulated/0/atak/overlays/Some Layer.kmz). To take it off the map, remove it in ATAK's Overlay Manager.
+      [Forget] [Cancel]
+      Forget -> engine.forget(legacy)
+
+[ic_layer] Syria Control
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove Syria Control (Oct 26, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(syria)
+
+[ic_layer] Armenia Border
+  tap: nothing
+  long-press: nothing
+
+[ic_layer_installed] Border Crossings
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/Border_Crossings_October_20_2026.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Border_Crossings_October_20_2026.kmz
+  REMOVE: dialog "Remove Border Crossings (Oct 20, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(border-20)
+
+[ic_layer_installed] Litani River
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/Litani_River_August_1_2026.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Litani_River_August_1_2026.kmz
+  REMOVE: dialog "Remove Litani River (Aug 1, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(litani)
+
+[section] Icon sets
+  tap: nothing
+  long-press: nothing
+
+[ic_iconset] Vehicles
+  tap: engine.install(Reference/Vehicles.zip)
+  long-press: menu [Retry, Dismiss]
+  RETRY: engine.install(Reference/Vehicles.zip)
+  DISMISS: engine.cancel(Reference/Vehicles.zip)
+
+[ic_iconset] Old Icons
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove Old Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(oldicons)
+
+[ic_iconset] Ships
+  tap: engine.reload(ships)
+  long-press: menu [Add to ATAK, Remove]
+  ADD_ICONS: engine.reload(ships)
+  REMOVE: dialog "Remove Ships?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(ships)
+
+[ic_iconset] Aircraft Icons
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove Aircraft Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(air)
+
+[ic_iconset] S2U Map Icons
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove S2U Map Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(icons)

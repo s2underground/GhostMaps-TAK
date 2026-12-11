@@ -1,0 +1,195 @@
+# Engine: changes made outside GhostMaps
+
+## layer deleted in Overlay Manager is forgotten after the grace period
+
+### deleted in ATAK: first look (t=+2000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz, remove Iran_Kinetic_Events_October_10_2026_v1.kmz]
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=NOT_LOADED status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[] iconSets=[]
+files: [atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### after the grace period (t=+12001 ms)
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+atak: loaded=[] iconSets=[]
+files: [atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": []
+}
+
+## nothing is decided while storage is unavailable
+
+### storage unmounted for five minutes (t=+301000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=NOT_LOADED status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[] iconSets=[]
+files: [atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+troubleshooting report:
+listing: 1 files @ 0123456789abcdef0123456789abcdef01234567
+device: 0 loaded files, storage UNAVAILABLE
+records:
+  NOT_LOADED ACTIVE MAP_LAYER Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz
+      -> <root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (FILE MISSING)
+jobs:
+
+## nothing is decided while ATAK can't be read
+
+### ATAK unreadable for five minutes (t=+301000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=ACTIVE status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+troubleshooting report:
+listing: 1 files @ 0123456789abcdef0123456789abcdef01234567
+device: unreadable
+records:
+  ACTIVE ACTIVE MAP_LAYER Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz
+      -> <root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+jobs:
+
+## a lost layer is reloaded once, only after start-up and panel use
+
+### ATAK dropped it during start-up (t=+2000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+notified: [Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=NOT_LOADED status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000001000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### after start-up, panel not used (t=+63000 ms)
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=NOT_LOADED status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+
+### panel opened (t=+64000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=LOADING status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+
+### five more panel opens and ATAK events (t=+114000 ms)
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=NOT_LOADED status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+
+### reload tapped (t=+114000 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=1 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz IMPORT_REQUESTED presence=LOADING status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "IMPORT_REQUESTED",
+   "stateSince": 1700000114000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}

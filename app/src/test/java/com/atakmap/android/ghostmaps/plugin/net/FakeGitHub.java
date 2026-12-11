@@ -48,9 +48,13 @@ final class FakeGitHub implements AutoCloseable {
     final AtomicInteger apiCalls = new AtomicInteger();
     final AtomicInteger treeCalls = new AtomicInteger();
     final List<String> rangeHeaders = Collections.synchronizedList(new ArrayList<String>());
+    /** Every request and the status it got, for the golden files (port numbers left out). */
+    final List<String> requests = Collections.synchronizedList(new ArrayList<String>());
 
     /** One HTTP request. */
     private static final class Request {
+        String method;
+        String target;
         String path;
         final Map<String, String> headers = new LinkedHashMap<>();
 
@@ -235,6 +239,8 @@ final class FakeGitHub implements AutoCloseable {
                 return;
             String[] parts = line.split(" ");
             String target = parts.length > 1 ? parts[1] : "/";
+            q.method = parts[0];
+            q.target = target;
             int qm = target.indexOf('?');
             q.path = qm < 0 ? target : target.substring(0, qm);
             while ((line = readLine(in)) != null && !line.isEmpty()) {
@@ -249,10 +255,34 @@ final class FakeGitHub implements AutoCloseable {
             } catch (Exception e) {
                 r = new Response(500, "{}");
             }
+            requests.add(describe(q, r));
             write(sock.getOutputStream(), r);
         } catch (IOException ignored) {
             // client went away
         }
+    }
+
+    /** The client's own headers (not the ones Java adds by itself) and the answer. */
+    private String describe(Request q, Response r) {
+        StringBuilder sb = new StringBuilder(q.method).append(' ').append(q.target);
+        for (String h : new String[] { "Accept", "X-GitHub-Api-Version", "If-None-Match", "Range",
+                "Accept-Encoding", "User-Agent" }) {
+            String v = q.header(h);
+            if (v == null || (h.equals("Accept") && (v.equals("*/*") || v.startsWith("text/html, image/gif"))))
+                continue; // java.net's own Accept when the client sets none (it differs by Java version)
+            sb.append(" [").append(h).append(": ").append(v).append(']');
+        }
+        sb.append(" -> ").append(r.code);
+        String loc = r.headers.get("Location");
+        if (loc != null)
+            sb.append(" Location: ").append(loc.replace(":" + server.getLocalPort(), ":<port>"));
+        String range = r.headers.get("Content-Range");
+        if (range != null)
+            sb.append(" Content-Range: ").append(range);
+        if (r.body != null)
+            sb.append(" (").append(r.cutAfter >= 0 ? "cut after " + Math.min(r.cutAfter, r.body.length) + " of "
+                    : "").append(r.body.length).append(" bytes)");
+        return sb.toString();
     }
 
     private static void write(OutputStream out, Response r) throws IOException {

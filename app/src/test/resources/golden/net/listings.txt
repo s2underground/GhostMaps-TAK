@@ -1,0 +1,164 @@
+# GitHub client: listings
+
+## first listing, unchanged, new commit, rate limit
+cached before anything: null
+
+### refresh: first time
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650000000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (40 bytes)
+  GET /api/repos/o/r/git/trees/1111111111111111111111111111111111111111?recursive=1 [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (394 bytes)
+
+### saved files
+[data/listing.properties, data/tree.json (394)]
+listing.properties:
+  #GhostMaps listing
+  #<date written by java.util.Properties>
+  branch=main
+  checkedAt=1761650000000
+  commit=1111111111111111111111111111111111111111
+  etag="1111111111111111111111111111111111111111"
+tree.json:
+  {"tree":[{"path":"Incident Response (KMZs)\/Coeur d'Alene, Idaho - June 29, 2025\/Map v1.kmz","type":"blob","sha":"8d889ac490fa40791dbd04c3b2f316bf1539925d","size":300000},{"path":"Ref\/S2U Map Icons.zip","type":"blob","sha":"972144e7954d05c717afd1ac2288873c90702f4c","size":1000},{"path":"README.md","type":"blob","sha":"7b6e922fc1cfd6c5d3fe4ee9197afc26b8ef46d9","size":10}],"truncated":false}
+
+### refresh: nothing changed (conditional request)
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650060000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [If-None-Match: "1111111111111111111111111111111111111111"] [User-Agent: GhostMaps-ATAK-plugin] -> 304
+
+### refresh: new commit
+listing: 3 files @ 2222222222222222222222222222222222222222 checkedAt=1761650120000 truncated=false notice=null
+  New/Thing_October_29_2026.kmz sha=e626bf81b3d16ed7070b0d2e18eb5695aa25f576 size=10
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [If-None-Match: "1111111111111111111111111111111111111111"] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (40 bytes)
+  GET /api/repos/o/r/git/trees/2222222222222222222222222222222222222222?recursive=1 [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (509 bytes)
+
+### saved files
+[data/listing.properties, data/listing.properties.bak, data/tree.json (509), data/tree.json.bak (394)]
+listing.properties:
+  #GhostMaps listing
+  #<date written by java.util.Properties>
+  branch=main
+  checkedAt=1761650120000
+  commit=2222222222222222222222222222222222222222
+  etag="2222222222222222222222222222222222222222"
+tree.json:
+  {"tree":[{"path":"Incident Response (KMZs)\/Coeur d'Alene, Idaho - June 29, 2025\/Map v1.kmz","type":"blob","sha":"8d889ac490fa40791dbd04c3b2f316bf1539925d","size":300000},{"path":"Ref\/S2U Map Icons.zip","type":"blob","sha":"972144e7954d05c717afd1ac2288873c90702f4c","size":1000},{"path":"README.md","type":"blob","sha":"7b6e922fc1cfd6c5d3fe4ee9197afc26b8ef46d9","size":10},{"path":"New\/Thing_October_29_2026.kmz","type":"blob","sha":"e626bf81b3d16ed7070b0d2e18eb5695aa25f576","size":10}],"truncated":false}
+
+### refresh: rate limited
+listing: 3 files @ 2222222222222222222222222222222222222222 checkedAt=1761650120000 truncated=false notice=GitHub's hourly limit for this network was reached; it resets at <device's local time for 2030-03-17T17:46Z>
+  New/Thing_October_29_2026.kmz sha=e626bf81b3d16ed7070b0d2e18eb5695aa25f576 size=10
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [If-None-Match: "2222222222222222222222222222222222222222"] [User-Agent: GhostMaps-ATAK-plugin] -> 403 (2 bytes)
+
+cached(): listing: 3 files @ 2222222222222222222222222222222222222222 checkedAt=1761650120000 truncated=false notice=null
+  New/Thing_October_29_2026.kmz sha=e626bf81b3d16ed7070b0d2e18eb5695aa25f576 size=10
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+
+### saved files
+[data/listing.properties, data/listing.properties.bak, data/tree.json (509), data/tree.json.bak (394)]
+listing.properties:
+  #GhostMaps listing
+  #<date written by java.util.Properties>
+  branch=main
+  checkedAt=1761650120000
+  commit=2222222222222222222222222222222222222222
+  etag="2222222222222222222222222222222222222222"
+tree.json:
+  {"tree":[{"path":"Incident Response (KMZs)\/Coeur d'Alene, Idaho - June 29, 2025\/Map v1.kmz","type":"blob","sha":"8d889ac490fa40791dbd04c3b2f316bf1539925d","size":300000},{"path":"Ref\/S2U Map Icons.zip","type":"blob","sha":"972144e7954d05c717afd1ac2288873c90702f4c","size":1000},{"path":"README.md","type":"blob","sha":"7b6e922fc1cfd6c5d3fe4ee9197afc26b8ef46d9","size":10},{"path":"New\/Thing_October_29_2026.kmz","type":"blob","sha":"e626bf81b3d16ed7070b0d2e18eb5695aa25f576","size":10}],"truncated":false}
+
+## branch missing, default branch unchanged
+
+### refresh: first time
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650000000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (40 bytes)
+  GET /api/repos/o/r/git/trees/1111111111111111111111111111111111111111?recursive=1 [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (394 bytes)
+
+### refresh: main is gone, default branch still main
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650000000 truncated=false notice=GitHub answered HTTP 404
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [If-None-Match: "1111111111111111111111111111111111111111"] [User-Agent: GhostMaps-ATAK-plugin] -> 404 (2 bytes)
+  GET /api/repos/o/r [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (25 bytes)
+
+### refresh: main is back
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650000000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [If-None-Match: "1111111111111111111111111111111111111111"] [User-Agent: GhostMaps-ATAK-plugin] -> 304
+
+## renamed default branch is followed, then main again
+
+### refresh: main missing, default is trunk
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650000000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 404 (2 bytes)
+  GET /api/repos/o/r [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (26 bytes)
+  GET /api/repos/o/r/commits/trunk [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (40 bytes)
+  GET /api/repos/o/r/git/trees/1111111111111111111111111111111111111111?recursive=1 [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (394 bytes)
+
+### saved files
+[data/listing.properties, data/tree.json (394)]
+listing.properties:
+  #GhostMaps listing
+  #<date written by java.util.Properties>
+  branch=trunk
+  checkedAt=1761650000000
+  commit=1111111111111111111111111111111111111111
+  etag="1111111111111111111111111111111111111111"
+tree.json:
+  {"tree":[{"path":"Incident Response (KMZs)\/Coeur d'Alene, Idaho - June 29, 2025\/Map v1.kmz","type":"blob","sha":"8d889ac490fa40791dbd04c3b2f316bf1539925d","size":300000},{"path":"Ref\/S2U Map Icons.zip","type":"blob","sha":"972144e7954d05c717afd1ac2288873c90702f4c","size":1000},{"path":"README.md","type":"blob","sha":"7b6e922fc1cfd6c5d3fe4ee9197afc26b8ef46d9","size":10}],"truncated":false}
+
+### refresh: main exists again
+listing: 2 files @ 3333333333333333333333333333333333333333 checkedAt=1761650000000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (40 bytes)
+  GET /api/repos/o/r/git/trees/3333333333333333333333333333333333333333?recursive=1 [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (394 bytes)
+
+### saved files
+[data/listing.properties, data/listing.properties.bak, data/tree.json (394), data/tree.json.bak (394)]
+listing.properties:
+  #GhostMaps listing
+  #<date written by java.util.Properties>
+  branch=main
+  checkedAt=1761650000000
+  commit=3333333333333333333333333333333333333333
+  etag="3333333333333333333333333333333333333333"
+tree.json:
+  {"tree":[{"path":"Incident Response (KMZs)\/Coeur d'Alene, Idaho - June 29, 2025\/Map v1.kmz","type":"blob","sha":"8d889ac490fa40791dbd04c3b2f316bf1539925d","size":300000},{"path":"Ref\/S2U Map Icons.zip","type":"blob","sha":"972144e7954d05c717afd1ac2288873c90702f4c","size":1000},{"path":"README.md","type":"blob","sha":"7b6e922fc1cfd6c5d3fe4ee9197afc26b8ef46d9","size":10}],"truncated":false}
+
+## offline with nothing saved
+
+### refresh: server unreachable
+threw NoListingException: Couldn't reach GitHub (<Java's message>)). Connect to the internet and refresh.
+
+## rate limited with nothing saved
+
+### refresh: first time, rate limited
+threw NoListingException: GitHub's hourly limit for this network was reached; it resets at <device's local time for 2030-03-17T17:46Z>. Connect to the internet and refresh.
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 403 (2 bytes)
+
+## a list saved by an older build is ignored
+cached: null
+
+### refresh: fetches afresh
+listing: 2 files @ 1111111111111111111111111111111111111111 checkedAt=1761650000000 truncated=false notice=null
+  Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz sha=8d889ac490fa40791dbd04c3b2f316bf1539925d size=300000
+  Ref/S2U Map Icons.zip sha=972144e7954d05c717afd1ac2288873c90702f4c size=1000
+  GET /api/repos/o/r/commits/main [Accept: application/vnd.github.sha] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (40 bytes)
+  GET /api/repos/o/r/git/trees/1111111111111111111111111111111111111111?recursive=1 [Accept: application/vnd.github+json] [X-GitHub-Api-Version: 2022-11-28] [User-Agent: GhostMaps-ATAK-plugin] -> 200 (394 bytes)
+
+## path encoding
+A B/Coeur d'Alene, Idaho/x (1).kmz -> A%20B/Coeur%20d%27Alene%2C%20Idaho/x%20%281%29.kmz
+Incident Response (KMZs)/Coeur d'Alene, Idaho - June 29, 2025/Map v1.kmz -> Incident%20Response%20%28KMZs%29/Coeur%20d%27Alene%2C%20Idaho%20-%20June%2029%2C%202025/Map%20v1.kmz
+Ünïcødé/100% + more#1?.kmz -> %C3%9Cn%C3%AFc%C3%B8d%C3%A9/100%25%20%2B%20more%231%3F.kmz
+plain/path.kmz -> plain/path.kmz

@@ -1,0 +1,24 @@
+# Toasts raised by the plugin
+
+Iran/Iran_Kinetic_Events_October_12_2026_v1.kmz
+  installed: toast short: GhostMaps: Iran Kinetic Events installed
+  still loading: toast short: GhostMaps: Iran Kinetic Events downloaded; ATAK is still loading it
+  failed: toast long: GhostMaps: Iran Kinetic Events failed. GitHub answered HTTP 500; tap Retry to continue
+
+Reference/S2U Map Icons.zip
+  installed: toast short: GhostMaps: S2U Map Icons installed
+  still loading: toast short: GhostMaps: S2U Map Icons downloaded; ATAK is still loading it
+  failed: toast long: GhostMaps: S2U Map Icons failed. GitHub answered HTTP 500; tap Retry to continue
+
+Undated Stuff/Some Layer.kmz
+  installed: toast short: GhostMaps: Some Layer installed
+  still loading: toast short: GhostMaps: Some Layer downloaded; ATAK is still loading it
+  failed: toast long: GhostMaps: Some Layer failed. GitHub answered HTTP 500; tap Retry to continue
+
+CIP/Kinetic_Activities_Last_30_Days.kmz
+  installed: toast short: GhostMaps: Kinetic Activities Last 30 Days installed
+  still loading: toast short: GhostMaps: Kinetic Activities Last 30 Days downloaded; ATAK is still loading it
+  failed: toast long: GhostMaps: Kinetic Activities Last 30 Days failed. GitHub answered HTTP 500; tap Retry to continue
+
+troubleshooting report saved: toast long: GhostMaps troubleshooting report saved to /storage/emulated/0/atak/tools/ghostmaps/diagnostics.txt
+troubleshooting report failed: toast long: Could not save the troubleshooting report: No space left on device

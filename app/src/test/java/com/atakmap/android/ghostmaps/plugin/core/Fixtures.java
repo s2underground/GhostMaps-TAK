@@ -9,7 +9,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Calendar;
+import java.util.GregorianCalendar;
 import java.util.List;
+import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -75,28 +78,39 @@ public final class Fixtures {
     /** Writes a ZIP with the given entry names (contents are the names). */
     public static File zip(File f, List<String> names) throws IOException {
         try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(f))) {
-            for (String n : names) {
-                z.putNextEntry(new ZipEntry(n));
-                if (!n.endsWith("/"))
-                    z.write(n.getBytes(StandardCharsets.UTF_8));
-                z.closeEntry();
-            }
+            for (String n : names)
+                put(z, n, n.endsWith("/") ? new byte[0] : n.getBytes(StandardCharsets.UTF_8));
         }
         return f;
     }
 
     public static File zipWithXml(File f, String xml, String... images) throws IOException {
         try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(f))) {
-            z.putNextEntry(new ZipEntry("iconset.xml"));
-            z.write(xml.getBytes(StandardCharsets.UTF_8));
-            z.closeEntry();
-            for (String n : images) {
-                z.putNextEntry(new ZipEntry(n));
-                z.write(new byte[] { 1, 2, 3 });
-                z.closeEntry();
-            }
+            put(z, "iconset.xml", xml.getBytes(StandardCharsets.UTF_8));
+            for (String n : images)
+                put(z, n, new byte[] { 1, 2, 3 });
         }
         return f;
+    }
+
+    /**
+     * Adds an uncompressed entry with a fixed date, so the same entries
+     * always make the same bytes (and the same git SHA) on any machine, in
+     * any time zone, whatever the zlib version.
+     */
+    public static void put(ZipOutputStream z, String name, byte[] data) throws IOException {
+        ZipEntry e = new ZipEntry(name);
+        e.setMethod(ZipEntry.STORED);
+        e.setSize(data.length);
+        e.setCompressedSize(data.length);
+        CRC32 crc = new CRC32();
+        crc.update(data);
+        e.setCrc(crc.getValue());
+        // 2026-10-28 12:00 in the machine's own zone: ZIP dates are local, so this is the same everywhere
+        e.setTime(new GregorianCalendar(2026, Calendar.OCTOBER, 28, 12, 0, 0).getTimeInMillis());
+        z.putNextEntry(e);
+        z.write(data);
+        z.closeEntry();
     }
 
     /** Fixed or manually advanced time. */

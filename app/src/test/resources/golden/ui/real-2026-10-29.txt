@@ -1,0 +1,1894 @@
+# Panel with the real Oct 29 repository; the newest of every third product
+# of Oct 28 morning installed (some loaded, some not, some loading)
+
+## LATEST folder="" filter=""
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+  | 2 updates available.
+rows: 23
+[ic_layer] China PLA Centers of Gravity
+    detail: Oct 29, 2026 · 14 KB · 4 versions · China IPB
+    status: Already loaded from another source (e.g. DataSync) tone_attention(#F0A030)
+    button: "Install" text_primary(#FFFFFF) desc="Install: China PLA Centers of Gravity"
+    menu: [Install]
+    desc: "China PLA Centers of Gravity. Oct 29, 2026 · 14 KB · 4 versions · China IPB. Already loaded from another source (e.g. DataSync)"
+[ic_layer] Russia Centers of Gravity
+    detail: Oct 29, 2026 · 53 KB · 6 versions · Russia IPB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Russia Centers of Gravity"
+    menu: [Install]
+    desc: "Russia Centers of Gravity. Oct 29, 2026 · 53 KB · 6 versions · Russia IPB"
+[ic_layer] Saudi Arabia Centers of Gravity
+    detail: Oct 29, 2026 · 16 KB · Saudi Arabia IPB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Saudi Arabia Centers of Gravity"
+    menu: [Install]
+    desc: "Saudi Arabia Centers of Gravity. Oct 29, 2026 · 16 KB · Saudi Arabia IPB"
+[ic_layer_update] S2Underground Common Intelligence Picture
+    detail: Oct 28, 2026 · v2 · 3.3 MB · Master Database
+    status: Newer version available (installed: Oct 27, 2026) tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: S2Underground Common Intelligence Picture"
+    menu: [Update]
+    desc: "S2Underground Common Intelligence Picture. Oct 28, 2026 · v2 · 3.3 MB · Master Database. Newer version available (installed: Oct 27, 2026)"
+[ic_layer] Iran Kinetic Events
+    detail: Oct 15, 2026 · 122 KB · 38 versions · Iran Kinetic Events
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events"
+    menu: [Install]
+    desc: "Iran Kinetic Events. Oct 15, 2026 · 122 KB · 38 versions · Iran Kinetic Events"
+[ic_layer] Iran CIP
+    detail: Oct 10, 2026 · 134 KB · 3 versions · Iran Common Intelligence Picture
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran CIP"
+    menu: [Install]
+    desc: "Iran CIP. Oct 10, 2026 · 134 KB · 3 versions · Iran Common Intelligence Picture"
+[ic_layer_installed] Yemen FLOT
+    detail: Oct 10, 2026 · 39 KB · Yemen 2026
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Yemen FLOT"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Yemen FLOT"
+    menu: [Show on map, Remove]
+    desc: "Yemen FLOT. Oct 10, 2026 · 39 KB · Yemen 2026. On the map"
+[ic_layer] S2Underground Border Crisis Map
+    detail: Oct 5, 2026 · 248 KB · 13 versions · Border Crisis Map
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map. Oct 5, 2026 · 248 KB · 13 versions · Border Crisis Map"
+[ic_layer] Europe Migration Crisis
+    detail: Jun 2, 2026 · 47 KB · 2 versions · European Layers Only
+    button: "Install" text_primary(#FFFFFF) desc="Install: Europe Migration Crisis"
+    menu: [Install]
+    desc: "Europe Migration Crisis. Jun 2, 2026 · 47 KB · 2 versions · European Layers Only"
+[ic_layer] Cuba Master IPB
+    detail: May 20, 2026 · 14 KB · Cuba IPB 2026
+    button: "Install" text_primary(#FFFFFF) desc="Install: Cuba Master IPB"
+    menu: [Install]
+    desc: "Cuba Master IPB. May 20, 2026 · 14 KB · Cuba IPB 2026"
+[ic_layer_installed] LebanonConflictZones
+    detail: Apr 8, 2026 · 91 KB · Middle East Crisis 2026
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: LebanonConflictZones"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: LebanonConflictZones"
+    menu: [Show on map, Remove]
+    desc: "LebanonConflictZones. Apr 8, 2026 · 91 KB · Middle East Crisis 2026. On the map"
+[ic_layer] Middle East Master IPB
+    detail: Feb 18, 2026 · 29 KB · Middle East Crisis 2026
+    button: "Install" text_primary(#FFFFFF) desc="Install: Middle East Master IPB"
+    menu: [Install]
+    desc: "Middle East Master IPB. Feb 18, 2026 · 29 KB · Middle East Crisis 2026"
+[ic_layer_update] MPLS ATAK CIP
+    detail: Jan 14, 2026 · 5 KB · Minneapolis Anti-ICE Riots_2026
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: MPLS ATAK CIP"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: MPLS ATAK CIP"
+    menu: [Reload, Remove]
+    desc: "MPLS ATAK CIP. Jan 14, 2026 · 5 KB · Minneapolis Anti-ICE Riots_2026. Not on the map; tap Reload"
+[ic_layer] Persian Gulf Critical Infrastructure
+    detail: v5 · 19 KB · 2 versions · Basedata
+    button: "Install" text_primary(#FFFFFF) desc="Install: Persian Gulf Critical Infrastructure"
+    menu: [Install]
+    desc: "Persian Gulf Critical Infrastructure. v5 · 19 KB · 2 versions · Basedata"
+[ic_layer] IRGCN Minefield
+    detail: v2 · 2 KB · 2 versions · Basedata
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: IRGCN Minefield"
+    menu: [Remove]
+    desc: "IRGCN Minefield. v2 · 2 KB · 2 versions · Basedata. ATAK is loading it…"
+[ic_layer] USA Census Ethnicity Data 2020
+    detail: undated · 59 MB · Demographics
+    button: "Install" text_primary(#FFFFFF) desc="Install: USA Census Ethnicity Data 2020"
+    menu: [Install]
+    desc: "USA Census Ethnicity Data 2020. undated · 59 MB · Demographics"
+[ic_layer] Kinetic Activities Last 30 Days
+    detail: undated · 141 KB · 30-Day Pulls
+    button: "Install" text_primary(#FFFFFF) desc="Install: Kinetic Activities Last 30 Days"
+    menu: [Install]
+    desc: "Kinetic Activities Last 30 Days. undated · 141 KB · 30-Day Pulls"
+[ic_layer] Global Submarine Cables
+    detail: undated · 348 KB · Basedata
+    button: "Install" text_primary(#FFFFFF) desc="Install: Global Submarine Cables"
+    menu: [Install]
+    desc: "Global Submarine Cables. undated · 348 KB · Basedata"
+[ic_layer] Middle East Pipelines
+    detail: undated · 55 KB · Basedata
+    button: "Install" text_primary(#FFFFFF) desc="Install: Middle East Pipelines"
+    menu: [Install]
+    desc: "Middle East Pipelines. undated · 55 KB · Basedata"
+[ic_layer_installed] SaudiEastWestPipeline
+    detail: undated · 11 KB · Basedata
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: SaudiEastWestPipeline"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: SaudiEastWestPipeline"
+    menu: [Show on map, Remove]
+    desc: "SaudiEastWestPipeline. undated · 11 KB · Basedata. On the map"
+[ic_layer] Litani River
+    detail: undated · 74 KB · Middle East Crisis 2026
+    button: "Install" text_primary(#FFFFFF) desc="Install: Litani River"
+    menu: [Install]
+    desc: "Litani River. undated · 74 KB · Middle East Crisis 2026"
+[ic_layer] Zahran River
+    detail: undated · 18 KB · Middle East Crisis 2026
+    button: "Install" text_primary(#FFFFFF) desc="Install: Zahran River"
+    menu: [Install]
+    desc: "Zahran River. undated · 18 KB · Middle East Crisis 2026"
+[ic_iconset] S2U Map Icons
+    detail: Icon set · undated · 3.9 MB · Reference Material
+    status: Not in ATAK's icon sets; tap Add to ATAK tone_attention(#F0A030)
+    button: "Add to ATAK" text_primary(#FFFFFF) desc="Add to ATAK: S2U Map Icons"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2U Map Icons"
+    menu: [Add to ATAK, Remove]
+    desc: "S2U Map Icons. Icon set · undated · 3.9 MB · Reference Material. Not in ATAK's icon sets; tap Add to ATAK"
+
+## LATEST folder="" filter="iran"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "iran" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+  | 2 updates available.
+rows: 7
+[ic_layer] Iran Kinetic Events
+    detail: Oct 15, 2026 · 122 KB · 38 versions · Iran Kinetic Events
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events"
+    menu: [Install]
+    desc: "Iran Kinetic Events. Oct 15, 2026 · 122 KB · 38 versions · Iran Kinetic Events"
+[ic_layer] Iran CIP
+    detail: Oct 10, 2026 · 134 KB · 3 versions · Iran Common Intelligence Picture
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran CIP"
+    menu: [Install]
+    desc: "Iran CIP. Oct 10, 2026 · 134 KB · 3 versions · Iran Common Intelligence Picture"
+[ic_layer] Persian Gulf Critical Infrastructure
+    detail: v5 · 19 KB · 2 versions · Basedata
+    button: "Install" text_primary(#FFFFFF) desc="Install: Persian Gulf Critical Infrastructure"
+    menu: [Install]
+    desc: "Persian Gulf Critical Infrastructure. v5 · 19 KB · 2 versions · Basedata"
+[ic_layer] IRGCN Minefield
+    detail: v2 · 2 KB · 2 versions · Basedata
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: IRGCN Minefield"
+    menu: [Remove]
+    desc: "IRGCN Minefield. v2 · 2 KB · 2 versions · Basedata. ATAK is loading it…"
+[ic_layer] Global Submarine Cables
+    detail: undated · 348 KB · Basedata
+    button: "Install" text_primary(#FFFFFF) desc="Install: Global Submarine Cables"
+    menu: [Install]
+    desc: "Global Submarine Cables. undated · 348 KB · Basedata"
+[ic_layer] Middle East Pipelines
+    detail: undated · 55 KB · Basedata
+    button: "Install" text_primary(#FFFFFF) desc="Install: Middle East Pipelines"
+    menu: [Install]
+    desc: "Middle East Pipelines. undated · 55 KB · Basedata"
+[ic_layer_installed] SaudiEastWestPipeline
+    detail: undated · 11 KB · Basedata
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: SaudiEastWestPipeline"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: SaudiEastWestPipeline"
+    menu: [Show on map, Remove]
+    desc: "SaudiEastWestPipeline. undated · 11 KB · Basedata. On the map"
+
+## LATEST folder="" filter="zzz"
+tabs: "Latest" heading_yellow(#dfb228) bold selected desc="Latest, selected" | "Browse" tab_inactive(#C8C8C8) | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "zzz" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+  | 2 updates available.
+  | No files match "zzz".
+rows: 0
+
+## BROWSE folder="" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_folder] ArcGIS Data for ATAK / 18 files  desc="ArcGIS Data for ATAK, 18 files"
+[ic_folder] Global Centers of Gravity / 12 files  desc="Global Centers of Gravity, 12 files"
+[ic_folder] Incident Response Products for ATAK / 85 files  desc="Incident Response Products for ATAK, 85 files"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK" desc="Up one folder: ArcGIS Data for ATAK"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] All folders / Up one folder  desc="Up one folder"
+[ic_folder] BaseData / 1 file  desc="BaseData, 1 file"
+[ic_folder] Border Crisis Map / 15 files  desc="Border Crisis Map, 15 files"
+[ic_folder] Common Intelligence Picture / 2 files  desc="Common Intelligence Picture, 2 files"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)/BaseData" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK › BaseData" desc="Up one folder: ArcGIS Data for ATAK › BaseData"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] ArcGIS Data for ATAK / Up one folder  desc="Up one folder"
+[ic_folder] Demographics / 1 file  desc="Demographics, 1 file"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)/BaseData/Demographics" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK › BaseData › Demographics" desc="Up one folder: ArcGIS Data for ATAK › BaseData › Demographics"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] BaseData / Up one folder  desc="Up one folder"
+[ic_layer] USA Census Ethnicity Data 2020.kmz
+    detail: undated · 59 MB
+    button: "Install" text_primary(#FFFFFF) desc="Install: USA Census Ethnicity Data 2020.kmz"
+    menu: [Install]
+    desc: "USA Census Ethnicity Data 2020.kmz. undated · 59 MB"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)/Border Crisis Map" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK › Border Crisis Map" desc="Up one folder: ArcGIS Data for ATAK › Border Crisis Map"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 15
+[ic_up] ArcGIS Data for ATAK / Up one folder  desc="Up one folder"
+[ic_folder] European Layers Only / 2 files  desc="European Layers Only, 2 files"
+[ic_layer] S2Underground Border Crisis Map October 5 2026 Export v1.kmz
+    detail: Oct 5, 2026 · 248 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map October 5 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map October 5 2026 Export v1.kmz. Oct 5, 2026 · 248 KB"
+[ic_layer] S2Underground Border Crisis Map September 21 2026 Export v2.kmz
+    detail: Sep 21, 2026 · v2 · 247 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map September 21 2026 Export v2.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map September 21 2026 Export v2.kmz. Sep 21, 2026 · v2 · 247 KB"
+[ic_layer] S2Underground Border Crisis Map September 21 2026 Export v1.kmz
+    detail: Sep 21, 2026 · 244 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map September 21 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map September 21 2026 Export v1.kmz. Sep 21, 2026 · 244 KB"
+[ic_layer] S2Underground Border Crisis Map August 19 2026 Export v1.kmz
+    detail: Aug 19, 2026 · 279 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map August 19 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map August 19 2026 Export v1.kmz. Aug 19, 2026 · 279 KB"
+[ic_layer] S2Underground Border Crisis Map August 18 2026 Export v1.kmz
+    detail: Aug 18, 2026 · 275 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map August 18 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map August 18 2026 Export v1.kmz. Aug 18, 2026 · 275 KB"
+[ic_layer] S2Underground Border Crisis Map August 17 2026 Export v1.kmz
+    detail: Aug 17, 2026 · 270 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map August 17 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map August 17 2026 Export v1.kmz. Aug 17, 2026 · 270 KB"
+[ic_layer] S2Underground Border Crisis Map July 10 2026 Export v1.kmz
+    detail: Jul 10, 2026 · 269 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map July 10 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map July 10 2026 Export v1.kmz. Jul 10, 2026 · 269 KB"
+[ic_layer] S2Underground Border Crisis Map July 08 2026 Export v1.kmz
+    detail: Jul 8, 2026 · 268 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map July 08 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map July 08 2026 Export v1.kmz. Jul 8, 2026 · 268 KB"
+[ic_layer] S2Underground Border Crisis Map June 10 2026 Export v1.kmz
+    detail: Jun 10, 2026 · 265 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map June 10 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map June 10 2026 Export v1.kmz. Jun 10, 2026 · 265 KB"
+[ic_layer] S2Underground Border Crisis Map June 09 2026 Export v1.kmz
+    detail: Jun 9, 2026 · 262 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map June 09 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map June 09 2026 Export v1.kmz. Jun 9, 2026 · 262 KB"
+[ic_layer] S2Underground Border Crisis Map June 02 2026 Export v2.kmz
+    detail: Jun 2, 2026 · v2 · 259 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map June 02 2026 Export v2.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map June 02 2026 Export v2.kmz. Jun 2, 2026 · v2 · 259 KB"
+[ic_layer] S2Underground Border Crisis Map June 02 2026 Export v1.kmz
+    detail: Jun 2, 2026 · 260 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map June 02 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map June 02 2026 Export v1.kmz. Jun 2, 2026 · 260 KB"
+[ic_layer] S2Underground Border Crisis Map May 20 2026 Export v1.kmz
+    detail: May 20, 2026 · 253 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: S2Underground Border Crisis Map May 20 2026 Export v1.kmz"
+    menu: [Install]
+    desc: "S2Underground Border Crisis Map May 20 2026 Export v1.kmz. May 20, 2026 · 253 KB"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)/Border Crisis Map/European Layers Only" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK › Border Crisis Map › European Layers Only" desc="Up one folder: ArcGIS Data for ATAK › Border Crisis Map › European Layers Only"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_up] Border Crisis Map / Up one folder  desc="Up one folder"
+[ic_layer] Europe Migration Crisis June 02 2026 v1.kmz
+    detail: Jun 2, 2026 · 47 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Europe Migration Crisis June 02 2026 v1.kmz"
+    menu: [Install]
+    desc: "Europe Migration Crisis June 02 2026 v1.kmz. Jun 2, 2026 · 47 KB"
+[ic_layer] Europe Migration Crisis May 13 2026 v1.kmz
+    detail: May 13, 2026 · 31 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Europe Migration Crisis May 13 2026 v1.kmz"
+    menu: [Install]
+    desc: "Europe Migration Crisis May 13 2026 v1.kmz. May 13, 2026 · 31 KB"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)/Common Intelligence Picture" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK › Common Intelligence Picture" desc="Up one folder: ArcGIS Data for ATAK › Common Intelligence Picture"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_up] ArcGIS Data for ATAK / Up one folder  desc="Up one folder"
+[ic_folder] 30-Day Pulls / 1 file  desc="30-Day Pulls, 1 file"
+[ic_folder] Master Database / 1 file  desc="Master Database, 1 file"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)/Common Intelligence Picture/30-Day Pulls" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK › Common Intelligence Picture › 30-Day Pulls" desc="Up one folder: ArcGIS Data for ATAK › Common Intelligence Picture › 30-Day Pulls"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Common Intelligence Picture / Up one folder  desc="Up one folder"
+[ic_layer] Kinetic Activities Last 30 Days.kmz
+    detail: undated · 141 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Kinetic Activities Last 30 Days.kmz"
+    menu: [Install]
+    desc: "Kinetic Activities Last 30 Days.kmz. undated · 141 KB"
+
+## BROWSE folder="ArcGIS Data for ATAK (KMZs)/Common Intelligence Picture/Master Database" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "ArcGIS Data for ATAK › Common Intelligence Picture › Master Database" desc="Up one folder: ArcGIS Data for ATAK › Common Intelligence Picture › Master Database"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Common Intelligence Picture / Up one folder  desc="Up one folder"
+[ic_layer_update] S2Underground Common Intelligence Picture October 28 2026 Export 2.kmz
+    detail: Oct 28, 2026 · v2 · 3.3 MB
+    status: Newer version available (installed: Oct 27, 2026) tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: S2Underground Common Intelligence Picture October 28 2026 Export 2.kmz"
+    menu: [Update]
+    desc: "S2Underground Common Intelligence Picture October 28 2026 Export 2.kmz. Oct 28, 2026 · v2 · 3.3 MB. Newer version available (installed: Oct 27, 2026)"
+
+## BROWSE folder="Global Centers of Gravity" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Global Centers of Gravity" desc="Up one folder: Global Centers of Gravity"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 5
+[ic_up] All folders / Up one folder  desc="Up one folder"
+[ic_folder] China IPB / 4 files  desc="China IPB, 4 files"
+[ic_folder] Cuba IPB 2026 / 1 file  desc="Cuba IPB 2026, 1 file"
+[ic_folder] Russia IPB / 6 files  desc="Russia IPB, 6 files"
+[ic_folder] Saudi Arabia IPB / 1 file  desc="Saudi Arabia IPB, 1 file"
+
+## BROWSE folder="Global Centers of Gravity/China IPB" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Global Centers of Gravity › China IPB" desc="Up one folder: Global Centers of Gravity › China IPB"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] Global Centers of Gravity / Up one folder  desc="Up one folder"
+[ic_folder] Archive / 2 files  desc="Archive, 2 files"
+[ic_layer] China PLA Centers of Gravity October 29 2026.kmz
+    detail: Oct 29, 2026 · 14 KB
+    status: Already loaded from another source (e.g. DataSync) tone_attention(#F0A030)
+    button: "Install" text_primary(#FFFFFF) desc="Install: China PLA Centers of Gravity October 29 2026.kmz"
+    menu: [Install]
+    desc: "China PLA Centers of Gravity October 29 2026.kmz. Oct 29, 2026 · 14 KB. Already loaded from another source (e.g. DataSync)"
+[ic_layer_installed] China PLA Centers of Gravity July 4 2026 v2.kmz
+    detail: Jul 4, 2026 · v2 · 17 KB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: China PLA Centers of Gravity July 4 2026 v2.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: China PLA Centers of Gravity July 4 2026 v2.kmz"
+    menu: [Show on map, Remove]
+    desc: "China PLA Centers of Gravity July 4 2026 v2.kmz. Jul 4, 2026 · v2 · 17 KB. On the map"
+
+## BROWSE folder="Global Centers of Gravity/China IPB/Archive" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Global Centers of Gravity › China IPB › Archive" desc="Up one folder: Global Centers of Gravity › China IPB › Archive"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_up] China IPB / Up one folder  desc="Up one folder"
+[ic_layer] China PLA Centers of Gravity July 4 2026.kmz
+    detail: Jul 4, 2026 · 7 KB
+    status: Already loaded from another source (e.g. DataSync) tone_attention(#F0A030)
+    button: "Install" text_primary(#FFFFFF) desc="Install: China PLA Centers of Gravity July 4 2026.kmz"
+    menu: [Install]
+    desc: "China PLA Centers of Gravity July 4 2026.kmz. Jul 4, 2026 · 7 KB. Already loaded from another source (e.g. DataSync)"
+[ic_layer] China PLA Centers of Gravity March 17 2026.kmz
+    detail: Mar 17, 2026 · 4 KB
+    status: Already loaded from another source (e.g. DataSync) tone_attention(#F0A030)
+    button: "Install" text_primary(#FFFFFF) desc="Install: China PLA Centers of Gravity March 17 2026.kmz"
+    menu: [Install]
+    desc: "China PLA Centers of Gravity March 17 2026.kmz. Mar 17, 2026 · 4 KB. Already loaded from another source (e.g. DataSync)"
+
+## BROWSE folder="Global Centers of Gravity/Cuba IPB 2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Global Centers of Gravity › Cuba IPB 2026" desc="Up one folder: Global Centers of Gravity › Cuba IPB 2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Global Centers of Gravity / Up one folder  desc="Up one folder"
+[ic_layer] Cuba Master IPB May 20 2026 v1.kmz
+    detail: May 20, 2026 · 14 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Cuba Master IPB May 20 2026 v1.kmz"
+    menu: [Install]
+    desc: "Cuba Master IPB May 20 2026 v1.kmz. May 20, 2026 · 14 KB"
+
+## BROWSE folder="Global Centers of Gravity/Russia IPB" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Global Centers of Gravity › Russia IPB" desc="Up one folder: Global Centers of Gravity › Russia IPB"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_up] Global Centers of Gravity / Up one folder  desc="Up one folder"
+[ic_folder] Archive / 5 files  desc="Archive, 5 files"
+[ic_layer] Russia Centers of Gravity October 29 2026.kmz
+    detail: Oct 29, 2026 · 53 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Russia Centers of Gravity October 29 2026.kmz"
+    menu: [Install]
+    desc: "Russia Centers of Gravity October 29 2026.kmz. Oct 29, 2026 · 53 KB"
+
+## BROWSE folder="Global Centers of Gravity/Russia IPB/Archive" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Global Centers of Gravity › Russia IPB › Archive" desc="Up one folder: Global Centers of Gravity › Russia IPB › Archive"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 6
+[ic_up] Russia IPB / Up one folder  desc="Up one folder"
+[ic_layer] Russia Centers of Gravity July 10 2026 V1.kmz
+    detail: Jul 10, 2026 · 15 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Russia Centers of Gravity July 10 2026 V1.kmz"
+    menu: [Install]
+    desc: "Russia Centers of Gravity July 10 2026 V1.kmz. Jul 10, 2026 · 15 KB"
+[ic_layer] Russia Centers of Gravity July 06 2026 V2.kmz
+    detail: Jul 6, 2026 · v2 · 15 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Russia Centers of Gravity July 06 2026 V2.kmz"
+    menu: [Install]
+    desc: "Russia Centers of Gravity July 06 2026 V2.kmz. Jul 6, 2026 · v2 · 15 KB"
+[ic_layer] Russia Centers of Gravity July 06 2026.kmz
+    detail: Jul 6, 2026 · 410 B
+    button: "Install" text_primary(#FFFFFF) desc="Install: Russia Centers of Gravity July 06 2026.kmz"
+    menu: [Install]
+    desc: "Russia Centers of Gravity July 06 2026.kmz. Jul 6, 2026 · 410 B"
+[ic_layer] Russia Centers of Gravity July 04 2026.kmz
+    detail: Jul 4, 2026 · 4 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Russia Centers of Gravity July 04 2026.kmz"
+    menu: [Install]
+    desc: "Russia Centers of Gravity July 04 2026.kmz. Jul 4, 2026 · 4 KB"
+[ic_layer] Russia Centers of Gravity April 8 2026.kmz
+    detail: Apr 8, 2026 · 4 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Russia Centers of Gravity April 8 2026.kmz"
+    menu: [Install]
+    desc: "Russia Centers of Gravity April 8 2026.kmz. Apr 8, 2026 · 4 KB"
+
+## BROWSE folder="Global Centers of Gravity/Saudi Arabia IPB" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Global Centers of Gravity › Saudi Arabia IPB" desc="Up one folder: Global Centers of Gravity › Saudi Arabia IPB"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Global Centers of Gravity / Up one folder  desc="Up one folder"
+[ic_layer] Saudi Arabia Centers of Gravity October 29 2026.kmz
+    detail: Oct 29, 2026 · 16 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Saudi Arabia Centers of Gravity October 29 2026.kmz"
+    menu: [Install]
+    desc: "Saudi Arabia Centers of Gravity October 29 2026.kmz. Oct 29, 2026 · 16 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK" desc="Up one folder: Incident Response Products for ATAK"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 7
+[ic_up] All folders / Up one folder  desc="Up one folder"
+[ic_folder] 0_Archive / 30 files  desc="0_Archive, 30 files"
+[ic_folder] Iran 2026 / 48 files  desc="Iran 2026, 48 files"
+[ic_folder] Middle East Crisis 2026 / 4 files  desc="Middle East Crisis 2026, 4 files"
+[ic_folder] Reference Material / 1 file  desc="Reference Material, 1 file"
+[ic_folder] Riot Tracking 2026 / 1 file  desc="Riot Tracking 2026, 1 file"
+[ic_folder] Yemen 2026 / 1 file  desc="Yemen 2026, 1 file"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive" desc="Up one folder: Incident Response Products for ATAK › 0_Archive"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 10
+[ic_up] Incident Response Products for ATAK / Up one folder  desc="Up one folder"
+[ic_folder] Coeur d'Alene, Idaho Ambush - June 29, 2025 / 1 file  desc="Coeur d'Alene, Idaho Ambush - June 29, 2025, 1 file"
+[ic_folder] Garden Grove Industrial Accident / 1 file  desc="Garden Grove Industrial Accident, 1 file"
+[ic_folder] Riot Tracking 2025 / 10 files  desc="Riot Tracking 2025, 10 files"
+[ic_folder] Spokane Fire Disaster - August, 2026 / 5 files  desc="Spokane Fire Disaster - August, 2026, 5 files"
+[ic_folder] Texas Floods - July, 2025 / 1 file  desc="Texas Floods - July, 2025, 1 file"
+[ic_folder] Venezuela Earthquakes June 2026 / 3 files  desc="Venezuela Earthquakes June 2026, 3 files"
+[ic_folder] Venezuelan Crisis 2025 / 6 files  desc="Venezuelan Crisis 2025, 6 files"
+[ic_folder] Washington D.C. Crime / 2 files  desc="Washington D.C. Crime, 2 files"
+[ic_layer] Reno Wildfires August 24, 2026.kmz
+    detail: Aug 24, 2026 · 252 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Reno Wildfires August 24, 2026.kmz"
+    menu: [Install]
+    desc: "Reno Wildfires August 24, 2026.kmz. Aug 24, 2026 · 252 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Coeur d'Alene, Idaho Ambush - June 29, 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Coeur d'Alene, Idaho Ambush - June 29, 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Coeur d'Alene, Idaho Ambush - June 29, 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_layer] Coeur dAlene Idaho Ambush June 29 2025 v1.kmz
+    detail: Jun 29, 2025 · 8 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Coeur dAlene Idaho Ambush June 29 2025 v1.kmz"
+    menu: [Install]
+    desc: "Coeur dAlene Idaho Ambush June 29 2025 v1.kmz. Jun 29, 2025 · 8 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Garden Grove Industrial Accident" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Garden Grove Industrial Accident" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Garden Grove Industrial Accident"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_layer_installed] Garden Grove Evac Zone1.kmz
+    detail: undated · 2 KB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Garden Grove Evac Zone1.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Garden Grove Evac Zone1.kmz"
+    menu: [Show on map, Remove]
+    desc: "Garden Grove Evac Zone1.kmz. undated · 2 KB. On the map"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Riot Tracking 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_folder] California Civil Unrest 2025 / 8 files  desc="California Civil Unrest 2025, 8 files"
+[ic_folder] Colorado Civil Unrest 2025 / 1 file  desc="Colorado Civil Unrest 2025, 1 file"
+[ic_layer] Planned Protests June 14 2025.kmz
+    detail: Jun 14, 2025 · 219 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Planned Protests June 14 2025.kmz"
+    menu: [Install]
+    desc: "Planned Protests June 14 2025.kmz. Jun 14, 2025 · 219 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Riot Tracking 2025/California Civil Unrest 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › California Civil Unrest 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › California Civil Unrest 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Riot Tracking 2025 / Up one folder  desc="Up one folder"
+[ic_folder] Los Angeles Riots 2025 / 8 files  desc="Los Angeles Riots 2025, 8 files"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Riot Tracking 2025/California Civil Unrest 2025/Los Angeles Riots 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › California Civil Unrest 2025 › Los Angeles Riots 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › California Civil Unrest 2025 › Los Angeles Riots 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 9
+[ic_up] California Civil Unrest 2025 / Up one folder  desc="Up one folder"
+[ic_layer] LA Riots June 12 2025 v1.kmz
+    detail: Jun 12, 2025 · 6 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 12 2025 v1.kmz"
+    menu: [Install]
+    desc: "LA Riots June 12 2025 v1.kmz. Jun 12, 2025 · 6 KB"
+[ic_layer] LA Riots June 10 2025 v3.kmz
+    detail: Jun 10, 2025 · v3 · 7 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 10 2025 v3.kmz"
+    menu: [Install]
+    desc: "LA Riots June 10 2025 v3.kmz. Jun 10, 2025 · v3 · 7 KB"
+[ic_layer] LA Riots June 10 2025 v2.kmz
+    detail: Jun 10, 2025 · v2 · 4 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 10 2025 v2.kmz"
+    menu: [Install]
+    desc: "LA Riots June 10 2025 v2.kmz. Jun 10, 2025 · v2 · 4 KB"
+[ic_layer] LA Riots June 10 2025 v1.kmz
+    detail: Jun 10, 2025 · 3 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 10 2025 v1.kmz"
+    menu: [Install]
+    desc: "LA Riots June 10 2025 v1.kmz. Jun 10, 2025 · 3 KB"
+[ic_layer] LA Riots June 9 2025 v1.kmz
+    detail: Jun 9, 2025 · 9 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 9 2025 v1.kmz"
+    menu: [Install]
+    desc: "LA Riots June 9 2025 v1.kmz. Jun 9, 2025 · 9 KB"
+[ic_layer] LA Riots June 8 2025 v4.kmz
+    detail: Jun 8, 2025 · v4 · 7 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 8 2025 v4.kmz"
+    menu: [Install]
+    desc: "LA Riots June 8 2025 v4.kmz. Jun 8, 2025 · v4 · 7 KB"
+[ic_layer] LA Riots June 8 2025 v3.kmz
+    detail: Jun 8, 2025 · v3 · 8 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 8 2025 v3.kmz"
+    menu: [Install]
+    desc: "LA Riots June 8 2025 v3.kmz. Jun 8, 2025 · v3 · 8 KB"
+[ic_layer] LA Riots June 8 2025 v2.kmz
+    detail: Jun 8, 2025 · v2 · 6 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: LA Riots June 8 2025 v2.kmz"
+    menu: [Install]
+    desc: "LA Riots June 8 2025 v2.kmz. Jun 8, 2025 · v2 · 6 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Riot Tracking 2025/Colorado Civil Unrest 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › Colorado Civil Unrest 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › Colorado Civil Unrest 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Riot Tracking 2025 / Up one folder  desc="Up one folder"
+[ic_folder] Denver Riots 2025 / 1 file  desc="Denver Riots 2025, 1 file"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Riot Tracking 2025/Colorado Civil Unrest 2025/Denver Riots 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › Colorado Civil Unrest 2025 › Denver Riots 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Riot Tracking 2025 › Colorado Civil Unrest 2025 › Denver Riots 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Colorado Civil Unrest 2025 / Up one folder  desc="Up one folder"
+[ic_layer] Denver Riots June 10 2025.kmz
+    detail: Jun 10, 2025 · 2 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Denver Riots June 10 2025.kmz"
+    menu: [Install]
+    desc: "Denver Riots June 10 2025.kmz. Jun 10, 2025 · 2 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Spokane Fire Disaster - August, 2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Spokane Fire Disaster - August, 2026" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Spokane Fire Disaster - August, 2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 6
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_layer_update] NIFC Current Wildfires  SPOKANE August 8 2026.kmz
+    detail: Aug 8, 2026 · 227 KB
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: NIFC Current Wildfires  SPOKANE August 8 2026.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: NIFC Current Wildfires  SPOKANE August 8 2026.kmz"
+    menu: [Reload, Remove]
+    desc: "NIFC Current Wildfires  SPOKANE August 8 2026.kmz. Aug 8, 2026 · 227 KB. Not on the map; tap Reload"
+[ic_layer] NIFC Current Wildfires  WA August 8 2026.kmz
+    detail: Aug 8, 2026 · 1.1 MB
+    button: "Install" text_primary(#FFFFFF) desc="Install: NIFC Current Wildfires  WA August 8 2026.kmz"
+    menu: [Install]
+    desc: "NIFC Current Wildfires  WA August 8 2026.kmz. Aug 8, 2026 · 1.1 MB"
+[ic_layer] NIFC Current Wildfires August 8 2026.kmz
+    detail: Aug 8, 2026 · 8.1 MB
+    button: "Install" text_primary(#FFFFFF) desc="Install: NIFC Current Wildfires August 8 2026.kmz"
+    menu: [Install]
+    desc: "NIFC Current Wildfires August 8 2026.kmz. Aug 8, 2026 · 8.1 MB"
+[ic_layer] NIFC Spokane Fire Perimeters August 8 2026.kmz
+    detail: Aug 8, 2026 · 202 KB
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: NIFC Spokane Fire Perimeters August 8 2026.kmz"
+    menu: [Remove]
+    desc: "NIFC Spokane Fire Perimeters August 8 2026.kmz. Aug 8, 2026 · 202 KB. ATAK is loading it…"
+[ic_layer] SpokaneDisasterAid August 8 2026.kmz
+    detail: Aug 8, 2026 · 4 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: SpokaneDisasterAid August 8 2026.kmz"
+    menu: [Install]
+    desc: "SpokaneDisasterAid August 8 2026.kmz. Aug 8, 2026 · 4 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Texas Floods - July, 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Texas Floods - July, 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Texas Floods - July, 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_layer] TexasFloods July 2025 v1.kmz
+    detail: Jul 2025 · 9 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: TexasFloods July 2025 v1.kmz"
+    menu: [Install]
+    desc: "TexasFloods July 2025 v1.kmz. Jul 2025 · 9 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Venezuela Earthquakes June 2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Venezuela Earthquakes June 2026" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Venezuela Earthquakes June 2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_folder] Damage Surveys / 3 files  desc="Damage Surveys, 3 files"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Venezuela Earthquakes June 2026/Damage Surveys" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Venezuela Earthquakes June 2026 › Damage Surveys" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Venezuela Earthquakes June 2026 › Damage Surveys"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] Venezuela Earthquakes June 2026 / Up one folder  desc="Up one folder"
+[ic_layer] VenezuelaDamageSurvey June 29 2026 v1.kmz
+    detail: Jun 29, 2026 · 26 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: VenezuelaDamageSurvey June 29 2026 v1.kmz"
+    menu: [Install]
+    desc: "VenezuelaDamageSurvey June 29 2026 v1.kmz. Jun 29, 2026 · 26 KB"
+[ic_layer] VenezuelaDamageSurvey June 26 2026 v2.kmz
+    detail: Jun 26, 2026 · v2 · 23 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: VenezuelaDamageSurvey June 26 2026 v2.kmz"
+    menu: [Install]
+    desc: "VenezuelaDamageSurvey June 26 2026 v2.kmz. Jun 26, 2026 · v2 · 23 KB"
+[ic_layer] VenezuelaDamageSurvey June 26 2026 v1.kmz
+    detail: Jun 26, 2026 · 21 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: VenezuelaDamageSurvey June 26 2026 v1.kmz"
+    menu: [Install]
+    desc: "VenezuelaDamageSurvey June 26 2026 v1.kmz. Jun 26, 2026 · 21 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Venezuelan Crisis 2025" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Venezuelan Crisis 2025" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Venezuelan Crisis 2025"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 7
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_layer] Venezuelan Crisis January 03 2026 v1.kmz
+    detail: Jan 3, 2026 · 22 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Venezuelan Crisis January 03 2026 v1.kmz"
+    menu: [Install]
+    desc: "Venezuelan Crisis January 03 2026 v1.kmz. Jan 3, 2026 · 22 KB"
+[ic_layer] Venezuelan Crisis January 02 2026 v2.kmz
+    detail: Jan 2, 2026 · v2 · 21 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Venezuelan Crisis January 02 2026 v2.kmz"
+    menu: [Install]
+    desc: "Venezuelan Crisis January 02 2026 v2.kmz. Jan 2, 2026 · v2 · 21 KB"
+[ic_layer] Venezuelan Crisis January 02 2026 v1.kmz
+    detail: Jan 2, 2026 · 2.1 MB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Venezuelan Crisis January 02 2026 v1.kmz"
+    menu: [Install]
+    desc: "Venezuelan Crisis January 02 2026 v1.kmz. Jan 2, 2026 · 2.1 MB"
+[ic_layer] Venezuelan Crisis Sep 30 2025 v1.kmz
+    detail: Sep 30, 2025 · 2.1 MB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Venezuelan Crisis Sep 30 2025 v1.kmz"
+    menu: [Install]
+    desc: "Venezuelan Crisis Sep 30 2025 v1.kmz. Sep 30, 2025 · 2.1 MB"
+[ic_layer] Venezuelan Crisis Sep 5 2025 v2.kmz
+    detail: Sep 5, 2025 · v2 · 21 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Venezuelan Crisis Sep 5 2025 v2.kmz"
+    menu: [Install]
+    desc: "Venezuelan Crisis Sep 5 2025 v2.kmz. Sep 5, 2025 · v2 · 21 KB"
+[ic_layer] Venezuelan Crisis Sep 5 2025 v1.kmz
+    detail: Sep 5, 2025 · 16 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Venezuelan Crisis Sep 5 2025 v1.kmz"
+    menu: [Install]
+    desc: "Venezuelan Crisis Sep 5 2025 v1.kmz. Sep 5, 2025 · 16 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/0_Archive/Washington D.C. Crime" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › 0_Archive › Washington D.C. Crime" desc="Up one folder: Incident Response Products for ATAK › 0_Archive › Washington D.C. Crime"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_up] 0_Archive / Up one folder  desc="Up one folder"
+[ic_layer] DC Curfew Zone April 18 2026.kmz
+    detail: Apr 18, 2026 · 2 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: DC Curfew Zone April 18 2026.kmz"
+    menu: [Install]
+    desc: "DC Curfew Zone April 18 2026.kmz. Apr 18, 2026 · 2 KB"
+[ic_layer] DC Curfew Zone August 11 2025.kmz
+    detail: Aug 11, 2025 · 986 B
+    button: "Install" text_primary(#FFFFFF) desc="Install: DC Curfew Zone August 11 2025.kmz"
+    menu: [Install]
+    desc: "DC Curfew Zone August 11 2025.kmz. Aug 11, 2025 · 986 B"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Iran 2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Iran 2026" desc="Up one folder: Incident Response Products for ATAK › Iran 2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] Incident Response Products for ATAK / Up one folder  desc="Up one folder"
+[ic_folder] Basedata / 7 files  desc="Basedata, 7 files"
+[ic_folder] Iran Common Intelligence Picture / 3 files  desc="Iran Common Intelligence Picture, 3 files"
+[ic_folder] Iran Kinetic Events / 38 files  desc="Iran Kinetic Events, 38 files"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Iran 2026/Basedata" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Iran 2026 › Basedata" desc="Up one folder: Incident Response Products for ATAK › Iran 2026 › Basedata"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 8
+[ic_up] Iran 2026 / Up one folder  desc="Up one folder"
+[ic_layer] Persian Gulf Critical Infrastructure v5.kmz
+    detail: v5 · 19 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Persian Gulf Critical Infrastructure v5.kmz"
+    menu: [Install]
+    desc: "Persian Gulf Critical Infrastructure v5.kmz. v5 · 19 KB"
+[ic_layer] Persian Gulf Critical Infrastructure v4.kmz
+    detail: v4 · 18 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Persian Gulf Critical Infrastructure v4.kmz"
+    menu: [Install]
+    desc: "Persian Gulf Critical Infrastructure v4.kmz. v4 · 18 KB"
+[ic_layer] IRGCN Minefield v2.kmz
+    detail: v2 · 2 KB
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: IRGCN Minefield v2.kmz"
+    menu: [Remove]
+    desc: "IRGCN Minefield v2.kmz. v2 · 2 KB. ATAK is loading it…"
+[ic_layer] Global Submarine Cables.kmz
+    detail: undated · 348 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Global Submarine Cables.kmz"
+    menu: [Install]
+    desc: "Global Submarine Cables.kmz. undated · 348 KB"
+[ic_layer] IRGCN Minefield.kmz
+    detail: undated · 879 B
+    status: Another version is installed (v2) tone_normal(#A0A0A0)
+    button: "Install" text_primary(#FFFFFF) desc="Install: IRGCN Minefield.kmz"
+    menu: [Install]
+    desc: "IRGCN Minefield.kmz. undated · 879 B. Another version is installed (v2)"
+[ic_layer] Middle East Pipelines.kmz
+    detail: undated · 55 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Middle East Pipelines.kmz"
+    menu: [Install]
+    desc: "Middle East Pipelines.kmz. undated · 55 KB"
+[ic_layer_installed] SaudiEastWestPipeline.kmz
+    detail: undated · 11 KB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: SaudiEastWestPipeline.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: SaudiEastWestPipeline.kmz"
+    menu: [Show on map, Remove]
+    desc: "SaudiEastWestPipeline.kmz. undated · 11 KB. On the map"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Iran 2026/Iran Common Intelligence Picture" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Iran 2026 › Iran Common Intelligence Picture" desc="Up one folder: Incident Response Products for ATAK › Iran 2026 › Iran Common Intelligence Picture"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 4
+[ic_up] Iran 2026 / Up one folder  desc="Up one folder"
+[ic_layer] Iran CIP October 10 2026 v1.kmz
+    detail: Oct 10, 2026 · 134 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran CIP October 10 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran CIP October 10 2026 v1.kmz. Oct 10, 2026 · 134 KB"
+[ic_layer] Iran CIP June 06 2026 v1.kmz
+    detail: Jun 6, 2026 · 133 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran CIP June 06 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran CIP June 06 2026 v1.kmz. Jun 6, 2026 · 133 KB"
+[ic_layer] Iran CIP June 01 2026 v1.kmz
+    detail: Jun 1, 2026 · 133 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran CIP June 01 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran CIP June 01 2026 v1.kmz. Jun 1, 2026 · 133 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Iran 2026/Iran Kinetic Events" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Iran 2026 › Iran Kinetic Events" desc="Up one folder: Incident Response Products for ATAK › Iran 2026 › Iran Kinetic Events"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_up] Iran 2026 / Up one folder  desc="Up one folder"
+[ic_folder] Archive / 37 files  desc="Archive, 37 files"
+[ic_layer] Iran Kinetic Events October 15 2026 v1.kmz
+    detail: Oct 15, 2026 · 122 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 15 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 15 2026 v1.kmz. Oct 15, 2026 · 122 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Iran 2026/Iran Kinetic Events/Archive" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Iran 2026 › Iran Kinetic Events › Archive" desc="Up one folder: Incident Response Products for ATAK › Iran 2026 › Iran Kinetic Events › Archive"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 38
+[ic_up] Iran Kinetic Events / Up one folder  desc="Up one folder"
+[ic_layer] Iran Kinetic Events October 12 2026 v1.kmz
+    detail: Oct 12, 2026 · 122 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 12 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 12 2026 v1.kmz. Oct 12, 2026 · 122 KB"
+[ic_layer] Iran Kinetic Events October 10 2026 v2.kmz
+    detail: Oct 10, 2026 · v2 · 121 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 10 2026 v2.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 10 2026 v2.kmz. Oct 10, 2026 · v2 · 121 KB"
+[ic_layer] Iran Kinetic Events October 10 2026 v1.kmz
+    detail: Oct 10, 2026 · 96 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 10 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 10 2026 v1.kmz. Oct 10, 2026 · 96 KB"
+[ic_layer] Iran Kinetic Events October 7 2026 v1.kmz
+    detail: Oct 7, 2026 · 121 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 7 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 7 2026 v1.kmz. Oct 7, 2026 · 121 KB"
+[ic_layer] Iran Kinetic Events October 6 2026 v1.kmz
+    detail: Oct 6, 2026 · 120 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 6 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 6 2026 v1.kmz. Oct 6, 2026 · 120 KB"
+[ic_layer] Iran Kinetic Events October 5 2026 v1.kmz
+    detail: Oct 5, 2026 · 120 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 5 2026 v1.kmz. Oct 5, 2026 · 120 KB"
+[ic_layer] Iran Kinetic Events September 23 2026 v1.kmz
+    detail: Sep 23, 2026 · 120 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 23 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 23 2026 v1.kmz. Sep 23, 2026 · 120 KB"
+[ic_layer] Iran Kinetic Events September 15 2026 v1.kmz
+    detail: Sep 15, 2026 · 119 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 15 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 15 2026 v1.kmz. Sep 15, 2026 · 119 KB"
+[ic_layer] Iran Kinetic Events September 11 2026 v1.kmz
+    detail: Sep 11, 2026 · 119 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 11 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 11 2026 v1.kmz. Sep 11, 2026 · 119 KB"
+[ic_layer] Iran Kinetic Events September 10 2026 v1.kmz
+    detail: Sep 10, 2026 · 118 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 10 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 10 2026 v1.kmz. Sep 10, 2026 · 118 KB"
+[ic_layer] Iran Kinetic Events September 9 2026 v1.kmz
+    detail: Sep 9, 2026 · 117 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 9 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 9 2026 v1.kmz. Sep 9, 2026 · 117 KB"
+[ic_layer] Iran Kinetic Events September 8 2026 v1.kmz
+    detail: Sep 8, 2026 · 116 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 8 2026 v1.kmz. Sep 8, 2026 · 116 KB"
+[ic_layer] Iran Kinetic Events September 7 2026 v1.kmz
+    detail: Sep 7, 2026 · 116 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 7 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 7 2026 v1.kmz. Sep 7, 2026 · 116 KB"
+[ic_layer] Iran Kinetic Events August 24 2026 v1.kmz
+    detail: Aug 24, 2026 · 115 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 24 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 24 2026 v1.kmz. Aug 24, 2026 · 115 KB"
+[ic_layer] Iran Kinetic Events August 19 2026 v1.kmz
+    detail: Aug 19, 2026 · 115 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 19 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 19 2026 v1.kmz. Aug 19, 2026 · 115 KB"
+[ic_layer] Iran Kinetic Events August 14 2026 v1.kmz
+    detail: Aug 14, 2026 · 114 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 14 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 14 2026 v1.kmz. Aug 14, 2026 · 114 KB"
+[ic_layer] Iran Kinetic Events August 11 2026 v1.kmz
+    detail: Aug 11, 2026 · 114 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 11 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 11 2026 v1.kmz. Aug 11, 2026 · 114 KB"
+[ic_layer] Iran Kinetic Events August 5 2026 v1.kmz
+    detail: Aug 5, 2026 · 114 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 5 2026 v1.kmz. Aug 5, 2026 · 114 KB"
+[ic_layer] Iran Kinetic Events July 30 2026 v1.kmz
+    detail: Jul 30, 2026 · 114 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 30 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 30 2026 v1.kmz. Jul 30, 2026 · 114 KB"
+[ic_layer] Iran Kinetic Events July 29 2026 v1.kmz
+    detail: Jul 29, 2026 · 113 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 29 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 29 2026 v1.kmz. Jul 29, 2026 · 113 KB"
+[ic_layer] Iran Kinetic Events July 25 2026 v1.kmz
+    detail: Jul 25, 2026 · 113 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 25 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 25 2026 v1.kmz. Jul 25, 2026 · 113 KB"
+[ic_layer] Iran Kinetic Events July 23 2026 v1.kmz
+    detail: Jul 23, 2026 · 113 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 23 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 23 2026 v1.kmz. Jul 23, 2026 · 113 KB"
+[ic_layer] Iran Kinetic Events July 20 2026 v1.kmz
+    detail: Jul 20, 2026 · 111 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 20 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 20 2026 v1.kmz. Jul 20, 2026 · 111 KB"
+[ic_layer] Iran Kinetic Events July 17 2026 v1.kmz
+    detail: Jul 17, 2026 · 110 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 17 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 17 2026 v1.kmz. Jul 17, 2026 · 110 KB"
+[ic_layer] Iran Kinetic Events July 14 2026 v1.kmz
+    detail: Jul 14, 2026 · 109 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 14 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 14 2026 v1.kmz. Jul 14, 2026 · 109 KB"
+[ic_layer] Iran Kinetic Events July 13 2026 v1.kmz
+    detail: Jul 13, 2026 · 108 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 13 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 13 2026 v1.kmz. Jul 13, 2026 · 108 KB"
+[ic_layer] Iran Kinetic Events July 9 2026 v1.kmz
+    detail: Jul 9, 2026 · 107 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 9 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 9 2026 v1.kmz. Jul 9, 2026 · 107 KB"
+[ic_layer] Iran Kinetic Events July 8 2026 v1.kmz
+    detail: Jul 8, 2026 · 107 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 8 2026 v1.kmz. Jul 8, 2026 · 107 KB"
+[ic_layer] Iran Kinetic Events June 30 2026 v1.kmz
+    detail: Jun 30, 2026 · 106 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 30 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 30 2026 v1.kmz. Jun 30, 2026 · 106 KB"
+[ic_layer] Iran Kinetic Events June 25 2026 v1.kmz
+    detail: Jun 25, 2026 · 105 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 25 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 25 2026 v1.kmz. Jun 25, 2026 · 105 KB"
+[ic_layer] Iran Kinetic Events June 22 2026 v1.kmz
+    detail: Jun 22, 2026 · 104 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 22 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 22 2026 v1.kmz. Jun 22, 2026 · 104 KB"
+[ic_layer] Iran Kinetic Events June 19 2026 v1.kmz
+    detail: Jun 19, 2026 · 104 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 19 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 19 2026 v1.kmz. Jun 19, 2026 · 104 KB"
+[ic_layer] Iran Kinetic Events June 8 2026 v1.kmz
+    detail: Jun 8, 2026 · 100 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 8 2026 v1.kmz. Jun 8, 2026 · 100 KB"
+[ic_layer] Iran Kinetic Events June 6 2026 v1.kmz
+    detail: Jun 6, 2026 · 99 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 6 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 6 2026 v1.kmz. Jun 6, 2026 · 99 KB"
+[ic_layer] Iran Kinetic Events June 5 2026 v1.kmz
+    detail: Jun 5, 2026 · 99 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 5 2026 v1.kmz. Jun 5, 2026 · 99 KB"
+[ic_layer] Iran Kinetic Events June 03 2026 v1.kmz
+    detail: Jun 3, 2026 · 99 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 03 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 03 2026 v1.kmz. Jun 3, 2026 · 99 KB"
+[ic_layer] Iran Kinetic Events June 01 2026 v1.kmz
+    detail: Jun 1, 2026 · 99 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 01 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 01 2026 v1.kmz. Jun 1, 2026 · 99 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Middle East Crisis 2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Middle East Crisis 2026" desc="Up one folder: Incident Response Products for ATAK › Middle East Crisis 2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 5
+[ic_up] Incident Response Products for ATAK / Up one folder  desc="Up one folder"
+[ic_layer_installed] LebanonConflictZones April 8 2026.kmz
+    detail: Apr 8, 2026 · 91 KB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: LebanonConflictZones April 8 2026.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: LebanonConflictZones April 8 2026.kmz"
+    menu: [Show on map, Remove]
+    desc: "LebanonConflictZones April 8 2026.kmz. Apr 8, 2026 · 91 KB. On the map"
+[ic_layer] Middle East Master IPB February 18 2026.kmz
+    detail: Feb 18, 2026 · 29 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Middle East Master IPB February 18 2026.kmz"
+    menu: [Install]
+    desc: "Middle East Master IPB February 18 2026.kmz. Feb 18, 2026 · 29 KB"
+[ic_layer] Litani River.kmz
+    detail: undated · 74 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Litani River.kmz"
+    menu: [Install]
+    desc: "Litani River.kmz. undated · 74 KB"
+[ic_layer] Zahran River.kmz
+    detail: undated · 18 KB
+    button: "Install" text_primary(#FFFFFF) desc="Install: Zahran River.kmz"
+    menu: [Install]
+    desc: "Zahran River.kmz. undated · 18 KB"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Reference Material" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Reference Material" desc="Up one folder: Incident Response Products for ATAK › Reference Material"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Incident Response Products for ATAK / Up one folder  desc="Up one folder"
+[ic_iconset] S2U Map Icons.zip
+    detail: Icon set · undated · 3.9 MB
+    status: Not in ATAK's icon sets; tap Add to ATAK tone_attention(#F0A030)
+    button: "Add to ATAK" text_primary(#FFFFFF) desc="Add to ATAK: S2U Map Icons.zip"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2U Map Icons.zip"
+    menu: [Add to ATAK, Remove]
+    desc: "S2U Map Icons.zip. Icon set · undated · 3.9 MB. Not in ATAK's icon sets; tap Add to ATAK"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Riot Tracking 2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Riot Tracking 2026" desc="Up one folder: Incident Response Products for ATAK › Riot Tracking 2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Incident Response Products for ATAK / Up one folder  desc="Up one folder"
+[ic_folder] Minneapolis Anti-ICE Riots_2026 / 1 file  desc="Minneapolis Anti-ICE Riots_2026, 1 file"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Riot Tracking 2026/Minneapolis Anti-ICE Riots_2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Riot Tracking 2026 › Minneapolis Anti-ICE Riots_2026" desc="Up one folder: Incident Response Products for ATAK › Riot Tracking 2026 › Minneapolis Anti-ICE Riots_2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Riot Tracking 2026 / Up one folder  desc="Up one folder"
+[ic_layer_update] MPLS ATAK CIP January 14 2026.kmz
+    detail: Jan 14, 2026 · 5 KB
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: MPLS ATAK CIP January 14 2026.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: MPLS ATAK CIP January 14 2026.kmz"
+    menu: [Reload, Remove]
+    desc: "MPLS ATAK CIP January 14 2026.kmz. Jan 14, 2026 · 5 KB. Not on the map; tap Reload"
+
+## BROWSE folder="Incident Response Products for ATAK (KMZs and Documents)/Yemen 2026" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: [ic_up] "Incident Response Products for ATAK › Yemen 2026" desc="Up one folder: Incident Response Products for ATAK › Yemen 2026"
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 2
+[ic_up] Incident Response Products for ATAK / Up one folder  desc="Up one folder"
+[ic_layer_installed] Yemen FLOT October 10 2026.kmz
+    detail: Oct 10, 2026 · 39 KB
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Yemen FLOT October 10 2026.kmz"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Yemen FLOT October 10 2026.kmz"
+    menu: [Show on map, Remove]
+    desc: "Yemen FLOT October 10 2026.kmz. Oct 10, 2026 · 39 KB. On the map"
+
+## BROWSE folder="Some/Vanished/Folder" (shown: "") filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 3
+[ic_folder] ArcGIS Data for ATAK / 18 files  desc="ArcGIS Data for ATAK, 18 files"
+[ic_folder] Global Centers of Gravity / 12 files  desc="Global Centers of Gravity, 12 files"
+[ic_folder] Incident Response Products for ATAK / 85 files  desc="Incident Response Products for ATAK, 85 files"
+
+## BROWSE folder="" filter="kinetic events"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "kinetic events" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 38
+[ic_layer] Iran Kinetic Events October 15 2026 v1.kmz
+    detail: Oct 15, 2026 · 122 KB · Iran Kinetic Events
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 15 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 15 2026 v1.kmz. Oct 15, 2026 · 122 KB · Iran Kinetic Events"
+[ic_layer] Iran Kinetic Events October 12 2026 v1.kmz
+    detail: Oct 12, 2026 · 122 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 12 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 12 2026 v1.kmz. Oct 12, 2026 · 122 KB · Archive"
+[ic_layer] Iran Kinetic Events October 10 2026 v2.kmz
+    detail: Oct 10, 2026 · v2 · 121 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 10 2026 v2.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 10 2026 v2.kmz. Oct 10, 2026 · v2 · 121 KB · Archive"
+[ic_layer] Iran Kinetic Events October 10 2026 v1.kmz
+    detail: Oct 10, 2026 · 96 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 10 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 10 2026 v1.kmz. Oct 10, 2026 · 96 KB · Archive"
+[ic_layer] Iran Kinetic Events October 7 2026 v1.kmz
+    detail: Oct 7, 2026 · 121 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 7 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 7 2026 v1.kmz. Oct 7, 2026 · 121 KB · Archive"
+[ic_layer] Iran Kinetic Events October 6 2026 v1.kmz
+    detail: Oct 6, 2026 · 120 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 6 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 6 2026 v1.kmz. Oct 6, 2026 · 120 KB · Archive"
+[ic_layer] Iran Kinetic Events October 5 2026 v1.kmz
+    detail: Oct 5, 2026 · 120 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 5 2026 v1.kmz. Oct 5, 2026 · 120 KB · Archive"
+[ic_layer] Iran Kinetic Events September 23 2026 v1.kmz
+    detail: Sep 23, 2026 · 120 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 23 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 23 2026 v1.kmz. Sep 23, 2026 · 120 KB · Archive"
+[ic_layer] Iran Kinetic Events September 15 2026 v1.kmz
+    detail: Sep 15, 2026 · 119 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 15 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 15 2026 v1.kmz. Sep 15, 2026 · 119 KB · Archive"
+[ic_layer] Iran Kinetic Events September 11 2026 v1.kmz
+    detail: Sep 11, 2026 · 119 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 11 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 11 2026 v1.kmz. Sep 11, 2026 · 119 KB · Archive"
+[ic_layer] Iran Kinetic Events September 10 2026 v1.kmz
+    detail: Sep 10, 2026 · 118 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 10 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 10 2026 v1.kmz. Sep 10, 2026 · 118 KB · Archive"
+[ic_layer] Iran Kinetic Events September 9 2026 v1.kmz
+    detail: Sep 9, 2026 · 117 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 9 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 9 2026 v1.kmz. Sep 9, 2026 · 117 KB · Archive"
+[ic_layer] Iran Kinetic Events September 8 2026 v1.kmz
+    detail: Sep 8, 2026 · 116 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 8 2026 v1.kmz. Sep 8, 2026 · 116 KB · Archive"
+[ic_layer] Iran Kinetic Events September 7 2026 v1.kmz
+    detail: Sep 7, 2026 · 116 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 7 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 7 2026 v1.kmz. Sep 7, 2026 · 116 KB · Archive"
+[ic_layer] Iran Kinetic Events August 24 2026 v1.kmz
+    detail: Aug 24, 2026 · 115 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 24 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 24 2026 v1.kmz. Aug 24, 2026 · 115 KB · Archive"
+[ic_layer] Iran Kinetic Events August 19 2026 v1.kmz
+    detail: Aug 19, 2026 · 115 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 19 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 19 2026 v1.kmz. Aug 19, 2026 · 115 KB · Archive"
+[ic_layer] Iran Kinetic Events August 14 2026 v1.kmz
+    detail: Aug 14, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 14 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 14 2026 v1.kmz. Aug 14, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events August 11 2026 v1.kmz
+    detail: Aug 11, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 11 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 11 2026 v1.kmz. Aug 11, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events August 5 2026 v1.kmz
+    detail: Aug 5, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 5 2026 v1.kmz. Aug 5, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events July 30 2026 v1.kmz
+    detail: Jul 30, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 30 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 30 2026 v1.kmz. Jul 30, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events July 29 2026 v1.kmz
+    detail: Jul 29, 2026 · 113 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 29 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 29 2026 v1.kmz. Jul 29, 2026 · 113 KB · Archive"
+[ic_layer] Iran Kinetic Events July 25 2026 v1.kmz
+    detail: Jul 25, 2026 · 113 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 25 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 25 2026 v1.kmz. Jul 25, 2026 · 113 KB · Archive"
+[ic_layer] Iran Kinetic Events July 23 2026 v1.kmz
+    detail: Jul 23, 2026 · 113 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 23 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 23 2026 v1.kmz. Jul 23, 2026 · 113 KB · Archive"
+[ic_layer] Iran Kinetic Events July 20 2026 v1.kmz
+    detail: Jul 20, 2026 · 111 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 20 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 20 2026 v1.kmz. Jul 20, 2026 · 111 KB · Archive"
+[ic_layer] Iran Kinetic Events July 17 2026 v1.kmz
+    detail: Jul 17, 2026 · 110 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 17 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 17 2026 v1.kmz. Jul 17, 2026 · 110 KB · Archive"
+[ic_layer] Iran Kinetic Events July 14 2026 v1.kmz
+    detail: Jul 14, 2026 · 109 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 14 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 14 2026 v1.kmz. Jul 14, 2026 · 109 KB · Archive"
+[ic_layer] Iran Kinetic Events July 13 2026 v1.kmz
+    detail: Jul 13, 2026 · 108 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 13 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 13 2026 v1.kmz. Jul 13, 2026 · 108 KB · Archive"
+[ic_layer] Iran Kinetic Events July 9 2026 v1.kmz
+    detail: Jul 9, 2026 · 107 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 9 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 9 2026 v1.kmz. Jul 9, 2026 · 107 KB · Archive"
+[ic_layer] Iran Kinetic Events July 8 2026 v1.kmz
+    detail: Jul 8, 2026 · 107 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 8 2026 v1.kmz. Jul 8, 2026 · 107 KB · Archive"
+[ic_layer] Iran Kinetic Events June 30 2026 v1.kmz
+    detail: Jun 30, 2026 · 106 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 30 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 30 2026 v1.kmz. Jun 30, 2026 · 106 KB · Archive"
+[ic_layer] Iran Kinetic Events June 25 2026 v1.kmz
+    detail: Jun 25, 2026 · 105 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 25 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 25 2026 v1.kmz. Jun 25, 2026 · 105 KB · Archive"
+[ic_layer] Iran Kinetic Events June 22 2026 v1.kmz
+    detail: Jun 22, 2026 · 104 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 22 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 22 2026 v1.kmz. Jun 22, 2026 · 104 KB · Archive"
+[ic_layer] Iran Kinetic Events June 19 2026 v1.kmz
+    detail: Jun 19, 2026 · 104 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 19 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 19 2026 v1.kmz. Jun 19, 2026 · 104 KB · Archive"
+[ic_layer] Iran Kinetic Events June 8 2026 v1.kmz
+    detail: Jun 8, 2026 · 100 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 8 2026 v1.kmz. Jun 8, 2026 · 100 KB · Archive"
+[ic_layer] Iran Kinetic Events June 6 2026 v1.kmz
+    detail: Jun 6, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 6 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 6 2026 v1.kmz. Jun 6, 2026 · 99 KB · Archive"
+[ic_layer] Iran Kinetic Events June 5 2026 v1.kmz
+    detail: Jun 5, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 5 2026 v1.kmz. Jun 5, 2026 · 99 KB · Archive"
+[ic_layer] Iran Kinetic Events June 03 2026 v1.kmz
+    detail: Jun 3, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 03 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 03 2026 v1.kmz. Jun 3, 2026 · 99 KB · Archive"
+[ic_layer] Iran Kinetic Events June 01 2026 v1.kmz
+    detail: Jun 1, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 01 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 01 2026 v1.kmz. Jun 1, 2026 · 99 KB · Archive"
+
+## BROWSE folder="" filter="  Iran   archive "
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" heading_yellow(#dfb228) bold selected desc="Browse, selected" | "Installed (11)" tone_attention(#F0A030)
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: hidden
+filter: "  Iran   archive " hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+rows: 37
+[ic_layer] Iran Kinetic Events October 12 2026 v1.kmz
+    detail: Oct 12, 2026 · 122 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 12 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 12 2026 v1.kmz. Oct 12, 2026 · 122 KB · Archive"
+[ic_layer] Iran Kinetic Events October 10 2026 v2.kmz
+    detail: Oct 10, 2026 · v2 · 121 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 10 2026 v2.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 10 2026 v2.kmz. Oct 10, 2026 · v2 · 121 KB · Archive"
+[ic_layer] Iran Kinetic Events October 10 2026 v1.kmz
+    detail: Oct 10, 2026 · 96 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 10 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 10 2026 v1.kmz. Oct 10, 2026 · 96 KB · Archive"
+[ic_layer] Iran Kinetic Events October 7 2026 v1.kmz
+    detail: Oct 7, 2026 · 121 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 7 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 7 2026 v1.kmz. Oct 7, 2026 · 121 KB · Archive"
+[ic_layer] Iran Kinetic Events October 6 2026 v1.kmz
+    detail: Oct 6, 2026 · 120 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 6 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 6 2026 v1.kmz. Oct 6, 2026 · 120 KB · Archive"
+[ic_layer] Iran Kinetic Events October 5 2026 v1.kmz
+    detail: Oct 5, 2026 · 120 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events October 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events October 5 2026 v1.kmz. Oct 5, 2026 · 120 KB · Archive"
+[ic_layer] Iran Kinetic Events September 23 2026 v1.kmz
+    detail: Sep 23, 2026 · 120 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 23 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 23 2026 v1.kmz. Sep 23, 2026 · 120 KB · Archive"
+[ic_layer] Iran Kinetic Events September 15 2026 v1.kmz
+    detail: Sep 15, 2026 · 119 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 15 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 15 2026 v1.kmz. Sep 15, 2026 · 119 KB · Archive"
+[ic_layer] Iran Kinetic Events September 11 2026 v1.kmz
+    detail: Sep 11, 2026 · 119 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 11 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 11 2026 v1.kmz. Sep 11, 2026 · 119 KB · Archive"
+[ic_layer] Iran Kinetic Events September 10 2026 v1.kmz
+    detail: Sep 10, 2026 · 118 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 10 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 10 2026 v1.kmz. Sep 10, 2026 · 118 KB · Archive"
+[ic_layer] Iran Kinetic Events September 9 2026 v1.kmz
+    detail: Sep 9, 2026 · 117 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 9 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 9 2026 v1.kmz. Sep 9, 2026 · 117 KB · Archive"
+[ic_layer] Iran Kinetic Events September 8 2026 v1.kmz
+    detail: Sep 8, 2026 · 116 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 8 2026 v1.kmz. Sep 8, 2026 · 116 KB · Archive"
+[ic_layer] Iran Kinetic Events September 7 2026 v1.kmz
+    detail: Sep 7, 2026 · 116 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events September 7 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events September 7 2026 v1.kmz. Sep 7, 2026 · 116 KB · Archive"
+[ic_layer] Iran Kinetic Events August 24 2026 v1.kmz
+    detail: Aug 24, 2026 · 115 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 24 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 24 2026 v1.kmz. Aug 24, 2026 · 115 KB · Archive"
+[ic_layer] Iran Kinetic Events August 19 2026 v1.kmz
+    detail: Aug 19, 2026 · 115 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 19 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 19 2026 v1.kmz. Aug 19, 2026 · 115 KB · Archive"
+[ic_layer] Iran Kinetic Events August 14 2026 v1.kmz
+    detail: Aug 14, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 14 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 14 2026 v1.kmz. Aug 14, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events August 11 2026 v1.kmz
+    detail: Aug 11, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 11 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 11 2026 v1.kmz. Aug 11, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events August 5 2026 v1.kmz
+    detail: Aug 5, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events August 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events August 5 2026 v1.kmz. Aug 5, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events July 30 2026 v1.kmz
+    detail: Jul 30, 2026 · 114 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 30 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 30 2026 v1.kmz. Jul 30, 2026 · 114 KB · Archive"
+[ic_layer] Iran Kinetic Events July 29 2026 v1.kmz
+    detail: Jul 29, 2026 · 113 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 29 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 29 2026 v1.kmz. Jul 29, 2026 · 113 KB · Archive"
+[ic_layer] Iran Kinetic Events July 25 2026 v1.kmz
+    detail: Jul 25, 2026 · 113 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 25 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 25 2026 v1.kmz. Jul 25, 2026 · 113 KB · Archive"
+[ic_layer] Iran Kinetic Events July 23 2026 v1.kmz
+    detail: Jul 23, 2026 · 113 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 23 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 23 2026 v1.kmz. Jul 23, 2026 · 113 KB · Archive"
+[ic_layer] Iran Kinetic Events July 20 2026 v1.kmz
+    detail: Jul 20, 2026 · 111 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 20 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 20 2026 v1.kmz. Jul 20, 2026 · 111 KB · Archive"
+[ic_layer] Iran Kinetic Events July 17 2026 v1.kmz
+    detail: Jul 17, 2026 · 110 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 17 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 17 2026 v1.kmz. Jul 17, 2026 · 110 KB · Archive"
+[ic_layer] Iran Kinetic Events July 14 2026 v1.kmz
+    detail: Jul 14, 2026 · 109 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 14 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 14 2026 v1.kmz. Jul 14, 2026 · 109 KB · Archive"
+[ic_layer] Iran Kinetic Events July 13 2026 v1.kmz
+    detail: Jul 13, 2026 · 108 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 13 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 13 2026 v1.kmz. Jul 13, 2026 · 108 KB · Archive"
+[ic_layer] Iran Kinetic Events July 9 2026 v1.kmz
+    detail: Jul 9, 2026 · 107 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 9 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 9 2026 v1.kmz. Jul 9, 2026 · 107 KB · Archive"
+[ic_layer] Iran Kinetic Events July 8 2026 v1.kmz
+    detail: Jul 8, 2026 · 107 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events July 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events July 8 2026 v1.kmz. Jul 8, 2026 · 107 KB · Archive"
+[ic_layer] Iran Kinetic Events June 30 2026 v1.kmz
+    detail: Jun 30, 2026 · 106 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 30 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 30 2026 v1.kmz. Jun 30, 2026 · 106 KB · Archive"
+[ic_layer] Iran Kinetic Events June 25 2026 v1.kmz
+    detail: Jun 25, 2026 · 105 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 25 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 25 2026 v1.kmz. Jun 25, 2026 · 105 KB · Archive"
+[ic_layer] Iran Kinetic Events June 22 2026 v1.kmz
+    detail: Jun 22, 2026 · 104 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 22 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 22 2026 v1.kmz. Jun 22, 2026 · 104 KB · Archive"
+[ic_layer] Iran Kinetic Events June 19 2026 v1.kmz
+    detail: Jun 19, 2026 · 104 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 19 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 19 2026 v1.kmz. Jun 19, 2026 · 104 KB · Archive"
+[ic_layer] Iran Kinetic Events June 8 2026 v1.kmz
+    detail: Jun 8, 2026 · 100 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 8 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 8 2026 v1.kmz. Jun 8, 2026 · 100 KB · Archive"
+[ic_layer] Iran Kinetic Events June 6 2026 v1.kmz
+    detail: Jun 6, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 6 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 6 2026 v1.kmz. Jun 6, 2026 · 99 KB · Archive"
+[ic_layer] Iran Kinetic Events June 5 2026 v1.kmz
+    detail: Jun 5, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 5 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 5 2026 v1.kmz. Jun 5, 2026 · 99 KB · Archive"
+[ic_layer] Iran Kinetic Events June 03 2026 v1.kmz
+    detail: Jun 3, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 03 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 03 2026 v1.kmz. Jun 3, 2026 · 99 KB · Archive"
+[ic_layer] Iran Kinetic Events June 01 2026 v1.kmz
+    detail: Jun 1, 2026 · 99 KB · Archive
+    button: "Install" text_primary(#FFFFFF) desc="Install: Iran Kinetic Events June 01 2026 v1.kmz"
+    menu: [Install]
+    desc: "Iran Kinetic Events June 01 2026 v1.kmz. Jun 1, 2026 · 99 KB · Archive"
+
+## INSTALLED folder="" filter=""
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (11)" tone_attention(#F0A030) bold selected desc="Installed (11), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "" hint="Filter, e.g. iran, wildfire, border" clear=hidden
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+  | 2 updates available.
+rows: 13
+[section] Map layers
+[ic_layer_update] S2Underground Common Intelligence Picture
+    detail: Oct 27, 2026 · 3.3 MB · Master Database
+    status: Update available: Oct 28, 2026 · v2 tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: S2Underground Common Intelligence Picture"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2Underground Common Intelligence Picture"
+    menu: [Update, Show on map, Remove]
+    desc: "S2Underground Common Intelligence Picture. Oct 27, 2026 · 3.3 MB · Master Database. Update available: Oct 28, 2026 · v2"
+[ic_layer_update] China PLA Centers of Gravity
+    detail: Jul 4, 2026 · v2 · 17 KB · China IPB
+    status: Update available: Oct 29, 2026 tone_attention(#F0A030)
+    button: "Update" tone_attention(#F0A030) desc="Update: China PLA Centers of Gravity"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: China PLA Centers of Gravity"
+    menu: [Update, Show on map, Remove]
+    desc: "China PLA Centers of Gravity. Jul 4, 2026 · v2 · 17 KB · China IPB. Update available: Oct 29, 2026"
+[ic_layer_update] NIFC Current Wildfires SPOKANE
+    detail: Aug 8, 2026 · 227 KB · Spokane Fire Disaster - August, 2026
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: NIFC Current Wildfires SPOKANE"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: NIFC Current Wildfires SPOKANE"
+    menu: [Reload, Remove]
+    desc: "NIFC Current Wildfires SPOKANE. Aug 8, 2026 · 227 KB · Spokane Fire Disaster - August, 2026. Not on the map; tap Reload"
+[ic_layer_update] MPLS ATAK CIP
+    detail: Jan 14, 2026 · 5 KB · Minneapolis Anti-ICE Riots_2026
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: MPLS ATAK CIP"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: MPLS ATAK CIP"
+    menu: [Reload, Remove]
+    desc: "MPLS ATAK CIP. Jan 14, 2026 · 5 KB · Minneapolis Anti-ICE Riots_2026. Not on the map; tap Reload"
+[ic_layer_installed] Yemen FLOT
+    detail: Oct 10, 2026 · 39 KB · Yemen 2026
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Yemen FLOT"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Yemen FLOT"
+    menu: [Show on map, Remove]
+    desc: "Yemen FLOT. Oct 10, 2026 · 39 KB · Yemen 2026. On the map"
+[ic_layer] NIFC Spokane Fire Perimeters
+    detail: Aug 8, 2026 · 202 KB · Spokane Fire Disaster - August, 2026
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: NIFC Spokane Fire Perimeters"
+    menu: [Remove]
+    desc: "NIFC Spokane Fire Perimeters. Aug 8, 2026 · 202 KB · Spokane Fire Disaster - August, 2026. ATAK is loading it…"
+[ic_layer_installed] LebanonConflictZones
+    detail: Apr 8, 2026 · 91 KB · Middle East Crisis 2026
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: LebanonConflictZones"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: LebanonConflictZones"
+    menu: [Show on map, Remove]
+    desc: "LebanonConflictZones. Apr 8, 2026 · 91 KB · Middle East Crisis 2026. On the map"
+[ic_layer] IRGCN Minefield
+    detail: v2 · 2 KB · Basedata
+    status: ATAK is loading it… tone_normal(#A0A0A0)
+    progress: indeterminate
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: IRGCN Minefield"
+    menu: [Remove]
+    desc: "IRGCN Minefield. v2 · 2 KB · Basedata. ATAK is loading it…"
+[ic_layer_installed] Garden Grove Evac Zone1
+    detail: undated · 2 KB · Garden Grove Industrial Accident
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: Garden Grove Evac Zone1"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: Garden Grove Evac Zone1"
+    menu: [Show on map, Remove]
+    desc: "Garden Grove Evac Zone1. undated · 2 KB · Garden Grove Industrial Accident. On the map"
+[ic_layer_installed] SaudiEastWestPipeline
+    detail: undated · 11 KB · Basedata
+    status: On the map tone_good(#5CC85C)
+    button: "Show" text_primary(#FFFFFF) desc="Show: SaudiEastWestPipeline"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: SaudiEastWestPipeline"
+    menu: [Show on map, Remove]
+    desc: "SaudiEastWestPipeline. undated · 11 KB · Basedata. On the map"
+[section] Icon sets
+[ic_iconset] S2U Map Icons
+    detail: Icon set · undated · 3.9 MB · Reference Material
+    status: Not in ATAK's icon sets; tap Add to ATAK tone_attention(#F0A030)
+    button: "Add to ATAK" text_primary(#FFFFFF) desc="Add to ATAK: S2U Map Icons"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: S2U Map Icons"
+    menu: [Add to ATAK, Remove]
+    desc: "S2U Map Icons. Icon set · undated · 3.9 MB · Reference Material. Not in ATAK's icon sets; tap Add to ATAK"
+
+## INSTALLED folder="" filter="cip"
+tabs: "Latest" tab_inactive(#C8C8C8) | "Browse" tab_inactive(#C8C8C8) | "Installed (11)" tone_attention(#F0A030) bold selected desc="Installed (11), selected"
+refresh: button ("Check GitHub for new files. Long-press to save a troubleshooting report.")  update all: shown "Update all"
+filter: "cip" hint="Filter, e.g. iran, wildfire, border" clear=shown "Clear filter"
+breadcrumb: hidden
+status:
+  | 115 files on GitHub · checked 5 min ago
+  | 2 updates available.
+rows: 1
+[ic_layer_update] MPLS ATAK CIP
+    detail: Jan 14, 2026 · 5 KB · Minneapolis Anti-ICE Riots_2026
+    status: Not on the map; tap Reload tone_attention(#F0A030)
+    button: "Reload" text_primary(#FFFFFF) desc="Reload: MPLS ATAK CIP"
+    button 2: "Remove" button_text_remove(#FF8A80) desc="Remove: MPLS ATAK CIP"
+    menu: [Reload, Remove]
+    desc: "MPLS ATAK CIP. Jan 14, 2026 · 5 KB · Minneapolis Anti-ICE Riots_2026. Not on the map; tap Reload"
+
+## Update all button
+dialog "Install 2 updates?"
+  | Total download: 3.3 MB. Each older version is removed once its replacement is on the map.
+  [Download] [Cancel]
+  Download -> engine.updateAll()
+metered: dialog "Install 2 updates?"
+  | Total download: 3.3 MB. Each older version is removed once its replacement is on the map.
+  | 
+  | You're on a metered connection (cellular or hotspot).
+  [Download] [Cancel]
+  Download -> engine.updateAll()
+
+## Installed tab: what each row does
+
+[section] Map layers
+  tap: nothing
+  long-press: nothing
+
+[ic_layer_update] S2Underground Common Intelligence Picture
+  tap: engine.updateTo(ArcGIS Data for ATAK (KMZs)/Common Intelligence Picture/Master Database/S2Underground_Common_Intelligence_Picture_October_28_2026_Export_2.kmz)
+  tap (metered): dialog "Download 3.3 MB?"
+      | S2Underground_Common_Intelligence_Picture_October_28_2026_Export_2.kmz is 3.3 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(ArcGIS Data for ATAK (KMZs)/Common Intelligence Picture/Master Database/S2Underground_Common_Intelligence_Picture_October_28_2026_Export_2.kmz)
+  long-press: menu [Update, Show on map, Remove]
+  UPDATE: engine.updateTo(ArcGIS Data for ATAK (KMZs)/Common Intelligence Picture/Master Database/S2Underground_Common_Intelligence_Picture_October_28_2026_Export_2.kmz)
+  UPDATE (metered): dialog "Download 3.3 MB?"
+      | S2Underground_Common_Intelligence_Picture_October_28_2026_Export_2.kmz is 3.3 MB.
+      | 
+      | You're on a metered connection (cellular or hotspot).
+      [Download] [Cancel]
+      Download -> engine.updateTo(ArcGIS Data for ATAK (KMZs)/Common Intelligence Picture/Master Database/S2Underground_Common_Intelligence_Picture_October_28_2026_Export_2.kmz)
+  REMOVE: dialog "Remove S2Underground Common Intelligence Picture (Oct 27, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L1)
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/S2Underground_Common_Intelligence_Picture_October_27_2026_Export_1.kmz
+
+[ic_layer_update] China PLA Centers of Gravity
+  tap: engine.updateTo(Global Centers of Gravity/China IPB/China_PLA_Centers_of_Gravity_October_29_2026.kmz)
+  long-press: menu [Update, Show on map, Remove]
+  UPDATE: engine.updateTo(Global Centers of Gravity/China IPB/China_PLA_Centers_of_Gravity_October_29_2026.kmz)
+  REMOVE: dialog "Remove China PLA Centers of Gravity (Jul 4, 2026 · v2)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L5)
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/China_PLA_Centers_of_Gravity_July_4_2026_v2.kmz
+
+[ic_layer_update] NIFC Current Wildfires SPOKANE
+  tap: engine.reload(L3)
+  long-press: menu [Reload, Remove]
+  RELOAD: engine.reload(L3)
+  REMOVE: dialog "Remove NIFC Current Wildfires SPOKANE (Aug 8, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L3)
+
+[ic_layer_update] MPLS ATAK CIP
+  tap: engine.reload(L7)
+  long-press: menu [Reload, Remove]
+  RELOAD: engine.reload(L7)
+  REMOVE: dialog "Remove MPLS ATAK CIP (Jan 14, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L7)
+
+[ic_layer_installed] Yemen FLOT
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/Yemen FLOT_October_10_2026.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Yemen FLOT_October_10_2026.kmz
+  REMOVE: dialog "Remove Yemen FLOT (Oct 10, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L2)
+
+[ic_layer] NIFC Spokane Fire Perimeters
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove NIFC Spokane Fire Perimeters (Aug 8, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L4)
+
+[ic_layer_installed] LebanonConflictZones
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/LebanonConflictZones_April_8_2026.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/LebanonConflictZones_April_8_2026.kmz
+  REMOVE: dialog "Remove LebanonConflictZones (Apr 8, 2026)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L6)
+
+[ic_layer] IRGCN Minefield
+  tap: menu [Remove]
+  long-press: menu [Remove]
+  REMOVE: dialog "Remove IRGCN Minefield (v2)?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L8)
+
+[ic_layer_installed] Garden Grove Evac Zone1
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/Garden Grove Evac Zone1.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/Garden Grove Evac Zone1.kmz
+  REMOVE: dialog "Remove Garden Grove Evac Zone1?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L9)
+
+[ic_layer_installed] SaudiEastWestPipeline
+  tap: zoom the map to /storage/emulated/0/atak/GhostMaps/SaudiEastWestPipeline.kmz
+  long-press: menu [Show on map, Remove]
+  VIEW: zoom the map to /storage/emulated/0/atak/GhostMaps/SaudiEastWestPipeline.kmz
+  REMOVE: dialog "Remove SaudiEastWestPipeline?"
+      | This takes the layer off ATAK's map and deletes GhostMaps' copy of the file. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L10)
+
+[section] Icon sets
+  tap: nothing
+  long-press: nothing
+
+[ic_iconset] S2U Map Icons
+  tap: engine.reload(L11)
+  long-press: menu [Add to ATAK, Remove]
+  ADD_ICONS: engine.reload(L11)
+  REMOVE: dialog "Remove S2U Map Icons?"
+      | This removes the icon set from ATAK. Markers that use its icons fall back to ATAK's default icon. You can install it again later.
+      [Remove] [Cancel]
+      Remove -> engine.remove(L11)

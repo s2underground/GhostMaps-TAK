@@ -249,6 +249,15 @@ android {
     testOptions {
         // ATAK classes touched by the unit tests may log through android.util
         unitTests.returnDefaultValues = true
+        // golden files: ./gradlew testCivDebugUnitTest -Pghostmaps.golden.update=true
+        // rewrites app/src/test/resources/golden/ (read the diff before committing)
+        unitTests.all {
+            systemProperty 'ghostmaps.golden.update',
+                    project.findProperty('ghostmaps.golden.update') ?: 'false'
+            systemProperty 'ghostmaps.golden.dir',
+                    project.file('src/test/resources/golden').absolutePath
+            systemProperty 'ghostmaps.res.dir', project.file('src/main/res/values').absolutePath
+        }
     }
 
     lint {
@@ -296,9 +305,25 @@ dependencies {
     implementation fileTree(dir: 'libs', include: '*.jar')
     // plain-JVM unit tests for the listing, file-name and update logic
     // (run with: ./gradlew testCivDebugUnitTest). Android's org.json is a
-    // stub on the JVM, so the tests use the reference implementation.
+    // stub on the JVM, so the tests run on a copy of Android's own
+    // implementation (src/testjson, see its README) and write exactly the
+    // files the device writes.
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.json:json:20240303'
+    testImplementation files("$buildDir/testjson/android-json.jar") { builtBy 'testJsonJar' }
+}
+
+// Android's org.json for the JVM unit tests only (never part of the plugin)
+tasks.register('compileTestJson', JavaCompile) {
+    source = fileTree('src/testjson/java')
+    classpath = files()
+    destinationDirectory = file("$buildDir/testjson/classes")
+    options.release = 8
+    options.compilerArgs += ['-Xlint:-options']
+}
+tasks.register('testJsonJar', Jar) {
+    from tasks.named('compileTestJson')
+    destinationDirectory = file("$buildDir/testjson")
+    archiveFileName = 'android-json.jar'
 }
 
 configurations.all {
@@ -335,4 +360,3 @@ configurations.implementation {
        exclude group: 'org.jetbrains.kotlinx', module: 'kotlinx-serialization-core'
 
 }       
-

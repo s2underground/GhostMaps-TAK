@@ -1,0 +1,148 @@
+# Engine: recovering after a crash or a lost install list
+
+## crash after placing the file is finished on the next start
+
+### before start (t=+0 ms)
+repo: downloads=0 refreshes=0
+atak: loaded=[] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "PLACED",
+   "stateSince": 1,
+   "installedAt": 1,
+   "replaces": []
+  }
+ ]
+}
+
+### started (t=+0 ms)
+atak calls: [import Iran_Kinetic_Events_October_10_2026_v1.kmz]
+repo: downloads=0 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz IMPORT_REQUESTED presence=LOADING status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "IMPORT_REQUESTED",
+   "stateSince": 1700000000000,
+   "installedAt": 1,
+   "replaces": []
+  }
+ ]
+}
+
+### settled (t=+10000 ms)
+repo: downloads=0 refreshes=0
+panel: listing=1 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=ACTIVE status=UP_TO_DATE file=<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz
+atak: loaded=[<root>/atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz] iconSets=[]
+files: [atak/GhostMaps/Iran_Kinetic_Events_October_10_2026_v1.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000010000,
+   "installedAt": 1,
+   "replaces": []
+  }
+ ]
+}
+
+## a lost install list is rebuilt from GhostMaps' folder
+
+### before start: corrupt installed.json (t=+0 ms)
+repo: downloads=0 refreshes=0
+atak: loaded=[<root>/atak/GhostMaps/renamed by user.kmz] iconSets=[sha-109f60534625ceca383586371aab501777f8f878]
+files: [atak/GhostMaps/S2U Map Icons.zip (113), atak/GhostMaps/my own notes.kmz (4), atak/GhostMaps/renamed by user.kmz (179), atak/tools/ghostmaps/installed.json]
+installed.json:
+{corrupt
+
+### started (t=+0 ms)
+logged: [installed.json was unreadable; it was set aside and files will be re-adopted]
+repo: downloads=0 refreshes=0
+panel: listing=2 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=ACTIVE status=UP_TO_DATE file=<root>/atak/GhostMaps/renamed by user.kmz
+  record r2 Reference/S2U Map Icons.zip ACTIVE presence=ACTIVE status=UP_TO_DATE uid=sha-109f60534625ceca383586371aab501777f8f878 file=<root>/atak/GhostMaps/S2U Map Icons.zip
+atak: loaded=[<root>/atak/GhostMaps/renamed by user.kmz] iconSets=[sha-109f60534625ceca383586371aab501777f8f878]
+files: [atak/GhostMaps/S2U Map Icons.zip (113), atak/GhostMaps/my own notes.kmz (4), atak/GhostMaps/renamed by user.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak, atak/tools/ghostmaps/installed.json.corrupt-1700000000000]
+installed.json:
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_10_2026_v1.kmz",
+   "sha": "3bdac22d750718b96a9b6db2c37bb98144b27aee",
+   "size": 179,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/atak\/GhostMaps\/renamed by user.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000000000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  },
+  {
+   "id": "r2",
+   "repoPath": "Reference\/S2U Map Icons.zip",
+   "sha": "109f60534625ceca383586371aab501777f8f878",
+   "size": 113,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/atak\/GhostMaps\/S2U Map Icons.zip",
+   "iconSetUid": "sha-109f60534625ceca383586371aab501777f8f878",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000000000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  }
+ ]
+}
+
+### settled (t=+20000 ms)
+repo: downloads=0 refreshes=0
+panel: listing=2 files updates=0
+  record r1 Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz ACTIVE presence=ACTIVE status=UP_TO_DATE file=<root>/atak/GhostMaps/renamed by user.kmz
+  record r2 Reference/S2U Map Icons.zip ACTIVE presence=ACTIVE status=UP_TO_DATE uid=sha-109f60534625ceca383586371aab501777f8f878 file=<root>/atak/GhostMaps/S2U Map Icons.zip
+atak: loaded=[<root>/atak/GhostMaps/renamed by user.kmz] iconSets=[sha-109f60534625ceca383586371aab501777f8f878]
+files: [atak/GhostMaps/S2U Map Icons.zip (113), atak/GhostMaps/my own notes.kmz (4), atak/GhostMaps/renamed by user.kmz (179), atak/tools/ghostmaps/installed.json, atak/tools/ghostmaps/installed.json.bak, atak/tools/ghostmaps/installed.json.corrupt-1700000000000]
+troubleshooting report:
+listing: 2 files @ 0123456789abcdef0123456789abcdef01234567
+device: 1 loaded files, storage ok
+records:
+  ACTIVE ACTIVE MAP_LAYER Iran/Iran_Kinetic_Events_October_10_2026_v1.kmz
+      -> <root>/atak/GhostMaps/renamed by user.kmz
+  ACTIVE ACTIVE ICON_SET Reference/S2U Map Icons.zip
+      -> <root>/atak/GhostMaps/S2U Map Icons.zip uid=sha-109f60534625ceca383586371aab501777f8f878
+jobs:

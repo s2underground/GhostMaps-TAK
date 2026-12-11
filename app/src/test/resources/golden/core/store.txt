@@ -1,0 +1,175 @@
+# InstallStore: what installed.json looks like on disk
+
+## empty store: size=0 recovered=false fileExists=false
+
+## after three puts (installed.json)
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_15_2026_v1.kmz",
+   "sha": "6132000000000000000000000000000000000000",
+   "size": 123456,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/GhostMaps\/Iran_Kinetic_Events_October_15_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "PLACED",
+   "stateSince": 1761650000000,
+   "installedAt": 1761650000000,
+   "replaces": []
+  },
+  {
+   "id": "r2",
+   "repoPath": "Icons\/Ships \"quoted\" é\/ü.zip",
+   "sha": "6931000000000000000000000000000000000000",
+   "size": 999,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/GhostMaps\/Ships.zip",
+   "iconSetUid": "ships-uid-1",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1761650001000,
+   "installedAt": 1761650001000,
+   "replaces": [
+    "r1",
+    "old-id"
+   ]
+  },
+  {
+   "id": "r3",
+   "repoPath": "CIP\/Kinetic_Activities_Last_30_Days.kml",
+   "sha": "",
+   "size": -1,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/elsewhere\/Kinetic.kml",
+   "origin": "LEGACY",
+   "state": "ACTIVE",
+   "stateSince": 0,
+   "installedAt": 0,
+   "replaces": []
+  }
+ ]
+}
+## end
+
+## after state change, re-point, remove (installed.json)
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_15_2026_v1.kmz",
+   "sha": "6132000000000000000000000000000000000000",
+   "size": 123456,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/GhostMaps\/Iran_Kinetic_Events_October_15_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "IMPORT_REQUESTED",
+   "stateSince": 1761650002000,
+   "installedAt": 1761650000000,
+   "replaces": []
+  },
+  {
+   "id": "r2",
+   "repoPath": "Icons\/Ships.zip",
+   "sha": "6931000000000000000000000000000000000000",
+   "size": 999,
+   "kind": "ICON_SET",
+   "localPath": "<root>\/GhostMaps\/Ships.zip",
+   "iconSetUid": "ships-uid-2",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1761650001000,
+   "installedAt": 1761650001000,
+   "replaces": [
+    "r1",
+    "old-id"
+   ]
+  }
+ ]
+}
+## end
+findByRepoPath(Icons/Ships.zip)=r2 ACTIVE Icons/Ships.zip -> <root>/GhostMaps/Ships.zip
+findByRepoPath(missing)=null
+
+## reloaded
+r1 IMPORT_REQUESTED Iran/Iran_Kinetic_Events_October_15_2026_v1.kmz -> <root>/GhostMaps/Iran_Kinetic_Events_October_15_2026_v1.kmz sha=61320000 size=123456 kind=MAP_LAYER uid=null origin=GHOSTMAPS managed=true since=1761650002000 at=1761650000000 replaces=[]
+r2 ACTIVE Icons/Ships.zip -> <root>/GhostMaps/Ships.zip sha=69310000 size=999 kind=ICON_SET uid=ships-uid-2 origin=GHOSTMAPS managed=true since=1761650001000 at=1761650001000 replaces=[r1, old-id]
+
+## version 1 migrated: recovered=true
+r4 ACTIVE Iran/A_October_1_2026.kmz -> <root>/GhostMaps/A.kmz sha=76310000 size=10 kind=MAP_LAYER uid=null origin=GHOSTMAPS managed=true since=1700000000000 at=1700000000000 replaces=[]
+r5 ACTIVE Iran/B.kml -> <root>/elsewhere/B.kml sha=- size=-1 kind=MAP_LAYER uid=null origin=LEGACY managed=false since=0 at=0 replaces=[]
+
+## version 1 file after migration (v1.json)
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r4",
+   "repoPath": "Iran\/A_October_1_2026.kmz",
+   "sha": "7631000000000000000000000000000000000000",
+   "size": 10,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/GhostMaps\/A.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "ACTIVE",
+   "stateSince": 1700000000000,
+   "installedAt": 1700000000000,
+   "replaces": []
+  },
+  {
+   "id": "r5",
+   "repoPath": "Iran\/B.kml",
+   "sha": "",
+   "size": -1,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/elsewhere\/B.kml",
+   "origin": "LEGACY",
+   "state": "ACTIVE",
+   "stateSince": 0,
+   "installedAt": 0,
+   "replaces": []
+  }
+ ]
+}
+## end
+
+## damaged records: recovered=true
+ok ACTIVE A.kmz -> /x/A.kmz sha=- size=-1 kind=MAP_LAYER uid=null origin=GHOSTMAPS managed=true since=0 at=0 replaces=[]
+
+## corrupt main file, backup restored: recovered=true
+r1 PLACED Iran/Iran_Kinetic_Events_October_15_2026_v1.kmz -> <root>/GhostMaps/Iran_Kinetic_Events_October_15_2026_v1.kmz sha=61320000 size=123456 kind=MAP_LAYER uid=null origin=GHOSTMAPS managed=true since=1761650000000 at=1761650000000 replaces=[]
+files: [GhostMaps, corrupt.json, corrupt.json.bak, corrupt.json.corrupt-1761650000000, damaged.json, elsewhere, installed.json, installed.json.bak, v1.json, v1.json.bak]
+
+## restored main file (corrupt.json)
+{
+ "version": 2,
+ "installed": [
+  {
+   "id": "r1",
+   "repoPath": "Iran\/Iran_Kinetic_Events_October_15_2026_v1.kmz",
+   "sha": "6132000000000000000000000000000000000000",
+   "size": 123456,
+   "kind": "MAP_LAYER",
+   "localPath": "<root>\/GhostMaps\/Iran_Kinetic_Events_October_15_2026_v1.kmz",
+   "origin": "GHOSTMAPS",
+   "state": "PLACED",
+   "stateSince": 1761650000000,
+   "installedAt": 1761650000000,
+   "replaces": []
+  }
+ ]
+}
+## end
+
+## main and backup unreadable: size=0 recovered=true
+files: [GhostMaps, both.json.bak, both.json.corrupt-1761650005000, corrupt.json, corrupt.json.bak, corrupt.json.corrupt-1761650000000, damaged.json, elsewhere, installed.json, installed.json.bak, v1.json, v1.json.bak]
+
+## isInside
+own file=true
+nested=true
+dot-dot=false
+prefix twin=false
+null dir=false
+the dir itself=false

@@ -140,9 +140,7 @@ final class EngineHarness {
     RepoEntry kmz(String path, String label) {
         java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
         try (java.util.zip.ZipOutputStream z = new java.util.zip.ZipOutputStream(bytes)) {
-            z.putNextEntry(new java.util.zip.ZipEntry("doc.kml"));
-            z.write(("<kml><!-- " + label + " --></kml>").getBytes(StandardCharsets.UTF_8));
-            z.closeEntry();
+            Fixtures.put(z, "doc.kml", ("<kml><!-- " + label + " --></kml>").getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
             throw new AssertionError(e);
         }
