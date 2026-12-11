@@ -1,4 +1,4 @@
-package com.atakmap.android.ghostmaps.plugin.ui;
+package com.atakmap.android.ghostmaps.plugin.core.app;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -12,16 +12,17 @@ import com.atakmap.android.ghostmaps.plugin.core.FileKind;
 import com.atakmap.android.ghostmaps.plugin.core.Fixtures;
 import com.atakmap.android.ghostmaps.plugin.core.InstallRecord;
 import com.atakmap.android.ghostmaps.plugin.core.InstallStore;
+import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.OtherSources;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
-import com.atakmap.android.ghostmaps.plugin.engine.Snapshot;
+import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Action;
+import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Row;
+import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.RowType;
+import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Status;
+import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Tab;
 import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.Action;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.Row;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.RowType;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.Status;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.Tab;
 
 import org.junit.Test;
 
@@ -80,7 +81,7 @@ public class RowBuilderTest {
                     st.add(s);
                 views.add(new Snapshot.RecordView(r, presence.get(r), s));
             }
-            RepoSource.Listing l = catalog == null ? null : new RepoSource.Listing(catalog, 1, null, false);
+            Listing l = catalog == null ? null : new Listing(catalog, 1, null, false);
             return new Snapshot(l, false, null, views, jobs, others, UpdatePlanner.countUpdates(st));
         }
     }

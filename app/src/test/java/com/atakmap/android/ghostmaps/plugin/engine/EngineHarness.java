@@ -4,7 +4,9 @@ import com.atakmap.android.ghostmaps.plugin.core.Catalog;
 import com.atakmap.android.ghostmaps.plugin.core.DeviceState;
 import com.atakmap.android.ghostmaps.plugin.core.Fixtures;
 import com.atakmap.android.ghostmaps.plugin.core.IconSetInspector;
+import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.net.CancelToken;
 import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
 

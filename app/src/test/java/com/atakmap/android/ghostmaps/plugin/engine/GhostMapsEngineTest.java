@@ -11,6 +11,7 @@ import com.atakmap.android.ghostmaps.plugin.core.FileKind;
 import com.atakmap.android.ghostmaps.plugin.core.InstallRecord;
 import com.atakmap.android.ghostmaps.plugin.core.InstallStore;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
 
 import org.junit.After;

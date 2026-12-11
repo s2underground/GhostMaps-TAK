@@ -2,6 +2,7 @@ package com.atakmap.android.ghostmaps.plugin.net;
 
 import com.atakmap.android.ghostmaps.plugin.core.Fixtures;
 import com.atakmap.android.ghostmaps.plugin.core.Golden;
+import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 
 import org.junit.Rule;
@@ -83,7 +84,7 @@ public class HttpGoldenTest {
             requests();
         }
 
-        void listing(RepoSource.Listing l) {
+        void listing(Listing l) {
             sb.append("listing: ").append(l.catalog.size()).append(" files @ ").append(l.catalog.commitSha())
                     .append(" checkedAt=").append(l.checkedAt).append(" truncated=").append(l.truncated)
                     .append(" notice=").append(mask(l.notice)).append('\n');

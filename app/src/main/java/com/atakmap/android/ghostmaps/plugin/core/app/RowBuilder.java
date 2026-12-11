@@ -1,10 +1,10 @@
-package com.atakmap.android.ghostmaps.plugin.ui;
+package com.atakmap.android.ghostmaps.plugin.core.app;
 
 import com.atakmap.android.ghostmaps.plugin.core.Catalog;
 import com.atakmap.android.ghostmaps.plugin.core.FileKind;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
-import com.atakmap.android.ghostmaps.plugin.engine.Snapshot;
 
 import java.util.ArrayList;
 import java.util.Arrays;

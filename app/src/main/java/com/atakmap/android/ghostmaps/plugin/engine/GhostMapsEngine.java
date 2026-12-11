@@ -8,10 +8,12 @@ import com.atakmap.android.ghostmaps.plugin.core.GitBlobHasher;
 import com.atakmap.android.ghostmaps.plugin.core.IconSetInspector;
 import com.atakmap.android.ghostmaps.plugin.core.InstallRecord;
 import com.atakmap.android.ghostmaps.plugin.core.InstallStore;
+import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.LocalNames;
 import com.atakmap.android.ghostmaps.plugin.core.MapLayerInspector;
 import com.atakmap.android.ghostmaps.plugin.core.OtherSources;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
 import com.atakmap.android.ghostmaps.plugin.net.CancelToken;
 import com.atakmap.android.ghostmaps.plugin.net.RepoClient;
@@ -121,7 +123,7 @@ public final class GhostMapsEngine {
 
     // ---- state thread only ----
     private InstallStore store;
-    private RepoSource.Listing listing;
+    private Listing listing;
     private boolean refreshing;
     private String listingError;
     private DeviceState device;
@@ -457,7 +459,7 @@ public final class GhostMapsEngine {
         runOnNet(new Runnable() {
             @Override
             public void run() {
-                RepoSource.Listing l = null;
+                Listing l = null;
                 String err = null;
                 try {
                     l = repo.refresh();
@@ -467,7 +469,7 @@ public final class GhostMapsEngine {
                     log.w("listing refresh failed", e);
                     err = "Couldn't read the file list (" + e + ")";
                 }
-                final RepoSource.Listing got = l;
+                final Listing got = l;
                 final String error = err;
                 post(new Runnable() {
                     @Override

@@ -1,18 +1,18 @@
-package com.atakmap.android.ghostmaps.plugin.ui;
+package com.atakmap.android.ghostmaps.plugin.core.app;
 
 import com.atakmap.android.ghostmaps.plugin.core.Catalog;
 import com.atakmap.android.ghostmaps.plugin.core.FileKind;
 import com.atakmap.android.ghostmaps.plugin.core.Fixtures;
 import com.atakmap.android.ghostmaps.plugin.core.Golden;
 import com.atakmap.android.ghostmaps.plugin.core.InstallRecord;
+import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.OtherSources;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
-import com.atakmap.android.ghostmaps.plugin.engine.Snapshot;
+import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Tab;
+import com.atakmap.android.ghostmaps.plugin.core.screen.FileRow;
 import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.Action;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.Row;
-import com.atakmap.android.ghostmaps.plugin.ui.RowBuilder.Tab;
 
 import org.junit.Test;
 
@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -29,7 +28,9 @@ import java.util.Set;
  * Golden files for the panel: header, status line, every row's text,
  * colour, icon, buttons and menu, and every dialog and engine call behind
  * them, for the real Oct 29 repository and for hand-made snapshots that
- * reach every state. Core refactor step 1 (tests only).
+ * reach every state. Written in core refactor step 1 from the old pane;
+ * since step 4 the same files come from {@link GhostMapsApp} through a text
+ * host ({@link FrameText}), unchanged.
  */
 public class UiGoldenTest {
 
@@ -84,14 +85,14 @@ public class UiGoldenTest {
                     st.add(s);
                 views.add(new Snapshot.RecordView(r, presence.get(r), s));
             }
-            RepoSource.Listing l = catalog == null ? null
-                    : new RepoSource.Listing(catalog, checkedAt, notice, truncated);
+            Listing l = catalog == null ? null
+                    : new Listing(catalog, checkedAt, notice, truncated);
             return new Snapshot(l, refreshing, listingError, views, jobs, others, UpdatePlanner.countUpdates(st));
         }
     }
 
-    private static PaneText pane() throws Exception {
-        return new PaneText(PaneText.Res.load(), NOW);
+    private static FrameText pane() throws Exception {
+        return new FrameText(FrameText.Colors.load(), NOW);
     }
 
     // ------------------------------------------------------------ real data
@@ -99,7 +100,7 @@ public class UiGoldenTest {
     @Test
     public void realRepository() throws Exception {
         Golden.check("ui/real-2026-10-29.txt", () -> {
-            PaneText p = pane();
+            FrameText p = pane();
             Catalog morning = Fixtures.real(Fixtures.MORNING_OCT_28);
             S s = new S(Fixtures.real(Fixtures.MORNING_OCT_29));
             Snapshot.Presence[] cycle = { Snapshot.Presence.ACTIVE, Snapshot.Presence.ACTIVE,
@@ -126,50 +127,58 @@ public class UiGoldenTest {
             screen(sb, p, snap, Tab.BROWSE, "", "  Iran   archive ");
             screen(sb, p, snap, Tab.INSTALLED, "", "");
             screen(sb, p, snap, Tab.INSTALLED, "", "cip");
-            sb.append("\n## Update all button\n").append(p.updateAll(snap, false)).append('\n');
-            sb.append("metered: ").append(p.updateAll(snap, true)).append('\n');
+            sb.append("\n## Update all button\n").append(updateAll(p, snap, false)).append('\n');
+            sb.append("metered: ").append(updateAll(p, snap, true)).append('\n');
             sb.append("\n## Installed tab: what each row does\n");
             actions(sb, p, snap, Tab.INSTALLED, "");
             return sb.toString();
         });
     }
 
-    private static void browseAll(StringBuilder sb, PaneText p, Snapshot snap, String folder) {
+    private static void browseAll(StringBuilder sb, FrameText p, Snapshot snap, String folder) {
         screen(sb, p, snap, Tab.BROWSE, folder, "");
         for (String sub : snap.catalog().subfolders(folder).keySet())
             browseAll(sb, p, snap, sub);
     }
 
-    private static void screen(StringBuilder sb, PaneText p, Snapshot snap, Tab tab, String folder, String filter) {
+    private static void screen(StringBuilder sb, FrameText p, Snapshot snap, Tab tab, String folder, String filter) {
         String shown = RowBuilder.existingFolder(snap.catalog(), folder);
         sb.append("\n## ").append(tab).append(" folder=\"").append(folder).append('"');
         if (!shown.equals(folder))
             sb.append(" (shown: \"").append(shown).append("\")");
         sb.append(" filter=\"").append(filter).append("\"\n");
-        sb.append(p.header(snap, tab, folder, filter));
-        List<Row> rows = RowBuilder.build(snap, tab, shown, filter.trim());
-        sb.append("rows: ").append(rows.size()).append('\n');
-        for (Row r : rows)
-            sb.append(p.row(r, tab));
+        GhostMapsApp.Frame fr = p.app(snap, tab, folder, filter, false).frame();
+        sb.append(p.header(fr));
+        sb.append("rows: ").append(fr.rows.size()).append('\n');
+        for (FileRow r : fr.rows)
+            sb.append(p.row(r));
     }
 
     /** Tap, long-press and every button and menu item of every row, unmetered and metered. */
-    private static void actions(StringBuilder sb, PaneText p, Snapshot snap, Tab tab, String folder) {
-        String shown = RowBuilder.existingFolder(snap.catalog(), folder);
-        for (Row r : RowBuilder.build(snap, tab, shown, "")) {
-            String head = p.row(r, tab);
+    private static void actions(StringBuilder sb, FrameText p, Snapshot snap, Tab tab, String folder) {
+        List<FileRow> rows = p.app(snap, tab, folder, "", false).frame().rows;
+        for (int i = 0; i < rows.size(); i++) {
+            FileRow r = rows.get(i);
+            String head = p.row(r);
             sb.append("\n").append(head.substring(0, head.indexOf('\n'))).append('\n');
-            both(sb, "tap", p.tap(r, snap, shown, false), p.tap(r, snap, shown, true));
-            sb.append("  long-press: ").append(p.longPress(r)).append('\n');
-            Set<Action> all = new LinkedHashSet<>();
-            if (r.primary != Action.NONE)
-                all.add(r.primary);
-            if (r.secondary != Action.NONE)
-                all.add(r.secondary);
-            all.addAll(r.menu);
-            for (Action a : all)
-                both(sb, a.name(), p.perform(r, a, snap, false), p.perform(r, a, snap, true));
+            both(sb, "tap", p.tap(fresh(p, snap, tab, folder, false), r),
+                    p.tap(fresh(p, snap, tab, folder, true), r));
+            sb.append("  long-press: ").append(FrameText.longPress(r)).append('\n');
+            for (Map.Entry<String, String> a : FrameText.actions(r).entrySet())
+                both(sb, a.getKey(), p.press(fresh(p, snap, tab, folder, false), a.getValue()),
+                        p.press(fresh(p, snap, tab, folder, true), a.getValue()));
         }
+    }
+
+    /** A new app on the same screen, so one action never affects the next. */
+    private static GhostMapsApp fresh(FrameText p, Snapshot snap, Tab tab, String folder, boolean metered) {
+        GhostMapsApp app = p.app(snap, tab, folder, "", metered);
+        app.frame();
+        return app;
+    }
+
+    private static String updateAll(FrameText p, Snapshot snap, boolean metered) {
+        return p.updateAll(p.app(snap, Tab.LATEST, "", "", metered));
     }
 
     private static void both(StringBuilder sb, String what, String unmetered, String metered) {
@@ -272,7 +281,7 @@ public class UiGoldenTest {
     @Test
     public void everyRowState() throws Exception {
         Golden.check("ui/every-state.txt", () -> {
-            PaneText p = pane();
+            FrameText p = pane();
             Snapshot snap = everyState();
             StringBuilder sb = new StringBuilder();
             sb.append("# Hand-made snapshot reaching every row state, job phase and dialog\n");
@@ -286,8 +295,8 @@ public class UiGoldenTest {
             screen(sb, p, snap, Tab.BROWSE, "", "haiti");
             screen(sb, p, snap, Tab.INSTALLED, "", "");
             screen(sb, p, snap, Tab.INSTALLED, "", "icons");
-            sb.append("\n## Update all button\n").append(p.updateAll(snap, false)).append('\n');
-            sb.append("metered: ").append(p.updateAll(snap, true)).append('\n');
+            sb.append("\n## Update all button\n").append(updateAll(p, snap, false)).append('\n');
+            sb.append("metered: ").append(updateAll(p, snap, true)).append('\n');
             sb.append("\n## Latest tab: what each row does\n");
             actions(sb, p, snap, Tab.LATEST, "");
             sb.append("\n## Browse tab: what each row does\n");
@@ -306,19 +315,19 @@ public class UiGoldenTest {
     @Test
     public void notifications() throws Exception {
         Golden.check("ui/notifications.txt", () -> {
-            PaneText p = pane();
+            FrameText p = pane();
             StringBuilder sb = new StringBuilder("# Toasts raised by the plugin\n");
             for (RepoEntry e : new RepoEntry[] { IRAN_12, ICONS, ODD, CIP_30 }) {
                 sb.append('\n').append(e.path()).append('\n');
-                sb.append("  installed: ").append(p.installToast(e, null, false)).append('\n');
-                sb.append("  still loading: ").append(p.installToast(e, null, true)).append('\n');
-                sb.append("  failed: ").append(p.installToast(e,
+                sb.append("  installed: ").append(FrameText.installToast(e, null, false)).append('\n');
+                sb.append("  still loading: ").append(FrameText.installToast(e, null, true)).append('\n');
+                sb.append("  failed: ").append(FrameText.installToast(e,
                         "GitHub answered HTTP 500; tap Retry to continue", false)).append('\n');
             }
             sb.append("\ntroubleshooting report saved: ")
-                    .append(p.diagnosticsToast("/storage/emulated/0/atak/tools/ghostmaps/diagnostics.txt", null))
+                    .append(FrameText.diagnosticsToast("/storage/emulated/0/atak/tools/ghostmaps/diagnostics.txt", null))
                     .append('\n');
-            sb.append("troubleshooting report failed: ").append(p.diagnosticsToast(null, "No space left on device"))
+            sb.append("troubleshooting report failed: ").append(FrameText.diagnosticsToast(null, "No space left on device"))
                     .append('\n');
             return sb.toString();
         });
@@ -329,7 +338,7 @@ public class UiGoldenTest {
     @Test
     public void statusLine() throws Exception {
         Golden.check("ui/status-line.txt", () -> {
-            PaneText p = pane();
+            FrameText p = pane();
             StringBuilder sb = new StringBuilder();
             sb.append("# Header and status line in every listing state\n");
 
@@ -379,21 +388,21 @@ public class UiGoldenTest {
             twoUpdates.add("cip", CIP_OLD, Snapshot.Presence.NOT_LOADED);
             Snapshot two = twoUpdates.snap();
             status(sb, p, "two updates (two old Iran versions share one download)", two);
-            sb.append("update all: ").append(indent(p.updateAll(two, false))).append('\n');
-            sb.append("update all (metered): ").append(indent(p.updateAll(two, true))).append('\n');
+            sb.append("update all: ").append(indent(updateAll(p, two, false))).append('\n');
+            sb.append("update all (metered): ").append(indent(updateAll(p, two, true))).append('\n');
             return sb.toString();
         });
     }
 
-    private static void status(StringBuilder sb, PaneText p, String title, Snapshot snap) {
+    private static void status(StringBuilder sb, FrameText p, String title, Snapshot snap) {
         sb.append("\n## ").append(title).append('\n');
         for (Tab t : Tab.values()) {
             sb.append("-- ").append(t).append('\n');
-            sb.append(p.header(snap, t, "", ""));
+            sb.append(p.header(p.app(snap, t, "", "", false).frame()));
         }
         sb.append("-- ").append(Tab.LATEST).append(" filter \"nothing matches\"\n");
-        sb.append(p.header(snap, Tab.LATEST, "", "nothing matches"));
+        sb.append(p.header(p.app(snap, Tab.LATEST, "", "nothing matches", false).frame()));
         sb.append("-- ").append(Tab.BROWSE).append(" in \"Iran/Archive\"\n");
-        sb.append(p.header(snap, Tab.BROWSE, "Iran/Archive", ""));
+        sb.append(p.header(p.app(snap, Tab.BROWSE, "Iran/Archive", "", false).frame()));
     }
 }

@@ -10,9 +10,11 @@ import com.atakmap.android.ghostmaps.plugin.atak.AtakEvents;
 import com.atakmap.android.ghostmaps.plugin.atak.AtakPlatform;
 import com.atakmap.android.ghostmaps.plugin.atak.DeviceClock;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
+import com.atakmap.android.ghostmaps.plugin.core.app.GhostMapsApp;
+import com.atakmap.android.ghostmaps.plugin.core.app.Outcome;
 import com.atakmap.android.ghostmaps.plugin.engine.EngineLog;
 import com.atakmap.android.ghostmaps.plugin.engine.GhostMapsEngine;
-import com.atakmap.android.ghostmaps.plugin.engine.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.net.RepoClient;
 import com.atakmap.android.ghostmaps.plugin.ui.Diagnostics;
 import com.atakmap.android.ghostmaps.plugin.ui.GhostMapsPane;
@@ -162,14 +164,7 @@ public class GhostMapsPlugin implements IPlugin {
 
             @Override
             public void onInstallFinished(RepoEntry target, String error, boolean stillLoading) {
-                String name = target.name().getProduct();
-                String msg = error != null
-                        ? pluginContext.getString(R.string.toast_failed, name, error)
-                        : stillLoading
-                                ? pluginContext.getString(R.string.toast_still_loading, name)
-                                : pluginContext.getString(R.string.toast_installed, name);
-                Toast.makeText(atakContext, msg,
-                        error == null ? Toast.LENGTH_SHORT : Toast.LENGTH_LONG).show();
+                toast(atakContext, GhostMapsApp.installFinished(target, error, stillLoading));
             }
         });
         events = new AtakEvents(engine);
@@ -232,11 +227,16 @@ public class GhostMapsPlugin implements IPlugin {
         Diagnostics.write(engine, out, new Diagnostics.Done() {
             @Override
             public void onDone(File report, String error) {
-                String msg = error == null
-                        ? pluginContext.getString(R.string.diag_saved, report.getAbsolutePath())
-                        : pluginContext.getString(R.string.diag_failed, error);
-                Toast.makeText(atakContext, msg, Toast.LENGTH_LONG).show();
+                toast(atakContext, GhostMapsApp.diagnosticsWritten(
+                        error == null ? report.getAbsolutePath() : null, error));
             }
         });
+    }
+
+    /** Shows the core's message ({@link Outcome#toast}) as an Android toast. */
+    private static void toast(Context atakContext, Outcome o) {
+        if (o.toast != null)
+            Toast.makeText(atakContext, o.toast,
+                    o.toastLong ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT).show();
     }
 }

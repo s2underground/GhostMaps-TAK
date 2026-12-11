@@ -1,11 +1,4 @@
-package com.atakmap.android.ghostmaps.plugin.engine;
-
-import com.atakmap.android.ghostmaps.plugin.core.Catalog;
-import com.atakmap.android.ghostmaps.plugin.core.InstallRecord;
-import com.atakmap.android.ghostmaps.plugin.core.OtherSources;
-import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
-import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
-import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
+package com.atakmap.android.ghostmaps.plugin.core;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -72,7 +65,7 @@ public final class Snapshot {
         }
     }
 
-    public final RepoSource.Listing listing;
+    public final Listing listing;
     public final boolean refreshing;
     /** Why there's no listing at all (first run offline), or null. */
     public final String listingError;
@@ -85,7 +78,7 @@ public final class Snapshot {
     private final Map<String, RecordView> byRepoPath = new HashMap<>();
     private final Map<String, RecordView> bySha = new HashMap<>();
 
-    public Snapshot(RepoSource.Listing listing, boolean refreshing, String listingError,
+    public Snapshot(Listing listing, boolean refreshing, String listingError,
             List<RecordView> records, Map<String, JobView> jobs, OtherSources otherSources,
             int updateCount) {
         this.listing = listing;

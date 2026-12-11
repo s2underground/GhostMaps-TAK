@@ -6,6 +6,7 @@ import com.atakmap.android.ghostmaps.plugin.core.Golden;
 import com.atakmap.android.ghostmaps.plugin.core.InstallRecord;
 import com.atakmap.android.ghostmaps.plugin.core.InstallStore;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 
 import org.junit.Rule;
 import org.junit.Test;

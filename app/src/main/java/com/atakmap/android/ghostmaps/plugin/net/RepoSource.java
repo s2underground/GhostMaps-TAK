@@ -1,6 +1,6 @@
 package com.atakmap.android.ghostmaps.plugin.net;
 
-import com.atakmap.android.ghostmaps.plugin.core.Catalog;
+import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 
 import java.io.File;
@@ -8,27 +8,6 @@ import java.io.IOException;
 
 /** Where published files come from. {@link RepoClient} is the GitHub implementation. */
 public interface RepoSource {
-
-    /** A repository listing and where it came from. Immutable. */
-    final class Listing {
-        public final Catalog catalog;
-        /** When the source last confirmed this listing (ms since epoch). */
-        public final long checkedAt;
-        /** Null when fresh; otherwise why a saved copy is shown. */
-        public final String notice;
-        public final boolean truncated;
-
-        public Listing(Catalog catalog, long checkedAt, String notice, boolean truncated) {
-            this.catalog = catalog;
-            this.checkedAt = checkedAt;
-            this.notice = notice;
-            this.truncated = truncated;
-        }
-
-        public Listing withNotice(String n) {
-            return new Listing(catalog, checkedAt, n, truncated);
-        }
-    }
 
     interface Progress {
         void onProgress(long bytesDone, long bytesTotal);

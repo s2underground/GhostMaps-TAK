@@ -8,6 +8,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 
 import org.junit.After;
@@ -57,7 +58,7 @@ public class RepoClientTest {
     @Test
     public void listingIsCommitPinnedAndCached() throws Exception {
         RepoClient c = client();
-        RepoSource.Listing l = c.refresh();
+        Listing l = c.refresh();
         assertNull(l.notice);
         assertEquals(2, l.catalog.size()); // README skipped
         assertEquals(gh.commit, l.catalog.commitSha());
@@ -71,7 +72,7 @@ public class RepoClientTest {
         c.refresh();
         int trees = gh.treeCalls.get();
         int calls = gh.apiCalls.get();
-        RepoSource.Listing again = c.refresh();
+        Listing again = c.refresh();
         assertNull(again.notice);
         assertEquals(trees, gh.treeCalls.get());
         assertEquals(calls + 1, gh.apiCalls.get());
@@ -83,7 +84,7 @@ public class RepoClientTest {
         c.refresh();
         gh.files.put("New/Thing_October_29_2026.kmz", FakeGitHub.bytes(10, 2));
         gh.commit = "2222222222222222222222222222222222222222";
-        RepoSource.Listing l = c.refresh();
+        Listing l = c.refresh();
         assertEquals(3, l.catalog.size());
         assertEquals(gh.commit, l.catalog.commitSha());
     }
@@ -93,7 +94,7 @@ public class RepoClientTest {
         RepoClient c = client();
         c.refresh();
         gh.rateLimited = true;
-        RepoSource.Listing l = c.refresh();
+        Listing l = c.refresh();
         assertNotNull(l.notice);
         assertTrue(l.notice, l.notice.contains("hourly limit"));
         assertEquals(2, l.catalog.size());
@@ -114,7 +115,7 @@ public class RepoClientTest {
     public void renamedDefaultBranchIsFollowed() throws Exception {
         gh.branch = "trunk";
         gh.defaultBranch = "trunk";
-        RepoSource.Listing l = client().refresh();
+        Listing l = client().refresh();
         assertNull(l.notice);
         assertEquals(2, l.catalog.size());
     }
@@ -124,7 +125,7 @@ public class RepoClientTest {
         RepoClient c = client();
         c.refresh();
         gh.branch = "gone"; // main disappears, default still "main"
-        RepoSource.Listing l = c.refresh();
+        Listing l = c.refresh();
         assertNotNull(l.notice);
         gh.branch = "main"; // transient: the next check works on main again
         assertNull(c.refresh().notice);
@@ -279,7 +280,7 @@ public class RepoClientTest {
         gh.branch = "main";
         gh.defaultBranch = "main";
         gh.commit = "3333333333333333333333333333333333333333";
-        RepoSource.Listing l = c.refresh();
+        Listing l = c.refresh();
         assertNull(l.notice);
         assertEquals(gh.commit, l.catalog.commitSha());
     }

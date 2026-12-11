@@ -16,8 +16,8 @@ all tests green at every step; each step is device-tested before the next.
 | 1 | Golden tests that lock today's behaviour (tests only) | Done |
 | 2 | Wall off the core: guard test, core JSON, no clock reads | Done |
 | 3 | Overlay model | Not needed: GhostMaps draws nothing itself |
-| 4 | Screen model and core controller | Next |
-| 5 | Ports with the suite's shared names | |
+| 4 | Screen model and core controller | Done |
+| 5 | Ports with the suite's shared names | Next |
 | 6 | Second host (desktop harness, then TAK-X) | |
 
 ## Step 1: golden files
@@ -32,7 +32,7 @@ doesn't depend on the device's language or time zone.
 | Folder | Locks | Test |
 |---|---|---|
 | `core/` | file-name parsing (every name in the three captured listings plus odd shapes), catalogue/search/folders for Oct 28, Oct 28 pm and Oct 29, every update decision between them plus one hand-made case per outcome, `installed.json` writing, v1 migration and corruption recovery, the small helpers | `core/CoreGoldenTest` |
-| `ui/` | the panel: tabs, status line, breadcrumb, every row's text, colour, icon, buttons and menu, every tap and dialog and the engine call behind it (metered and not), and the toasts | `ui/UiGoldenTest` |
+| `ui/` | the panel: tabs, status line, breadcrumb, every row's text, colour, icon, buttons and menu, every tap and dialog and the engine call behind it (metered and not), and the toasts | `core/app/UiGoldenTest` (was `ui/UiGoldenTest`) |
 | `engine/` | whole sessions against a fake ATAK and repository: what GhostMaps asks ATAK to do, notifications, what the panel is given, files on disk and `installed.json` after every step, and the troubleshooting text | `engine/EngineGoldenTest` |
 | `net/` | every GitHub request (path, encoding, headers) and answer for listings, conditional checks, branch changes, rate limits and downloads that resume, retry or fail; `tree.json` and `listing.properties` | `net/HttpGoldenTest` |
 
@@ -42,10 +42,10 @@ diff before committing.
 
 Notes:
 
-- The panel is Android code, so `ui/PaneText` (test code) transcribes
-  `GhostMapsPane`'s text and decision rules line by line and reads the real
-  `strings.xml` and `colors.xml`. Step 4 moves those rules into the core,
-  which then has to produce the same golden text.
+- The panel was Android code, so in step 1 `ui/PaneText` (test code)
+  transcribed `GhostMapsPane`'s text and decision rules line by line and
+  read the real `strings.xml` and `colors.xml`. Step 4 moved those rules into
+  the core, and the core produces the same golden text (see below).
 - The goldens were made with a test copy of Android's own `org.json`, so they
   show exactly the bytes the device writes; since step 2 the core uses that
   same code (`core/json`), and the goldens didn't change.
@@ -76,3 +76,47 @@ Notes:
   step 4/5 decides where it lives), and `ui/GhostMapsPane` still reads the
   clock for "checked N min ago" (it moves into the core in step 4 with the
   clock passed in).
+
+## Step 4: the panel is in the core
+
+The panel's words and decisions now live in `core/app`, following Blast's
+pattern (state in a controller, `frame()` for what to draw, `tap()` /
+`choose()` returning an `Outcome`):
+
+- `core/screen`: Blast's generic screen items (copied; `Tone` and
+  `Button.Kind` trimmed to GhostMaps' colour roles, `Button` gained a
+  screen-reader `description`), plus GhostMaps' own `Tabs` and `FileRow`
+  (section, up, folder or file line: icon id, title, detail, status and its
+  tone, progress, two buttons, menu, tap action, description).
+- `core/app/GhostMapsApp`: holds the tab, folder and filter and the latest
+  `Snapshot`. `frame()` gives the tabs, toolbar, filter box, breadcrumb,
+  status line and rows. `tap(action, values)` takes every tab, toolbar,
+  filter, breadcrumb, row, button and menu tap; `choose(dialog, action,
+  values)` takes dialog buttons. The `Outcome` says what the host does, in
+  order: toast, dialog, menu by the tapped line, filter box text, engine
+  `Command`, fly the map, troubleshooting report, redraw. The engine stays
+  as it was (asynchronous); the host hands it each `Command`.
+- `core/app/GhostMapsText`: every word the panel, its dialogs and the
+  plugin's toasts show, moved from `strings.xml` unchanged (only `app_name`
+  and `app_desc`, which ATAK reads from the manifest, stay there). Numbers
+  are formatted with `Locale.US`, so devices set to a language with other
+  digits now show the same digits as the English text around them.
+- `core/app/RowBuilder` (moved from `ui/`), `core/Snapshot` (from
+  `engine/`) and `core/Listing` (from `net/RepoSource`) are core now.
+- Ports added: `core/port/Network` (is the connection metered; ATAK:
+  `atak/AtakNetwork`) and `core/port/RelativeTime` ("3 hours ago" in the
+  device's words past two hours; ATAK: Android's `DateUtils`). The clock
+  comes in through `core/Clock`, so the pane no longer reads it.
+- `ui/GhostMapsPane` only draws: it maps tones, button kinds and icon ids
+  to ATAK's colours and pictures, shows the core's dialogs and menus and
+  runs its commands. `GhostMapsPlugin`'s toasts come from the core too.
+- `core/app/UiGoldenTest` now draws the core's frames and carries out its
+  outcomes through a text host (`FrameText`) with the ATAK pane's colour
+  and icon choices. All four `ui/` golden files are byte-for-byte the files
+  step 1 recorded from the old pane, which shows the panel looks and acts
+  the same. `GhostMapsAppTest` covers the controller paths the goldens
+  don't walk (tab and folder moves, the filter box, the toolbar, taps on
+  rows that have gone).
+- A menu or button tap names its row by identity (repository path, record
+  id or folder), so a tap that arrives after the list changed acts on that
+  row as it is now, or does nothing if the row has gone.
