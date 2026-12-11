@@ -1,4 +1,4 @@
-package com.atakmap.android.ghostmaps.plugin.engine;
+package com.atakmap.android.ghostmaps.plugin.core.engine;
 
 import com.atakmap.android.ghostmaps.plugin.core.Catalog;
 import com.atakmap.android.ghostmaps.plugin.core.DeviceState;
@@ -7,8 +7,11 @@ import com.atakmap.android.ghostmaps.plugin.core.IconSetInspector;
 import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
-import com.atakmap.android.ghostmaps.plugin.net.CancelToken;
-import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
+import com.atakmap.android.ghostmaps.plugin.core.port.CancelToken;
+import com.atakmap.android.ghostmaps.plugin.core.port.Files;
+import com.atakmap.android.ghostmaps.plugin.core.port.Layers;
+import com.atakmap.android.ghostmaps.plugin.core.port.Log;
+import com.atakmap.android.ghostmaps.plugin.core.port.Net;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -40,7 +43,7 @@ final class EngineHarness {
     final Fixtures.FakeClock clock = new Fixtures.FakeClock(1_700_000_000_000L);
     final ManualScheduler state = new ManualScheduler(clock);
     final ManualScheduler net = new ManualScheduler(clock);
-    final FakePlatform platform = new FakePlatform();
+    final FakeLayers platform = new FakeLayers();
     final FakeRepo repo = new FakeRepo();
     final TestLog log = new TestLog();
     final File root;
@@ -59,8 +62,18 @@ final class EngineHarness {
     }
 
     GhostMapsEngine create() {
-        engine = new GhostMapsEngine(platform, repo, storeFile, installDir, downloadDir, state, net,
-                Runnable::run, clock, log);
+        final File dataDir = storeFile.getParentFile();
+        engine = new GhostMapsEngine(platform, repo, new Files() {
+            @Override
+            public File dataDir() {
+                return dataDir;
+            }
+
+            @Override
+            public File installDir() {
+                return installDir;
+            }
+        }, state, net, Runnable::run, clock, log);
         engine.addListener(new GhostMapsEngine.Listener() {
             @Override
             public void onSnapshot(Snapshot s) {
@@ -170,7 +183,7 @@ final class EngineHarness {
     // ------------------------------------------------------------------ fakes
 
     /** ATAK, as the engine sees it. */
-    static final class FakePlatform implements Platform {
+    static final class FakeLayers implements Layers {
         final Set<String> loaded = new LinkedHashSet<>();
         final Set<String> iconSets = new LinkedHashSet<>();
         boolean storageAvailable = true;
@@ -245,7 +258,7 @@ final class EngineHarness {
     }
 
     /** The repository: a listing and file bodies by SHA. */
-    static final class FakeRepo implements RepoSource {
+    static final class FakeRepo implements Net {
         final Map<String, byte[]> content = new HashMap<>();
         Listing listing;
         int failNextDownloads;
@@ -289,7 +302,7 @@ final class EngineHarness {
         }
     }
 
-    static final class TestLog implements EngineLog {
+    static final class TestLog implements Log {
         final List<String> warnings = new ArrayList<>();
         final List<Throwable> crashes = new ArrayList<>();
 

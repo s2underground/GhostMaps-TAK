@@ -22,7 +22,6 @@ import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Row;
 import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.RowType;
 import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Status;
 import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Tab;
-import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
 
 import org.junit.Test;
 

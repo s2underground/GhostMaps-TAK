@@ -12,7 +12,6 @@ import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
 import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Tab;
 import com.atakmap.android.ghostmaps.plugin.core.screen.FileRow;
-import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
 
 import org.junit.Test;
 

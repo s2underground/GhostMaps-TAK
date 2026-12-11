@@ -2,6 +2,8 @@ package com.atakmap.android.ghostmaps.plugin.core;
 
 import static org.junit.Assert.assertNotNull;
 
+import com.atakmap.android.ghostmaps.plugin.core.port.Clock;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;

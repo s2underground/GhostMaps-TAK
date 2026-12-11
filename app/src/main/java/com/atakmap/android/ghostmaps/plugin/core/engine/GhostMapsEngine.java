@@ -1,8 +1,8 @@
-package com.atakmap.android.ghostmaps.plugin.engine;
+package com.atakmap.android.ghostmaps.plugin.core.engine;
 
 import com.atakmap.android.ghostmaps.plugin.core.Catalog;
-import com.atakmap.android.ghostmaps.plugin.core.Clock;
 import com.atakmap.android.ghostmaps.plugin.core.DeviceState;
+import com.atakmap.android.ghostmaps.plugin.core.Failures;
 import com.atakmap.android.ghostmaps.plugin.core.FileKind;
 import com.atakmap.android.ghostmaps.plugin.core.GitBlobHasher;
 import com.atakmap.android.ghostmaps.plugin.core.IconSetInspector;
@@ -15,9 +15,12 @@ import com.atakmap.android.ghostmaps.plugin.core.OtherSources;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
-import com.atakmap.android.ghostmaps.plugin.net.CancelToken;
-import com.atakmap.android.ghostmaps.plugin.net.RepoClient;
-import com.atakmap.android.ghostmaps.plugin.net.RepoSource;
+import com.atakmap.android.ghostmaps.plugin.core.port.CancelToken;
+import com.atakmap.android.ghostmaps.plugin.core.port.Clock;
+import com.atakmap.android.ghostmaps.plugin.core.port.Files;
+import com.atakmap.android.ghostmaps.plugin.core.port.Layers;
+import com.atakmap.android.ghostmaps.plugin.core.port.Log;
+import com.atakmap.android.ghostmaps.plugin.core.port.Net;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -46,7 +49,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * The GhostMaps engine: owns the install records, the download/install
  * queue and reconciliation with what ATAK actually has loaded. Plain Java;
- * ATAK is reached only through {@link Platform}.
+ * ATAK is reached only through {@link Layers}.
  *
  * <h3>Threading</h3>
  * All state lives on one single-threaded <em>state</em> executor; public
@@ -104,8 +107,8 @@ public final class GhostMapsEngine {
         }
     }
 
-    private final Platform platform;
-    private final RepoSource repo;
+    private final Layers layers;
+    private final Net repo;
     private final File storeFile;
     private final File installDir;
     private final File downloadDir;
@@ -113,7 +116,7 @@ public final class GhostMapsEngine {
     private final ExecutorService net;
     private final Executor ui;
     private final Clock clock;
-    private final EngineLog log;
+    private final Log log;
     private final List<Listener> listeners = new CopyOnWriteArrayList<>();
     private volatile boolean disposed;
     private volatile long lastProgressPublish;
@@ -139,14 +142,14 @@ public final class GhostMapsEngine {
     private boolean reconcilePending;
     private boolean pollPending;
 
-    public GhostMapsEngine(Platform platform, RepoSource repo, File storeFile, File installDir,
-            File downloadDir, ScheduledExecutorService stateExecutor, ExecutorService netExecutor,
-            Executor uiExecutor, Clock clock, EngineLog log) {
-        this.platform = platform;
+    public GhostMapsEngine(Layers layers, Net repo, Files files,
+            ScheduledExecutorService stateExecutor, ExecutorService netExecutor,
+            Executor uiExecutor, Clock clock, Log log) {
+        this.layers = layers;
         this.repo = repo;
-        this.storeFile = storeFile;
-        this.installDir = installDir;
-        this.downloadDir = downloadDir;
+        this.storeFile = new File(files.dataDir(), Files.INSTALLED_JSON);
+        this.installDir = files.installDir();
+        this.downloadDir = new File(files.dataDir(), Files.DOWNLOADS);
         this.state = stateExecutor;
         this.net = netExecutor;
         this.ui = uiExecutor;
@@ -415,7 +418,7 @@ public final class GhostMapsEngine {
 
     private String fallbackIconSetUid(InstallRecord r) {
         try {
-            return platform.iconSetUid(fileOf(r), null);
+            return layers.iconSetUid(fileOf(r), null);
         } catch (IOException e) {
             return null;
         }
@@ -541,7 +544,7 @@ public final class GhostMapsEngine {
             @Override
             public void run() {
                 try {
-                    repo.download(job.target, job.commitSha, tmp, new RepoSource.Progress() {
+                    repo.download(job.target, job.commitSha, tmp, new Net.Progress() {
                         @Override
                         public void onProgress(long done, long total) {
                             job.bytes = done;
@@ -563,7 +566,7 @@ public final class GhostMapsEngine {
                             onDownloaded(job, tmp);
                         }
                     });
-                } catch (RepoSource.CancelledException e) {
+                } catch (Net.CancelledException e) {
                     post(new Runnable() {
                         @Override
                         public void run() {
@@ -572,7 +575,7 @@ public final class GhostMapsEngine {
                     });
                 } catch (IOException | RuntimeException e) {
                     final String msg = e instanceof IOException
-                            ? RepoClient.describe((IOException) e)
+                            ? Failures.describe((IOException) e)
                             : "Unexpected error (" + e + ")";
                     if (e instanceof RuntimeException)
                         log.w("download crashed", e);
@@ -597,7 +600,7 @@ public final class GhostMapsEngine {
             installDownloaded(j, tmp);
         } catch (IOException e) {
             delete(tmp);
-            fail(j, RepoClient.describe(e));
+            fail(j, Failures.describe(e));
         }
     }
 
@@ -621,7 +624,7 @@ public final class GhostMapsEngine {
                 fail(j, "Not an icon set: " + ins.reason);
                 return;
             }
-            uid = platform.iconSetUid(tmp, ins.declaredUid);
+            uid = layers.iconSetUid(tmp, ins.declaredUid);
             DeviceState d = probe();
             if (d == null) { // can't tell whether the set is someone else's: don't guess
                 delete(tmp);
@@ -730,9 +733,9 @@ public final class GhostMapsEngine {
             return false;
         File f = fileOf(r);
         if (r.kind() == FileKind.MAP_LAYER)
-            platform.importMapLayer(f, notifyUser);
+            layers.importMapLayer(f, notifyUser);
         else
-            platform.installIconSet(f);
+            layers.installIconSet(f);
         return true;
     }
 
@@ -817,13 +820,13 @@ public final class GhostMapsEngine {
         removeIssued.put(id, clock.now());
         DeviceState d = probe();
         if (r.kind() == FileKind.MAP_LAYER) {
-            if (d != null && d.isLoaded(platform.canonical(f)))
-                platform.removeMapLayer(f); // ATAK unloads it and deletes the file
+            if (d != null && d.isLoaded(layers.canonical(f)))
+                layers.removeMapLayer(f); // ATAK unloads it and deletes the file
             else
                 deleteOwned(f);
         } else {
             if (r.iconSetUid() != null && d != null && d.hasIconSet(r.iconSetUid()))
-                platform.removeIconSet(r.iconSetUid());
+                layers.removeIconSet(r.iconSetUid());
             deleteOwned(f);
         }
         reconcileLater(Tuning.EVENT_DEBOUNCE_MS * 2);
@@ -904,7 +907,7 @@ public final class GhostMapsEngine {
                         else if (autoReloadAllowed(now) && !autoReloaded.containsKey(r.id())) {
                             autoReloaded.put(r.id(), now);
                             log.i("asking ATAK to reload " + f);
-                            platform.importMapLayer(f, false);
+                            layers.importMapLayer(f, false);
                             again = true;
                         }
                     } else {
@@ -958,7 +961,7 @@ public final class GhostMapsEngine {
             }
             try {
                 IconSetInspector.Result ins = IconSetInspector.inspect(fileOf(r));
-                final String uid = platform.iconSetUid(fileOf(r), ins.declaredUid);
+                final String uid = layers.iconSetUid(fileOf(r), ins.declaredUid);
                 quietly(new IoAction() {
                     @Override
                     public void run() throws IOException {
@@ -979,7 +982,7 @@ public final class GhostMapsEngine {
     private boolean finishRemoval(InstallRecord r, DeviceState d, long now) {
         File f = fileOf(r);
         boolean stillThere = r.kind() == FileKind.MAP_LAYER
-                ? d.isLoaded(platform.canonical(f))
+                ? d.isLoaded(layers.canonical(f))
                 : d.hasIconSet(r.iconSetUid());
         if (!stillThere) {
             deleteOwned(f);
@@ -990,9 +993,9 @@ public final class GhostMapsEngine {
         if (issued == null || now - issued >= Tuning.REMOVE_GRACE_MS) {
             removeIssued.put(r.id(), now);
             if (r.kind() == FileKind.MAP_LAYER)
-                platform.removeMapLayer(f);
+                layers.removeMapLayer(f);
             else
-                platform.removeIconSet(r.iconSetUid());
+                layers.removeIconSet(r.iconSetUid());
         }
         return true;
     }
@@ -1046,7 +1049,7 @@ public final class GhostMapsEngine {
             if (!ins.valid)
                 return;
             try {
-                uid = platform.iconSetUid(f, ins.declaredUid);
+                uid = layers.iconSetUid(f, ins.declaredUid);
             } catch (IOException ex) {
                 return;
             }
@@ -1129,7 +1132,7 @@ public final class GhostMapsEngine {
         DeviceState d = device;
         if (d == null)
             return OtherSources.NONE;
-        String own = platform.canonical(installDir) + File.separator;
+        String own = layers.canonical(installDir) + File.separator;
         List<String> others = new ArrayList<>();
         for (String p : d.loadedFiles())
             if (!p.startsWith(own))
@@ -1183,7 +1186,7 @@ public final class GhostMapsEngine {
      */
     private DeviceState probe() {
         try {
-            DeviceState d = platform.probe();
+            DeviceState d = layers.probe();
             if (d != null)
                 device = d;
             return d;
@@ -1195,7 +1198,7 @@ public final class GhostMapsEngine {
 
     private boolean isActive(InstallRecord r, DeviceState d) {
         if (r.kind() == FileKind.MAP_LAYER)
-            return d.isLoaded(platform.canonical(fileOf(r)));
+            return d.isLoaded(layers.canonical(fileOf(r)));
         return d.hasIconSet(r.iconSetUid());
     }
 

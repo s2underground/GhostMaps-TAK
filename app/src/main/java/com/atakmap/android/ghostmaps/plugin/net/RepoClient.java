@@ -1,15 +1,19 @@
 package com.atakmap.android.ghostmaps.plugin.net;
 
 import com.atakmap.android.ghostmaps.plugin.core.AtomicTextFile;
-import com.atakmap.android.ghostmaps.plugin.core.Clock;
+import com.atakmap.android.ghostmaps.plugin.core.Failures;
 import com.atakmap.android.ghostmaps.plugin.core.Formats;
 import com.atakmap.android.ghostmaps.plugin.core.GitBlobHasher;
 import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 import com.atakmap.android.ghostmaps.plugin.core.TreeParser;
+import com.atakmap.android.ghostmaps.plugin.core.port.CancelToken;
+import com.atakmap.android.ghostmaps.plugin.core.port.Clock;
 
 import com.atakmap.android.ghostmaps.plugin.core.json.JSONException;
 import com.atakmap.android.ghostmaps.plugin.core.json.JSONObject;
+import com.atakmap.android.ghostmaps.plugin.core.port.Files;
+import com.atakmap.android.ghostmaps.plugin.core.port.Net;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -22,10 +26,8 @@ import java.io.StringWriter;
 import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
-import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.net.URLEncoder;
-import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.text.DateFormat;
 import java.util.Date;
@@ -37,7 +39,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * GitHub implementation of {@link RepoSource}.
+ * GitHub implementation of {@link Net}.
  *
  * <h3>Listing (2 requests when the repo changed, 1 conditional request otherwise)</h3>
  * <ol>
@@ -60,7 +62,7 @@ import java.util.regex.Pattern;
  * <p>Thread-safe: listing calls are serialized; downloads only touch their
  * own {@code .part} file. No Android dependencies, so it is JVM-testable.</p>
  */
-public final class RepoClient implements RepoSource {
+public final class RepoClient implements Net {
 
     public static final String GITHUB_API = "https://api.github.com";
     public static final String GITHUB_RAW = "https://raw.githubusercontent.com";
@@ -110,7 +112,7 @@ public final class RepoClient implements RepoSource {
         this.preferredBranch = preferredBranch;
         this.treeFile = new AtomicTextFile(new File(dataDir, "tree.json"));
         this.metaFile = new AtomicTextFile(new File(dataDir, "listing.properties"));
-        this.downloadDir = new File(dataDir, "downloads");
+        this.downloadDir = new File(dataDir, Files.DOWNLOADS);
         this.clock = clock;
         this.sleeper = sleeper;
     }
@@ -304,7 +306,7 @@ public final class RepoClient implements RepoSource {
                 }
             }
         } catch (IOException e) {
-            r.problem = "Couldn't reach GitHub (" + describe(e) + ")";
+            r.problem = "Couldn't reach GitHub (" + Failures.describe(e) + ")";
         } finally {
             if (c != null)
                 c.disconnect();
@@ -333,7 +335,7 @@ public final class RepoClient implements RepoSource {
         private static final long serialVersionUID = 1L;
 
         StorageException(IOException cause) {
-            super("Couldn't save the download (" + describe(cause) + ")", cause);
+            super("Couldn't save the download (" + Failures.describe(cause) + ")", cause);
         }
     }
 
@@ -414,9 +416,15 @@ public final class RepoClient implements RepoSource {
         try {
             c = open(url);
         } catch (IOException e) {
-            throw new TransientException("Couldn't reach GitHub (" + describe(e) + ")", e);
+            throw new TransientException("Couldn't reach GitHub (" + Failures.describe(e) + ")", e);
         }
-        cancel.attach(c);
+        final HttpURLConnection conn = c;
+        cancel.attach(new Runnable() {
+            @Override
+            public void run() {
+                conn.disconnect();
+            }
+        });
         try {
             c.setRequestProperty("Accept-Encoding", "identity"); // byte ranges need raw bytes
             if (have > 0)
@@ -427,7 +435,7 @@ public final class RepoClient implements RepoSource {
             } catch (IOException e) {
                 if (cancel.isCancelled())
                     throw new CancelledException();
-                throw new TransientException("Couldn't reach GitHub (" + describe(e) + ")", e);
+                throw new TransientException("Couldn't reach GitHub (" + Failures.describe(e) + ")", e);
             }
             requireAllowed(c.getURL()); // a redirect must not leave GitHub
             boolean append;
@@ -468,7 +476,7 @@ public final class RepoClient implements RepoSource {
                     } catch (IOException e) {
                         if (cancel.isCancelled())
                             throw new CancelledException();
-                        throw new TransientException("Connection lost (" + describe(e) + ")", e);
+                        throw new TransientException("Connection lost (" + Failures.describe(e) + ")", e);
                     }
                     if (n <= 0)
                         break;
@@ -496,7 +504,7 @@ public final class RepoClient implements RepoSource {
                     throw e;
                 if (cancel.isCancelled())
                     throw new CancelledException();
-                throw new TransientException("Connection lost (" + describe(e) + ")", e); // e.g. close
+                throw new TransientException("Connection lost (" + Failures.describe(e) + ")", e); // e.g. close
             }
             if (progress != null)
                 progress.onProgress(have, size);
@@ -611,15 +619,5 @@ public final class RepoClient implements RepoSource {
         } catch (NumberFormatException e) {
             return def;
         }
-    }
-
-    /** Short user-facing reason for an I/O error. */
-    public static String describe(IOException e) {
-        if (e instanceof UnknownHostException)
-            return "no internet connection";
-        if (e instanceof SocketTimeoutException)
-            return "connection timed out";
-        String m = e.getMessage();
-        return m == null || m.isEmpty() ? e.getClass().getSimpleName() : m;
     }
 }

@@ -10,7 +10,7 @@ import com.atakmap.android.data.FileContentHandler;
 import com.atakmap.android.data.URIContentHandler;
 import com.atakmap.android.data.URIContentManager;
 import com.atakmap.android.ghostmaps.plugin.core.DeviceState;
-import com.atakmap.android.ghostmaps.plugin.engine.Platform;
+import com.atakmap.android.ghostmaps.plugin.core.port.Layers;
 import com.atakmap.android.icons.IconsMapAdapter;
 import com.atakmap.android.icons.UserIconDatabase;
 import com.atakmap.android.icons.UserIconSet;
@@ -31,7 +31,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * The real {@link Platform}: talks to ATAK through its documented intents
+ * The real {@link Layers}: talks to ATAK through its documented intents
  * and registries only. Each file kind uses ATAK's own mechanism for it:
  *
  * <table>
@@ -49,14 +49,14 @@ import java.util.Set;
  * it detaches ATAK's shared importer listeners after each run and can move
  * files into ATAK's own folders.
  */
-public final class AtakPlatform implements Platform {
+public final class AtakLayers implements Layers {
 
     private static final String TAG = "GhostMaps";
 
     private final Context atakContext;
     private final Handler main = new Handler(Looper.getMainLooper());
 
-    public AtakPlatform(Context atakContext) {
+    public AtakLayers(Context atakContext) {
         this.atakContext = atakContext;
     }
 

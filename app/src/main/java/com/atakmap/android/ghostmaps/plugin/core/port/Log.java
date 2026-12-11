@@ -1,13 +1,13 @@
-package com.atakmap.android.ghostmaps.plugin.engine;
+package com.atakmap.android.ghostmaps.plugin.core.port;
 
-/** Logging seam so the engine stays plain Java; the plugin routes it to ATAK's log. */
-public interface EngineLog {
+/** What the core writes to the host's log (ATAK: logcat, through {@code atak.AtakLog}). */
+public interface Log {
 
     void i(String msg);
 
     void w(String msg, Throwable t);
 
-    EngineLog NONE = new EngineLog() {
+    Log NONE = new Log() {
         @Override
         public void i(String msg) {
         }

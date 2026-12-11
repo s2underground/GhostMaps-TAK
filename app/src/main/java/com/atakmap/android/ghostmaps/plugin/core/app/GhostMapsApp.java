@@ -4,7 +4,6 @@ import static com.atakmap.android.ghostmaps.plugin.core.app.GhostMapsText.f;
 import static com.atakmap.android.ghostmaps.plugin.core.app.GhostMapsText.q;
 
 import com.atakmap.android.ghostmaps.plugin.core.Catalog;
-import com.atakmap.android.ghostmaps.plugin.core.Clock;
 import com.atakmap.android.ghostmaps.plugin.core.FileKind;
 import com.atakmap.android.ghostmaps.plugin.core.Formats;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
@@ -13,6 +12,7 @@ import com.atakmap.android.ghostmaps.plugin.core.UpdatePlanner;
 import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Action;
 import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Row;
 import com.atakmap.android.ghostmaps.plugin.core.app.RowBuilder.Tab;
+import com.atakmap.android.ghostmaps.plugin.core.port.Clock;
 import com.atakmap.android.ghostmaps.plugin.core.port.Network;
 import com.atakmap.android.ghostmaps.plugin.core.port.RelativeTime;
 import com.atakmap.android.ghostmaps.plugin.core.screen.Button;

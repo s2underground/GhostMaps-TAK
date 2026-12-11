@@ -104,16 +104,19 @@ DEVELOPER NOTES
 
 ### Design
 
-The plugin is split into layers so that everything except the thin ATAK
-adapter is plain Java and unit-tested on a desktop JVM:
+The plugin is split into a plain-Java **core**, which knows and decides
+everything, and a thin ATAK **host** (see `docs/CORE-REFACTOR.md`):
 
 ```
-ui/       GhostMapsPane (views, dialogs) ← RowBuilder (pure: snapshot → rows, statuses, actions)
-engine/   GhostMapsEngine: install records, job queue, reconciliation; publishes immutable Snapshots
-          Platform: the only interface to ATAK (probe, import/remove layer, add/remove icon set)
-atak/     AtakPlatform, AtakEvents: the real Platform and ATAK event wiring
-net/      RepoClient: GitHub listing and verified downloads (RepoSource interface)
-core/     identity, parsing, planning and storage; no Android code
+core/        identity, parsing, planning and storage; no Android code
+core/engine  GhostMapsEngine: install records, job queue, reconciliation; publishes immutable Snapshots
+core/app     GhostMapsApp: the panel as data (frame, taps, dialogs → Outcome), all its text
+core/screen  screen items the hosts draw (rows, tabs, buttons, dialogs)
+core/port    what a host provides: Layers (ATAK's map layers and icon sets), Net (listing and
+             downloads), Files, Clock, Log, Network (metered?), RelativeTime
+atak/        AtakLayers, AtakNetwork, AtakLog, DeviceClock, AtakEvents: the ports on ATAK
+ui/          GhostMapsPane: draws GhostMapsApp's frames with Android views
+net/         RepoClient: GitHub listing and verified downloads (the Net port, plain java.net)
 ```
 
 - **Threading.** All engine state lives on one single-threaded executor;
@@ -369,23 +372,32 @@ replaces regular ATAK and its data, since both use the same package name.
 app/src/main/java/com/atakmap/android/ghostmaps/plugin/
 ├── GhostMapsPlugin.java      entry point: wiring, toolbar button, toasts, diagnostics
 ├── ui/
-│   ├── GhostMapsPane.java    views, tabs, filter, dialogs; renders RowBuilder rows
-│   ├── RowBuilder.java       snapshot → rows with status and actions (pure, tested)
+│   ├── GhostMapsPane.java    draws GhostMapsApp's frames; shows its dialogs and menus
 │   └── Diagnostics.java      writes diagnostics.txt
-├── engine/
-│   ├── GhostMapsEngine.java  records, job queue, install/update/remove, reconciliation
-│   ├── Snapshot.java         immutable state for the UI
-│   ├── Platform.java         the interface to ATAK
-│   ├── Tuning.java           all timing rules
-│   └── EngineLog.java        logging seam
 ├── atak/
-│   ├── AtakPlatform.java     Platform on ATAK's APIs
+│   ├── AtakLayers.java       the Layers port on ATAK's APIs
+│   ├── AtakNetwork.java      the Network port (metered connection?)
+│   ├── AtakLog.java          the Log port (ATAK's log)
+│   ├── DeviceClock.java      the Clock port
 │   └── AtakEvents.java       ATAK file-list and icon-set events → engine
 ├── net/
-│   ├── RepoSource.java       listing + download interface
-│   ├── RepoClient.java       GitHub: commit/ETag checks, tree, commit-pinned verified downloads
-│   └── CancelToken.java      prompt download cancellation
-└── core/                     no Android code
+│   └── RepoClient.java       the Net port for GitHub: commit/ETag checks, tree,
+│                             commit-pinned verified downloads (plain java.net)
+└── core/                     no Android code (CoreBoundaryTest)
+    ├── app/
+    │   ├── GhostMapsApp.java  the panel: frame(), tap(), choose() → Outcome
+    │   ├── Outcome.java       what the host does next (toast, dialog, menu, command…)
+    │   ├── Command.java       work for the engine
+    │   ├── GhostMapsText.java every word the panel and notifications show
+    │   └── RowBuilder.java    snapshot → rows with status and actions
+    ├── screen/               generic screen items (from Blast) + Tabs, FileRow
+    ├── engine/
+    │   ├── GhostMapsEngine.java records, job queue, install/update/remove, reconciliation
+    │   └── Tuning.java        all timing rules
+    ├── port/                 Layers, Net, Files, Clock, Log, Network, RelativeTime, CancelToken
+    ├── json/                 Android's org.json (Apache 2.0), the same on every host
+    ├── Snapshot.java         immutable state for the panel
+    ├── Listing.java          a repository listing and where it came from
     ├── RepoEntry.java        one published file: kind, product, scope folder, archive flag
     ├── FileName.java         product / date / version from a file name
     ├── FileKind.java         map layer or icon set
@@ -396,13 +408,14 @@ app/src/main/java/com/atakmap/android/ghostmaps/plugin/
     ├── InstallStore.java     installed.json (atomic, backed up, migrates v1)
     ├── AtomicTextFile.java   crash-safe file writes
     ├── IconSetInspector.java checks icon-set ZIPs
+    ├── MapLayerInspector.java checks map-layer files (KMZ/KML)
     ├── DeviceState.java      what ATAK has loaded
     ├── OtherSources.java     maps loaded from DataSync etc.
     ├── GitBlobHasher.java    git blob SHA-1
     ├── LocalNames.java       on-device file names
-    ├── Formats.java          sizes, dates, folder names
-    └── Clock.java            injectable time
-app/src/test/...              JUnit tests (core, net with a fake GitHub server, engine with a simulated ATAK, ui)
+    ├── Failures.java         short reasons for errors
+    └── Formats.java          sizes, dates, folder names
+app/src/test/...              JUnit tests and golden files (core, the panel, the engine with a simulated ATAK, net with a fake GitHub server)
 docs/user_manual/             user manual source (Typst), built by TAK.gov's pipeline
 ```
 

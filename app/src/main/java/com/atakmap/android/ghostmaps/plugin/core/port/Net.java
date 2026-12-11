@@ -1,4 +1,4 @@
-package com.atakmap.android.ghostmaps.plugin.net;
+package com.atakmap.android.ghostmaps.plugin.core.port;
 
 import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
@@ -6,8 +6,12 @@ import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 import java.io.File;
 import java.io.IOException;
 
-/** Where published files come from. {@link RepoClient} is the GitHub implementation. */
-public interface RepoSource {
+/**
+ * Where published files come from: the repository listing and downloads.
+ * {@code net.RepoClient} is the GitHub implementation, for every host that
+ * runs Java (it uses only java.net).
+ */
+public interface Net {
 
     interface Progress {
         void onProgress(long bytesDone, long bytesTotal);

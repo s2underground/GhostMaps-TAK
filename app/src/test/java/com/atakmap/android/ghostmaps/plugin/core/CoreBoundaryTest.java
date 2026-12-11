@@ -3,6 +3,7 @@ package com.atakmap.android.ghostmaps.plugin.core;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+
 import org.junit.Test;
 
 import java.io.File;
@@ -17,7 +18,7 @@ import java.util.regex.Pattern;
  * Refactor step 2: the core must stay plain Java so it can run in ATAK, in
  * TAK-X (desktop Java) and in standalone apps. This fails on any reference
  * to Android, ATAK, TAK-X, desktop UI, org.json (the core has its own copy in
- * core/json), or the plugin's other packages (atak/, ui/, engine/, net/)
+ * core/json), or the plugin's other packages (atak/, ui/, net/)
  * from a file in core/. Copied from Blast's guard (Blast-TAK core-refactor).
  *
  * <p>It also holds the core to two more rules (as every plugin's guard does):
@@ -269,10 +270,10 @@ public class CoreBoundaryTest {
                 + "import android.graphics.Color;\n"
                 + "class Y { Object o = new com.atakmap.android.maps.Marker(); "
                 + "gov.takx.api.shapes.IShape z; java.awt.Color c; }\n"
-                + "import com.atakmap.android.ghostmaps.plugin.atak.AtakPlatform;\n";
+                + "import com.atakmap.android.ghostmaps.plugin.atak.AtakLayers;\n";
         List<String> v = violations("X.java", src);
         assertTrue(v.toString(), v.size() == 5);
         assertTrue(v.get(0).contains("android.graphics.Color"));
-        assertTrue(v.get(4).contains("plugin.atak.AtakPlatform"));
+        assertTrue(v.get(4).contains("plugin.atak.AtakLayers"));
     }
 }

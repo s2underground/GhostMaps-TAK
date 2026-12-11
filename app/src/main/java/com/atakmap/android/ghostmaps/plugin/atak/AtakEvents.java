@@ -7,7 +7,7 @@ import android.content.Intent;
 import com.atakmap.android.data.URIContentHandler;
 import com.atakmap.android.data.URIContentListener;
 import com.atakmap.android.data.URIContentManager;
-import com.atakmap.android.ghostmaps.plugin.engine.GhostMapsEngine;
+import com.atakmap.android.ghostmaps.plugin.core.engine.GhostMapsEngine;
 import com.atakmap.android.icons.IconsMapAdapter;
 import com.atakmap.android.ipc.AtakBroadcast;
 import com.atakmap.coremap.log.Log;

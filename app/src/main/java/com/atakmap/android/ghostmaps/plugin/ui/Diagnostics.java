@@ -6,7 +6,7 @@ import android.os.Looper;
 import android.os.Process;
 
 import com.atakmap.android.ghostmaps.plugin.BuildConfig;
-import com.atakmap.android.ghostmaps.plugin.engine.GhostMapsEngine;
+import com.atakmap.android.ghostmaps.plugin.core.engine.GhostMapsEngine;
 
 import java.io.BufferedReader;
 import java.io.File;

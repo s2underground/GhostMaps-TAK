@@ -10,6 +10,8 @@ import static org.junit.Assert.fail;
 
 import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.port.CancelToken;
+import com.atakmap.android.ghostmaps.plugin.core.port.Net;
 
 import org.junit.After;
 import org.junit.Before;
@@ -106,7 +108,7 @@ public class RepoClientTest {
         try {
             client().refresh();
             fail();
-        } catch (RepoSource.NoListingException e) {
+        } catch (Net.NoListingException e) {
             assertTrue(e.getMessage(), e.getMessage().contains("Connect to the internet"));
         }
     }
@@ -232,13 +234,13 @@ public class RepoClientTest {
         final CancelToken t = new CancelToken();
         File dest = new File(tmp.getRoot(), "out.kmz");
         try {
-            c.download(e, gh.commit, dest, new RepoSource.Progress() {
+            c.download(e, gh.commit, dest, new Net.Progress() {
                 @Override
                 public void onProgress(long done, long total) {
                     t.cancel();
                 }
             }, t);
-        } catch (RepoSource.CancelledException expected) {
+        } catch (Net.CancelledException expected) {
             // expected
         }
         assertFalse(dest.exists());

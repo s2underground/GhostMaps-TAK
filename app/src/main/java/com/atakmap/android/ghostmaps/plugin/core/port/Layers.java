@@ -1,4 +1,4 @@
-package com.atakmap.android.ghostmaps.plugin.engine;
+package com.atakmap.android.ghostmaps.plugin.core.port;
 
 import com.atakmap.android.ghostmaps.plugin.core.DeviceState;
 
@@ -6,15 +6,15 @@ import java.io.File;
 import java.io.IOException;
 
 /**
- * Everything the engine needs from ATAK, behind one interface so the engine
- * is plain Java and testable without a device. {@code AtakPlatform} is the
- * real implementation.
+ * The host app's map layers and icon sets: everything the engine needs
+ * from ATAK, behind one interface so the engine is plain Java and testable
+ * without a device. {@code atak.AtakLayers} is the ATAK implementation.
  *
  * <p>All methods are called on the engine's state thread. Implementations
  * hop to the UI thread themselves where ATAK requires it. Requests are
  * fire-and-forget; the engine confirms results through {@link #probe()}.</p>
  */
-public interface Platform {
+public interface Layers {
 
     /** What ATAK has loaded now, or null if it can't be read at the moment. */
     DeviceState probe();

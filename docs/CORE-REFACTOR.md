@@ -17,8 +17,8 @@ all tests green at every step; each step is device-tested before the next.
 | 2 | Wall off the core: guard test, core JSON, no clock reads | Done |
 | 3 | Overlay model | Not needed: GhostMaps draws nothing itself |
 | 4 | Screen model and core controller | Done |
-| 5 | Ports with the suite's shared names | Next |
-| 6 | Second host (desktop harness, then TAK-X) | |
+| 5 | Ports with the suite's shared names | Done |
+| 6 | Second host (desktop harness, then TAK-X) | Next |
 
 ## Step 1: golden files
 
@@ -33,7 +33,7 @@ doesn't depend on the device's language or time zone.
 |---|---|---|
 | `core/` | file-name parsing (every name in the three captured listings plus odd shapes), catalogue/search/folders for Oct 28, Oct 28 pm and Oct 29, every update decision between them plus one hand-made case per outcome, `installed.json` writing, v1 migration and corruption recovery, the small helpers | `core/CoreGoldenTest` |
 | `ui/` | the panel: tabs, status line, breadcrumb, every row's text, colour, icon, buttons and menu, every tap and dialog and the engine call behind it (metered and not), and the toasts | `core/app/UiGoldenTest` (was `ui/UiGoldenTest`) |
-| `engine/` | whole sessions against a fake ATAK and repository: what GhostMaps asks ATAK to do, notifications, what the panel is given, files on disk and `installed.json` after every step, and the troubleshooting text | `engine/EngineGoldenTest` |
+| `engine/` | whole sessions against a fake ATAK and repository: what GhostMaps asks ATAK to do, notifications, what the panel is given, files on disk and `installed.json` after every step, and the troubleshooting text | `core/engine/EngineGoldenTest` (was `engine/EngineGoldenTest`) |
 | `net/` | every GitHub request (path, encoding, headers) and answer for listings, conditional checks, branch changes, rate limits and downloads that resume, retry or fail; `tree.json` and `listing.properties` | `net/HttpGoldenTest` |
 
 Regenerate on purpose with
@@ -120,3 +120,37 @@ pattern (state in a controller, `frame()` for what to draw, `tap()` /
 - A menu or button tap names its row by identity (repository path, record
   id or folder), so a tap that arrives after the list changed acts on that
   row as it is now, or does nothing if the row has gone.
+
+## Step 5: ports with the suite's shared names
+
+Everything GhostMaps decides is now in `core/`, guarded by
+`CoreBoundaryTest` and compiled alone by `coreJava8`. The engine moved in
+(`core/engine/GhostMapsEngine`, `Tuning`): it is plain Java and already
+talked to the device only through interfaces, which are now the core's
+ports, named as in the suite plan:
+
+| Port (`core/port`) | Was | What the host provides | ATAK |
+|---|---|---|---|
+| `Layers` | `engine/Platform` | the host app's map layers and icon sets: probe, load and unload a layer, add and remove an icon set, canonical paths | `atak/AtakLayers` |
+| `Net` (+ `CancelToken`) | `net/RepoSource`, `net/CancelToken` | the repository listing and downloads | `net/RepoClient` |
+| `Files` | three `File` arguments | GhostMaps' data folder and install folder | `GhostMapsPlugin` (atak/tools/ghostmaps, atak/GhostMaps) |
+| `Clock` | `core/Clock` | the time | `atak/DeviceClock` |
+| `Log` | `engine/EngineLog` | a log | `atak/AtakLog` |
+| `Network` | (step 4) | is the connection metered | `atak/AtakNetwork` |
+| `RelativeTime` | (step 4) | "3 hours ago" in the device's words | Android's `DateUtils` |
+
+- `net/RepoClient` stays outside the core on purpose: it does the network
+  and disk I/O and uses only `java.net`, so every Java host (ATAK, a
+  desktop, TAK-X) can use it as it is. It also shows the rate-limit reset
+  time in the device's own clock format, which is right for the host side
+  (the step 2 note left this open). Its short error reasons moved into the
+  core (`core/Failures`), since the engine shows them too.
+- `CancelToken` no longer holds an `HttpURLConnection`: the downloader
+  attaches its own stop action (RepoClient: disconnect).
+- No `MapControl` port: flying the map to a layer is an `Outcome` the host
+  carries out (`Outcome.flyTo`, as in Blast).
+- The panel's controller and the engine stay separate: the engine runs
+  downloads in the background and publishes snapshots, the host passes
+  them to `GhostMapsApp.show()` and hands its `Command`s to the engine.
+- No file format, request or text changed: every golden file is the same,
+  171 tests.

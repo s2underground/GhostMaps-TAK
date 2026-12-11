@@ -4,6 +4,8 @@ import com.atakmap.android.ghostmaps.plugin.core.Fixtures;
 import com.atakmap.android.ghostmaps.plugin.core.Golden;
 import com.atakmap.android.ghostmaps.plugin.core.Listing;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
+import com.atakmap.android.ghostmaps.plugin.core.port.CancelToken;
+import com.atakmap.android.ghostmaps.plugin.core.port.Net;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -97,12 +99,12 @@ public class HttpGoldenTest {
             download(c, e, what, null, new CancelToken());
         }
 
-        void download(RepoClient c, RepoEntry e, String what, RepoSource.Progress p, CancelToken t) {
+        void download(RepoClient c, RepoEntry e, String what, Net.Progress p, CancelToken t) {
             sb.append("\n### download: ").append(what).append('\n');
             File dest = new File(data.getParentFile(), "out.kmz");
             final long[] last = { -1, -1 };
             final int[] reports = { 0 };
-            RepoSource.Progress progress = new RepoSource.Progress() {
+            Net.Progress progress = new Net.Progress() {
                 @Override
                 public void onProgress(long done, long total) {
                     reports[0]++;
@@ -301,7 +303,7 @@ public class HttpGoldenTest {
 
                 final CancelToken t = new CancelToken();
                 int at = r.sb.length();
-                r.download(c, e, "cancelled during the download", new RepoSource.Progress() {
+                r.download(c, e, "cancelled during the download", new Net.Progress() {
                     @Override
                     public void onProgress(long done, long total) {
                         t.cancel();

@@ -7,20 +7,20 @@ import android.widget.Toast;
 
 import com.atak.plugins.impl.PluginContextProvider;
 import com.atakmap.android.ghostmaps.plugin.atak.AtakEvents;
-import com.atakmap.android.ghostmaps.plugin.atak.AtakPlatform;
+import com.atakmap.android.ghostmaps.plugin.atak.AtakLayers;
+import com.atakmap.android.ghostmaps.plugin.atak.AtakLog;
 import com.atakmap.android.ghostmaps.plugin.atak.DeviceClock;
 import com.atakmap.android.ghostmaps.plugin.core.RepoEntry;
 import com.atakmap.android.ghostmaps.plugin.core.Snapshot;
 import com.atakmap.android.ghostmaps.plugin.core.app.GhostMapsApp;
 import com.atakmap.android.ghostmaps.plugin.core.app.Outcome;
-import com.atakmap.android.ghostmaps.plugin.engine.EngineLog;
-import com.atakmap.android.ghostmaps.plugin.engine.GhostMapsEngine;
+import com.atakmap.android.ghostmaps.plugin.core.engine.GhostMapsEngine;
+import com.atakmap.android.ghostmaps.plugin.core.port.Files;
 import com.atakmap.android.ghostmaps.plugin.net.RepoClient;
 import com.atakmap.android.ghostmaps.plugin.ui.Diagnostics;
 import com.atakmap.android.ghostmaps.plugin.ui.GhostMapsPane;
 import com.atakmap.android.maps.MapView;
 import com.atakmap.coremap.filesystem.FileSystemUtils;
-import com.atakmap.coremap.log.Log;
 
 import java.io.File;
 import java.util.concurrent.Executor;
@@ -144,19 +144,17 @@ public class GhostMapsPlugin implements IPlugin {
             }
         });
 
-        engine = new GhostMapsEngine(new AtakPlatform(atakContext), repo,
-                new File(dataDir, "installed.json"), installDir, repo.downloadDir(),
-                state, net, ui, DeviceClock.INSTANCE, new EngineLog() {
-                    @Override
-                    public void i(String msg) {
-                        Log.i(TAG, msg);
-                    }
+        engine = new GhostMapsEngine(new AtakLayers(atakContext), repo, new Files() {
+            @Override
+            public File dataDir() {
+                return dataDir;
+            }
 
-                    @Override
-                    public void w(String msg, Throwable t) {
-                        Log.w(TAG, msg, t);
-                    }
-                });
+            @Override
+            public File installDir() {
+                return installDir;
+            }
+        }, state, net, ui, DeviceClock.INSTANCE, new AtakLog(TAG));
         engine.addListener(new GhostMapsEngine.Listener() {
             @Override
             public void onSnapshot(Snapshot snapshot) {
